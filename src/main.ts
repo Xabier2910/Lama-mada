@@ -63,8 +63,9 @@ if (import.meta.env.DEV) {
   (window as any).__game = game;
   (window as any).__dev = {
     store,
-    async quick(mode: 'story' | 'free' = 'free', scene = 'Lobby', data: object = {}) {
+    async quick(mode: 'story' | 'free' = 'free', scene = 'Lobby', data: object = {}, skipTut = true) {
       await store.newGame(0, mode, 'Test');
+      if (skipTut) ['blackjack', 'roulette', 'slots', 'cursed', 'videopoker', 'craps', 'baccarat', 'holdem', 'lukeng', 'oier', 'arcade'].forEach((g) => store.setFlag(`tut:${g}`));
       game.scene.getScenes(true).forEach((s) => s.scene.key !== 'UI' && s.scene.stop());
       game.scene.start(scene, data);
     },

@@ -149,6 +149,44 @@ export function generateCardsArt(scene: Phaser.Scene): void {
     });
   }
 
+  // ---------- rueda de ruleta (96x96) ----------
+  makeTexture(scene, 'wheel', 96, 96, (ctx) => {
+    const order = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
+    const reds = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
+    const step = (Math.PI * 2) / 37;
+    for (let y = 0; y < 96; y++)
+      for (let x = 0; x < 96; x++) {
+        const dx = x - 47.5;
+        const dy = y - 47.5;
+        const r = Math.hypot(dx, dy);
+        if (r > 47) continue;
+        let a = Math.atan2(dy, dx);
+        if (a < 0) a += Math.PI * 2;
+        const i = Math.floor(a / step);
+        const frac = a / step - i;
+        let c: PalName;
+        if (r > 43) c = 'darkBrown';
+        else if (r > 41) c = 'goldDark';
+        else if (r > 30) {
+          const n = order[i];
+          c = frac < 0.08 ? 'gold' : n === 0 ? 'felt' : reds.has(n) ? 'red' : 'night0';
+          if (r > 38 && r < 39.5 && frac > 0.3 && frac < 0.7) c = n === 0 ? 'feltLight' : 'white';
+        } else if (r > 28) c = 'gold';
+        else if (r > 8) c = Math.floor(a / (Math.PI / 4)) % 2 ? 'brown' : 'darkBrown';
+        else c = 'gold';
+        rect(ctx, x, y, 1, 1, c);
+      }
+    rect(ctx, 46, 20, 4, 56, 'goldDark');
+    rect(ctx, 20, 46, 56, 4, 'goldDark');
+    disc(ctx, 48, 48, 5, 'gold');
+    disc(ctx, 48, 48, 2, 'cream');
+  });
+  makeTexture(scene, 'ball', 4, 4, (ctx) => {
+    rect(ctx, 1, 0, 2, 4, 'white');
+    rect(ctx, 0, 1, 4, 2, 'white');
+    dot(ctx, 1, 1, 'cream');
+  });
+
   // ---------- fondos de mesa ----------
   const bg = (key: string, a: PalName, b: PalName, rim: PalName) =>
     makeTexture(scene, key, 320, 180, (ctx) => {

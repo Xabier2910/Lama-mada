@@ -252,6 +252,15 @@ export abstract class CasinoScene extends Phaser.Scene {
     return this.practice ? this.practiceChips : store.chips;
   }
 
+  /** Devuelve fichas apostadas que no se han jugado (retirar del tapete). */
+  protected refund(amount: number): void {
+    if (amount <= 0) return;
+    if (this.practice) {
+      this.practiceChips += amount;
+      this.chipsText.setText(formatChips(this.practiceChips));
+    } else store.refundBet(this.gameId, amount);
+  }
+
   /** Descuenta una apuesta: de la práctica o del saldo real. */
   protected wager(amount: number): boolean {
     if (this.practice) {

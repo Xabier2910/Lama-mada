@@ -1,0 +1,101 @@
+# El Gran Neón
+
+Simulador de casino en 2D con estética pixel art de 16 bits (Neon Bay, 1987), modo historia, modo libre y autoguardado.
+
+> **Fichas ficticias.** No hay dinero real, ni pagos, ni premios canjeables. Incluye herramientas de juego responsable
+> (límite de pérdidas por sesión y aviso de tiempo jugado).
+
+Hecho con **Vite + TypeScript + Phaser 3**. Todo el arte, la música y los efectos se generan por código (sin archivos con copyright).
+
+## Jugar en local
+
+```bash
+npm install && npm run dev
+```
+
+Abre la URL que muestra Vite (por defecto http://localhost:5173).
+
+## Tests
+
+```bash
+npm test
+```
+
+Cubren el RNG, el guardado (copia, checksum, migraciones, exportar/importar), los pagos de todos los juegos,
+el evaluador de manos de póker, el motor de Hold'em (botes laterales), los diálogos, los tutoriales y la progresión de capítulos.
+
+## Publicar en internet
+
+```bash
+npm run build
+```
+
+Genera la carpeta `dist/` (rutas relativas, funciona en la raíz o en una subcarpeta):
+
+- **Netlify**: arrastra `dist/` a app.netlify.com/drop, o conecta el repo con build `npm run build` y carpeta `dist`.
+- **Vercel**: importa el repo; framework "Vite", build `npm run build`, salida `dist`.
+- **GitHub Pages**: sube el contenido de `dist/` a la rama `gh-pages` (por ejemplo con `npx gh-pages -d dist`) y activa Pages en esa rama.
+
+## Controles
+
+| Acción | Teclado | Táctil |
+|---|---|---|
+| Moverse | WASD / flechas | Joystick virtual |
+| Interactuar / avanzar diálogo | E, Espacio, Enter | Botón E |
+| Objetivos | O | Botón O |
+| Menú (diario, misiones, logros, ajustes) | Esc (J abre el diario) | Botón ≡ |
+| Ayuda del juego | H o botón ? | Botón ? |
+| Fichas de la bandeja | 1-7 | Tocar ficha |
+| Depuración (solo `npm run dev`) | F9 | — |
+
+En las mesas: blackjack (P pedir, S plantarse, D doblar, V dividir), Hold'em (F retirarse, C pasar/igualar, R subir, A all-in).
+
+## Contenido
+
+- **Juegos**: tragaperras de 5 rodillos (10 líneas, comodines, giros gratis, bote progresivo) y la máquina maldita;
+  ruleta europea con todas las apuestas; blackjack (6 barajas, doblar, dividir, seguro, crupier se planta en 17);
+  Texas Hold'em contra bots con personalidad; video póker Jacks or Better; dados (Pass, Don't Pass, Come, Field); baccarat.
+- **Modo historia**: 5 capítulos con requisitos, misiones, 10 coleccionables con diario, préstamo por bancarrota,
+  torneo final contra el Sr. Velvet y 3 finales.
+- **NPCs especiales**: Lukeng (informante, cara o cruz / mayor-menor), Oier (duelo de dados), Daniel (tutoriales y arcade),
+  con medidor de amistad y bonus del 10 % al máximo.
+- **Tutoriales**: la primera vez en cada juego Daniel lo explica y ofrece una ronda de práctica con fichas de mentira.
+- **Modo libre**: todas las salas abiertas, sin historia, con recarga diaria gratuita en la caja.
+
+## Autoguardado
+
+Se guarda solo (tras cada ronda, al cambiar de sala o capítulo, al recoger coleccionables, tras diálogos importantes,
+cada 30 s y al cerrar la pestaña) en IndexedDB con respaldo en localStorage. Hay 3 ranuras, copia del guardado anterior,
+checksum para detectar ediciones a mano, número de versión con migraciones y exportación/importación por código de texto.
+
+## Personalizar sin tocar código
+
+Todo el contenido editable está en `src/story/`:
+
+| Archivo | Contenido |
+|---|---|
+| `chapters.json` | Requisitos de cada capítulo y reglas (préstamo, entrada VIP, final malo) |
+| `dialogs.json` | Diálogos, opciones de respuesta y qué dice cada NPC según el estado |
+| `npcs.json` | Dónde aparece cada NPC y cómo se mueve |
+| `collectibles.json` | Coleccionables y entradas del diario |
+| `quests.json` | Misiones secundarias y sus pasos |
+| `tutorials.json` | Tutoriales de Daniel, práctica guiada, ayuda en 4 pestañas y pistas |
+| `achievements.json` | Logros |
+
+Los textos de la interfaz están en `src/i18n/` (español por defecto e inglés). Los textos de historia admiten
+`{ "es": "...", "en": "..." }`; los que solo tienen español se muestran en español en ambos idiomas.
+
+Para usar arte propio, mira `public/assets/README.md`.
+
+## Estructura
+
+```
+src/core      RNG, estado, store de fichas, ajustes, i18n
+src/save      IndexedDB/localStorage, checksum, migraciones, exportar/importar
+src/games     Lógica de cada juego (logic.ts, testeada) y su escena Phaser
+src/story     Datos JSON de la historia, progresión, logros, controlador
+src/world     Salas, NPCs, controles
+src/gfx       Generadores de texturas pixel art (paleta de 32 colores)
+src/audio     Sintetizador Web Audio (música chiptune y efectos 8-bit)
+src/scenes    Título, ranuras, vestíbulo, diálogo, menús, finales...
+```

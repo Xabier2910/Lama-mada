@@ -14,7 +14,7 @@ import { txt, mini, drawPanel } from '../ui/widgets';
 import { PAL, COL } from '../gfx/palette';
 import { sfx } from '../audio/sfx';
 import { playMusic } from '../audio/music';
-import { setTouchMode } from '../ui/touch';
+import { setTouchMode, touch } from '../ui/touch';
 import { DIALOGS, COLLECTIBLES, addCollectible, type ActionOutcome } from '../story/storyState';
 import { hasNews, pickDialog, type DialogLine } from '../story/dialogEngine';
 import npcsJson from '../story/npcs.json';
@@ -343,7 +343,7 @@ export class LobbyScene extends Phaser.Scene {
     const g2 = this.add.graphics().setScrollFactor(0).setDepth(10000);
     drawPanel(g2, 318 - nt.width - 6, 1, nt.width + 8, 17, 'dark');
     if (!store.flag('hint_controls')) {
-      const hint = txt(this, 160, 168, 'E: hablar · O: objetivos · ESC: menú', {
+      const hint = txt(this, 160, 168, touch.enabled ? 'Joystick: mover · E: hablar' : 'E: hablar · O: objetivos · ESC: menú', {
         origin: [0.5, 0],
         color: PAL.white,
       })

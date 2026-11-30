@@ -71,8 +71,10 @@ En las mesas: blackjack (P pedir, S plantarse, D doblar, V dividir), Hold'em (F 
 - **NPCs especiales**: Lukeng (informante, cara o cruz / mayor-menor), Oier (duelo de dados), Daniel (tutoriales y arcade),
   con medidor de amistad y bonus del 10 % al máximo. E **Ibonardo**, el autoproclamado rey del casino: préstamos que
   nunca vuelven, un "sistema infalible", el minijuego "Doble o nada" y la misión "Rescatar a Ibonardo".
-- **Gilliguayo** (charlatán que va de mesa en mesa) y **Yamu** (siempre tranquilo, cuenta las calorías de cualquier cosa
-  y, muy de vez en cuando, comenta que la policía está en su casa). Gilliguayo se marcha todos los días a las 19:00 en punto.
+- **Gilliguayo** (charlatán de melena larga y bigote enorme que va de mesa en mesa) y **Yamu** (el más moderno del casino:
+  casi no habla, fanfarronea con total calma, cuenta las calorías de cualquier cosa y, muy de vez en cuando, comenta que
+  la policía está en su casa). Gilliguayo se marcha todos los días a las 19:00 en punto.
+- **Beto** y **Scooby**, su guardaespaldas: préstamos con intereses y visitas de cobro si no pagas.
 - **Tutoriales**: la primera vez en cada juego Daniel lo explica y ofrece una ronda de práctica con fichas de mentira.
 - **Modo libre**: todas las salas abiertas, sin historia, con recarga diaria gratuita en la caja.
 

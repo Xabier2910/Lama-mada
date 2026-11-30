@@ -437,8 +437,9 @@
       "label": "Beto"
     },
     {
-      "id": "beto_guard",
-      "sprite": "guard",
+      "id": "scooby",
+      "sprite": "scooby",
+      "label": "Scooby",
       "spots": [
         {
           "room": "bar",

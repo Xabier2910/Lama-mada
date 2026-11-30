@@ -61,17 +61,42 @@ export function gilliLeaveLine(d: SaveData = store.d): DialogLine {
 
 // ------------------------------------------------------------------ Yamu
 
-export type YamuTic = { kind: 'cal' | 'police'; id: string; text: string };
+export type YamuKind = 'gesture' | 'brag' | 'cal' | 'police';
+export type YamuTic = { kind: YamuKind; id: string; text: string };
 
-/** Un tic de Yamu: casi siempre calorías; muy de vez en cuando, lo de la policía. */
-export function yamuTic(rand: () => number = () => rng.next(), policeChance = 0.07): YamuTic {
-  const kind = rand() < policeChance ? 'police' : 'cal';
-  const id = pickFrom(kind === 'police' ? 'yamu_police' : 'yamu_cal', store.d, rand);
+const YAMU_POOL: Record<YamuKind, string> = { gesture: 'yamu_gesture', brag: 'yamu_brag', cal: 'yamu_cal', police: 'yamu_police' };
+
+/** Lo que hace Yamu, con probabilidades (police: muy de vez en cuando). */
+export function yamuPick(odds: Partial<Record<YamuKind, number>>, rand: () => number = () => rng.next()): YamuTic {
+  const kinds = Object.keys(odds) as YamuKind[];
+  const total = kinds.reduce((a, k) => a + (odds[k] ?? 0), 0);
+  let r = rand() * total;
+  let kind = kinds[kinds.length - 1];
+  for (const k of kinds) {
+    r -= odds[k] ?? 0;
+    if (r < 0) {
+      kind = k;
+      break;
+    }
+  }
+  const id = pickFrom(YAMU_POOL[kind], store.d, rand);
   return { kind, id, text: textOf(id) };
+}
+
+/** Tic de ambiente (bocadillo): calorías a menudo, fanfarronadas, algún "…" y, muy rara vez, la policía. */
+export function yamuTic(rand: () => number = () => rng.next(), policeChance = 0.07): YamuTic {
+  if (rand() < policeChance) return yamuPick({ police: 1 }, rand);
+  return yamuPick({ cal: 0.55, brag: 0.3, gesture: 0.15 }, rand);
+}
+
+/** Al tocarle: casi siempre un gesto o "…"; a veces fanfarronea; tics de vez en cuando. */
+export function yamuTouch(rand: () => number = () => rng.next()): YamuTic {
+  return yamuPick({ gesture: 0.55, brag: 0.25, cal: 0.14, police: 0.06 }, rand);
 }
 
 /** Lo has oído: cuenta para los logros "Contador oficial" y "Todo bien en casa". */
 export function heardYamu(t: YamuTic): void {
+  if (t.kind === 'gesture' || t.kind === 'brag') return;
   if (t.kind === 'police') {
     store.inc('yamu_police');
     return;

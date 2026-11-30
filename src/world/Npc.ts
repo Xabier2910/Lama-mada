@@ -33,6 +33,7 @@ const SHOUTS: Record<string, string[]> = {
   oier: ['SIIIETE!', 'TOMAAA!', 'ÑAM!', 'VAMOOOS!'],
   daniel: ['P=1/36', 'ERGO...', 'NIVEL 99'],
   lukeng: ['...', 'AY, LA PUERTA'],
+  gilliguayo: ['¡OYE, OYE!', 'TE CUENTO UNA', '¡JA, JA, JA!', 'Y ENTONCES...', '¡QUE TE LO DIGO YO!'],
 };
 
 /** NPC del vestíbulo: quieto, paseando o (Lukeng) entrando y saliendo por una puerta agachándose. */
@@ -215,15 +216,31 @@ export class Npc {
   /** Animación al hablar (a Ibonardo se le mueven las orejas). */
   talkAnim(): void {
     const who = this.def.sprite;
-    if (this.scene.anims.exists(`${who}-ears`)) {
-      this.sprite.play(`${who}-ears`);
+    // Ibonardo mueve las orejas; Gilliguayo, el bigote; Yamu solo asiente
+    const anim = ['ears', 'talk', 'nod'].map((k) => `${who}-${k}`).find((k) => this.scene.anims.exists(k));
+    if (anim) {
+      this.sprite.play(anim);
       this.sprite.once('animationcomplete', () => this.idleAnim());
     }
+  }
+
+  /** Cambia de sprite sobre la marcha (Gilliguayo serio a las 19:00). */
+  setLook(sprite: string): void {
+    ensureCharAnims(this.scene, sprite);
+    this.def = { ...this.def, sprite };
+    this.sprite.anims.stop();
+    this.sprite.setTexture(`char-${sprite}`, 0);
   }
 
   idleAnim(): void {
     if (this.facing !== 'down') return;
     const who = this.def.sprite;
+    if (who === 'gilliguayo_serio') {
+      // serio: ni respira el bigote
+      this.sprite.anims.stop();
+      this.sprite.setFrame(0);
+      return;
+    }
     this.sprite.play(who === 'daniel' ? `${who}-shine` : `${who}-idle`, true);
   }
 
@@ -301,7 +318,11 @@ export class Npc {
     if (time > this.nextShout && !this.hidden && SHOUTS[this.def.sprite]) {
       this.nextShout = time + Phaser.Math.Between(9000, 18000);
       if (this.def.sprite === 'oier') this.cheer(Phaser.Utils.Array.GetRandom(SHOUTS.oier));
-      else this.shout(Phaser.Utils.Array.GetRandom(SHOUTS[this.def.sprite]));
+      else {
+        this.shout(Phaser.Utils.Array.GetRandom(SHOUTS[this.def.sprite]));
+        // Gilliguayo no calla: el bigote se le mueve
+        if (this.def.sprite === 'gilliguayo' && !this.scripted) this.talkAnim();
+      }
     }
     const behavior = this.spot.behavior ?? 'static';
     if (behavior === 'wander') this.updateWander(time);

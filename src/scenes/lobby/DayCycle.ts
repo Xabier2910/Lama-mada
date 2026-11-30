@@ -289,11 +289,9 @@ export class DayCycle {
     if (!g || g.hidden || g.leaving) return;
     const sm = s.scene;
     if (sm.isActive('Dialog')) {
-      if (this.talkingWith === 'gilliguayo') {
-        // corta la conversación a medias
-        (sm.get('Dialog') as DialogScene).cut();
-        s.time.delayedCall(60, () => this.gilliSeven());
-      } else this.pendingGilli = true;
+      // si hablas con él, corta la conversación a medias; si no, espera a que acabe el diálogo
+      this.pendingGilli = true;
+      if (this.talkingWith === 'gilliguayo') (sm.get('Dialog') as DialogScene).cut();
       return;
     }
     if (s.busy || this.cinematic) {
@@ -306,6 +304,8 @@ export class DayCycle {
     s.player.setVelocity(0, 0);
     g.talking = true;
     g.sprite.setVelocity(0, 0);
+    // se pone serio: el bigote también (quieto y recto)
+    g.setLook('gilliguayo_serio');
     g.faceTowards(s.player.x, s.player.y);
     duckMusic(true);
     const cam = s.cameras.main;
@@ -335,7 +335,9 @@ export class DayCycle {
     const y = s.npc('yamu');
     if (!y || y.hidden || y.talking || y.leaving || y.scripted) return;
     const tic = yamuTic();
-    y.say(tic.text, 5000);
+    // los gestos, en el bocadillo, son solo "..." (y asiente)
+    y.say(tic.kind === 'gesture' ? '...' : tic.text, tic.kind === 'gesture' ? 2500 : 5000);
+    if (tic.kind === 'gesture') y.talkAnim();
     const near = Phaser.Math.Distance.Between(s.player.x, s.player.y, y.sprite.x, y.sprite.y) < 170;
     if (near) heardYamu(tic);
     if (tic.kind === 'police') {

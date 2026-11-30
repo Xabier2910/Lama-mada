@@ -5,7 +5,7 @@ import { minutesUntilEndOf } from '../core/time';
 /**
  * Beto, el prestamista del reservado del bar. Lógica pura sobre la partida:
  * préstamos con interés compuesto por día de juego (del reloj del juego), fecha límite, y la "visita"
- * de su guardaespaldas si no pagas (embargo de un objeto o una sala cerrada).
+ * de Scooby, su guardaespaldas, si no pagas (embargo de un objeto o una sala cerrada).
  */
 export const BETO = cfg;
 
@@ -104,7 +104,7 @@ export function overdue(d: SaveData): boolean {
   return debt(d) > 0 && gameDay(d) > dueDay(d);
 }
 
-/** ¿Toca visita del guardaespaldas? (como mucho una por día de juego) */
+/** ¿Toca visita de Beto y Scooby? (como mucho una por día de juego) */
 export function visitDue(d: SaveData): boolean {
   accrue(d);
   return overdue(d) && (d.counters[C.visit] ?? 0) < gameDay(d);

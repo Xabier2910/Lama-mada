@@ -10,6 +10,14 @@ describe('dialogs.json', () => {
     expect(validateDialogFile(file)).toEqual([]);
   });
 
+  it('el guardaespaldas de Beto se llama Scooby', () => {
+    expect(file.speakers.scooby?.name).toBe('Scooby');
+    expect(file.speakers.guard).toBeUndefined();
+    const text = JSON.stringify(file.dialogs);
+    expect(text).not.toMatch(/el guardaespaldas/i);
+    expect(text).toContain('Scooby, acompaña al amigo a la salida');
+  });
+
   it('elige diálogos según condiciones', () => {
     const d = createNewSave(0, 'story');
     expect(pickDialog(file, 'oldman', d)).toBe('oldman_intro');

@@ -8,8 +8,10 @@ import { PAL, type PalName } from './palette';
  *  0-2 abajo (quieto, paso A, paso B) · 3-5 arriba · 6-8 lado (derecha; izquierda = flipX)
  *  9 idle (respira/parpadea) · 10 especial (Lukeng se agacha, Oier salta, Daniel brillo de gafas)
  */
-export type Hair = 'short' | 'long' | 'bald' | 'slick' | 'bun' | 'fluffy' | 'cap' | 'capback' | 'hat' | 'mop';
-export type Extra = 'backpack' | 'food' | 'bowtie' | 'tie' | 'glasses' | 'beard' | 'vest' | 'skirt' | 'shades' | 'ears' | 'earsUp' | 'chain' | 'holes' | 'baggy';
+export type Hair = 'short' | 'long' | 'bald' | 'slick' | 'bun' | 'fluffy' | 'cap' | 'capback' | 'hat' | 'mop' | 'quiff';
+export type Extra =
+  | 'backpack' | 'food' | 'bowtie' | 'tie' | 'glasses' | 'beard' | 'vest' | 'skirt' | 'shades' | 'ears' | 'earsUp' | 'chain' | 'holes' | 'baggy'
+  | 'longhair' | 'mustache' | 'mustacheFlat' | 'earpiece' | 'shadesGold' | 'stripes' | 'sneakers' | 'earring';
 
 export interface CharSpec {
   key: string;
@@ -54,10 +56,13 @@ export const CHARS: CharSpec[] = [
   { key: 'patron5', ...base, hair: 'slick', skin: 'skin1', hairC: 'brown', hairHi: 'orange', shirt: 'white', accent: 'pink', pants: 'white', shoes: 'night0' },
   { key: 'patron6', ...base, hair: 'fluffy', skin: 'skin2', hairC: 'pink', hairHi: 'pinkLight', shirt: 'night3', accent: 'cyan', pants: 'night1', shoes: 'white' },
   { key: 'patron7', ...base, hair: 'short', skin: 'skin2', hairC: 'grey1', shirt: 'redDark', accent: 'gold', pants: 'night0', shoes: 'night0', extras: ['tie'] },
-  // Gilliguayo y Yamu: aspecto ochentero neutro PROVISIONAL (pendiente de que se decida su aspecto).
-  { key: 'gilliguayo', ...base, hair: 'mop', skin: 'skin1', hairC: 'darkBrown', hairHi: 'brown', shirt: 'blue', accent: 'white', pants: 'night3', shoes: 'white' },
-  { key: 'gilliguayo_serio', ...base, hair: 'mop', skin: 'skin1', hairC: 'darkBrown', hairHi: 'brown', shirt: 'blue', accent: 'white', pants: 'night3', shoes: 'white' },
-  { key: 'yamu', ...base, hair: 'short', skin: 'skin2', hairC: 'night0', hairHi: 'night3', shirt: 'felt', accent: 'cream', pants: 'grey3', shoes: 'brown' },
+  // Gilliguayo: pelo largo por debajo de los hombros y un bigote enorme que se mueve al hablar.
+  // De serio (19:00), el bigote se queda quieto y recto.
+  { key: 'gilliguayo', ...base, hair: 'long', skin: 'skin1', hairC: 'darkBrown', hairHi: 'brown', shirt: 'blue', accent: 'white', pants: 'night3', shoes: 'white', extras: ['longhair', 'mustache'] },
+  { key: 'gilliguayo_serio', ...base, hair: 'long', skin: 'skin1', hairC: 'darkBrown', hairHi: 'brown', shirt: 'blue', accent: 'white', pants: 'night3', shoes: 'white', extras: ['longhair', 'mustache', 'mustacheFlat'] },
+  // Yamu: el más moderno del casino, un paso por delante de los 80. Chaqueta blanca de diseño con franjas de neón,
+  // tupé cuidado, gafas de sol de marca con montura dorada, cadena, pendiente y zapatillas carísimas.
+  { key: 'yamu', ...base, hair: 'quiff', skin: 'skin2', hairC: 'night0', hairHi: 'cyan', shirt: 'white', accent: 'pink', pants: 'night0', shoes: 'white', extras: ['shadesGold', 'chain', 'stripes', 'sneakers', 'earring'] },
   { key: 'croupier2', ...base, hair: 'short', skin: 'skin2', hairC: 'darkBrown', shirt: 'white', accent: 'redDark', pants: 'night0', shoes: 'night0', extras: ['vest', 'bowtie'] },
   // --- NPCs especiales ---
   // Lukeng: casi el doble de alto que el jugador, flaquísimo, brazos y piernas largos.
@@ -69,8 +74,8 @@ export const CHARS: CharSpec[] = [
   { key: 'ibonardo', h: 13, headW: 8, headH: 7, bodyW: 6, bodyH: 3, legH: 2, legW: 2, armW: 1, hair: 'capback', hat: 'red', skin: 'skin1', hairC: 'brown', shirt: 'darkBrown', accent: 'gold', pants: 'blue', shoes: 'white', extras: ['ears', 'shades', 'chain', 'holes', 'baggy'] },
   // Ibonardo rescatado: ropa limpia, orejas levantadas y contento.
   { key: 'ibonardo_ok', h: 13, headW: 8, headH: 7, bodyW: 6, bodyH: 3, legH: 2, legW: 2, armW: 1, hair: 'mop', skin: 'skin1', hairC: 'brown', hairHi: 'orange', shirt: 'white', accent: 'cyan', pants: 'night3', shoes: 'white', extras: ['ears', 'earsUp'] },
-  // Guardaespaldas de Beto: grande, traje negro, gafas de sol y calvo.
-  { key: 'guard', h: 20, headW: 10, headH: 8, bodyW: 12, bodyH: 6, legH: 4, legW: 4, armW: 2, hair: 'bald', skin: 'skin2', hairC: 'night1', shirt: 'night1', accent: 'white', pants: 'night1', shoes: 'night0', extras: ['shades', 'tie'] },
+  // Scooby, el guardaespaldas de Beto: grandullón, traje oscuro, gafas de sol, auricular y calvo.
+  { key: 'scooby', h: 20, headW: 10, headH: 8, bodyW: 12, bodyH: 6, legH: 4, legW: 4, armW: 2, hair: 'bald', skin: 'skin2', hairC: 'night1', shirt: 'night1', accent: 'white', pants: 'night1', shoes: 'night0', extras: ['shades', 'tie', 'earpiece'] },
   { key: 'daniel', h: 14, headW: 10, headH: 8, bodyW: 12, bodyH: 4, legH: 2, legW: 3, hair: 'mop', skin: 'skin1', hairC: 'darkBrown', hairHi: 'brown', shirt: 'feltDark', accent: 'feltLight', pants: 'night3', shoes: 'red', extras: ['glasses', 'backpack'] },
 ];
 
@@ -122,7 +127,8 @@ function drawChar(s: CharSpec, dir: Dir, step: number, mode: 'normal' | 'idle' |
   const legTop = feetY - legH + 1;
   const bodyH = s.bodyH - (crouch ? 1 : 0);
   const bodyTop = legTop - bodyH + breathe;
-  const headTop = bodyTop - s.headH + (crouch ? 1 : 0);
+  const nod = mode === 'special' && s.key === 'yamu' ? 1 : 0;
+  const headTop = bodyTop - s.headH + (crouch ? 1 : 0) + nod;
   const armW = s.armW ?? 2;
   const ex = s.extras ?? [];
 
@@ -151,6 +157,11 @@ function drawChar(s: CharSpec, dir: Dir, step: number, mode: 'normal' | 'idle' |
       fill(b, lx, feetY - up1, lw, 1, s.shoes);
       fill(b, rx, feetY - up2, lw, 1, s.shoes);
     }
+  }
+
+  if (ex.includes('sneakers')) {
+    // zapatillas caras: suela de neón
+    for (let x = 0; x < W; x++) if (b[feetY][x] === PAL[s.shoes]) px(b, x, feetY, x % 2 ? 'pink' : 'cyan');
   }
 
   // --- mochila (detrás del cuerpo) ---
@@ -210,6 +221,13 @@ function drawChar(s: CharSpec, dir: Dir, step: number, mode: 'normal' | 'idle' |
       px(b, tx + tw - 2, bodyTop, 'orange');
     }
     if (ex.includes('skirt')) fill(b, tx - 1, bodyTop + bodyH - 1, tw + 2, 2, s.shirt);
+    if (ex.includes('stripes')) {
+      // chaqueta de diseño con franjas de neón
+      px(b, tx, bodyTop + 1, 'cyan');
+      px(b, tx + 1, bodyTop + 2, 'cyan');
+      px(b, tx + tw - 1, bodyTop + 1, 'pink');
+      px(b, tx + tw - 2, bodyTop + 2, 'pink');
+    }
   }
 
   // --- brazos ---
@@ -230,6 +248,10 @@ function drawChar(s: CharSpec, dir: Dir, step: number, mode: 'normal' | 'idle' |
     fill(b, bx0 + s.bodyW, bodyTop + 1 + Math.max(0, -swing), armW, armLen - 1, s.shirt);
     fill(b, bx0 - armW, bodyTop + armLen + Math.max(0, swing) - 1, armW, 1, s.skin);
     fill(b, bx0 + s.bodyW, bodyTop + armLen + Math.max(0, -swing) - 1, armW, 1, s.skin);
+    if (ex.includes('stripes')) {
+      fill(b, bx0 - armW, bodyTop + 1 + Math.max(0, swing), armW, 1, 'cyan');
+      fill(b, bx0 + s.bodyW, bodyTop + 1 + Math.max(0, -swing), armW, 1, 'pink');
+    }
     if (ex.includes('food') && dir === 'down') {
       // bocadillo en la mano derecha
       fill(b, bx0 + s.bodyW + armW - 1, bodyTop + armLen - 3, 3, 3, 'goldDark');
@@ -254,15 +276,36 @@ function drawChar(s: CharSpec, dir: Dir, step: number, mode: 'normal' | 'idle' |
       fill(b, hx, headTop + 3, 1, s.headH - 4, s.hairC);
       fill(b, hx + hw - 1, headTop + 3, 1, s.headH - 4, s.hairC);
     } else blob(b, hx - (round ? 1 : 0), headTop, hw + (round ? 2 : 0), s.headH - 1, s.hairC);
-    if (s.hair === 'long') fill(b, hx, headTop + 2, hw, s.headH + 2, s.hairC);
+    if (s.hair === 'long') {
+      if (ex.includes('longhair')) fill(b, hx + 1, headTop + 2, hw - 2, s.headH + 5, s.hairC);
+      else fill(b, hx, headTop + 2, hw, s.headH + 2, s.hairC);
+    }
     if (s.hair === 'bun') blob(b, cx - 2, headTop - 2, 4, 3, s.hairC);
+    if (s.hair === 'quiff') blob(b, hx + 1, headTop - 2, hw - 2, 3, s.hairC);
   } else {
+    if (s.hair === 'quiff') {
+      // tupé alto y cuidado, con brillo
+      blob(b, hx + 1, headTop - 3, hw - 2, 4, s.hairC);
+      px(b, hx + 3, headTop - 3, hi);
+      px(b, hx + 4, headTop - 2, hi);
+      if (dir === 'side') blob(b, hx + hw - 5, headTop - 3, 5, 3, s.hairC);
+    }
     if (s.hair !== 'bald') {
       blob(b, hx - (s.hair === 'fluffy' ? 1 : 0), headTop - (s.hair === 'fluffy' ? 1 : 0), hw + (s.hair === 'fluffy' ? 2 : 0), hairRows + 1, s.hairC);
       if (dir === 'side') fill(b, hx, headTop, 3, s.headH - 2, s.hairC);
       if (s.hair === 'long') {
-        fill(b, hx, headTop + 2, 2, s.headH + 2, s.hairC);
-        if (dir === 'down') fill(b, hx + hw - 2, headTop + 2, 2, s.headH + 2, s.hairC);
+        // melena: por debajo de los hombros si es 'longhair'
+        const long = ex.includes('longhair');
+        const lh = s.headH + (long ? 6 : 2);
+        if (long) {
+          // la melena cae por fuera de la cara, por debajo de los hombros
+          fill(b, hx - 1, headTop + 2, 2, lh, s.hairC);
+          if (dir === 'down') fill(b, hx + hw - 1, headTop + 2, 2, lh, s.hairC);
+          if (dir === 'side') fill(b, hx - 1, headTop + 2, 4, lh, s.hairC);
+        } else {
+          fill(b, hx, headTop + 2, 2, lh, s.hairC);
+          if (dir === 'down') fill(b, hx + hw - 2, headTop + 2, 2, lh, s.hairC);
+        }
       }
       if (s.hair === 'mop') {
         px(b, hx + 2, headTop + hairRows, s.hairC);
@@ -294,6 +337,12 @@ function drawChar(s: CharSpec, dir: Dir, step: number, mode: 'normal' | 'idle' |
           if (shine) px(b, gx, eyeY - 1, 'white');
         }
         px(b, cx, eyeY, 'grey1');
+      } else if (ex.includes('shadesGold')) {
+        // gafas de marca: montura dorada y cristales degradados
+        fill(b, e1 - 1, eyeY, hw - 2, 1, 'gold');
+        fill(b, e1, eyeY + 1, 2, 1, 'purple');
+        fill(b, e2, eyeY + 1, 2, 1, 'purple');
+        px(b, e1, eyeY + 1, 'pinkLight');
       } else if (ex.includes('shades')) {
         fill(b, e1 - 1, eyeY, hw - 2, 1, 'night0');
         fill(b, e1, eyeY + 1, 2, 1, 'night0');
@@ -312,17 +361,53 @@ function drawChar(s: CharSpec, dir: Dir, step: number, mode: 'normal' | 'idle' |
         fill(b, cx - 1, eyeY + 3, 2, 1, s.key === 'oier' ? 'redDark' : 'skin2');
       }
       if (ex.includes('beard')) fill(b, hx + 1, eyeY + 2, hw - 2, s.headH - (eyeY - headTop) - 2, s.hairC);
+      if (ex.includes('mustache')) {
+        // bigotazo: lo primero que se ve. Al hablar (frame especial) se mueve; de serio, quieto y recto.
+        const my = eyeY + 2;
+        const mc = 'night0';
+        if (ex.includes('mustacheFlat')) {
+          fill(b, cx - 6, my + 1, 12, 2, mc);
+        } else {
+          const talk = mode === 'special' ? 1 : 0;
+          const lift = mode === 'idle' ? -1 : 0;
+          fill(b, cx - 5, my + talk, 10, 2, mc);
+          fill(b, cx - 6, my + 1 + talk + lift, 1, 3, mc);
+          fill(b, cx + 5, my + 1 + talk + lift, 1, 3, mc);
+          px(b, cx - 3, my + talk, s.hairC);
+          px(b, cx + 2, my + talk, s.hairC);
+          if (talk) fill(b, cx - 1, my + 2 + talk, 2, 1, 'redDark');
+        }
+      }
+      if (ex.includes('earpiece')) {
+        // auricular con su cable rizado
+        px(b, hx + hw, eyeY, 'grey1');
+        px(b, hx + hw, eyeY + 1, 'white');
+        px(b, hx + hw - 1, eyeY + 2, 'white');
+      }
+      if (ex.includes('earring')) px(b, hx - 1, eyeY + 1, 'gold');
     } else if (dir === 'side') {
       const e = hx + hw - 3;
       if (ex.includes('glasses')) {
         fill(b, e - 1, eyeY - 1, 3, 3, 'grey1');
         px(b, e, eyeY, mode === 'special' ? 'white' : 'cyan');
+      } else if (ex.includes('shadesGold')) {
+        fill(b, e - 1, eyeY, 4, 1, 'gold');
+        fill(b, e - 1, eyeY + 1, 3, 1, 'purple');
       } else if (ex.includes('shades')) fill(b, e - 1, eyeY, 4, 2, 'night0');
       else {
         px(b, e, eyeY, 'night0');
         if (!blink) px(b, e, eyeY + 1, 'night0');
       }
       if (ex.includes('beard')) fill(b, e - 3, eyeY + 2, 4, 2, s.hairC);
+      if (ex.includes('mustache')) {
+        const talk = mode === 'special' && !ex.includes('mustacheFlat') ? 1 : 0;
+        fill(b, e - 3, eyeY + 2 + talk, 6, 2, 'night0');
+        if (!ex.includes('mustacheFlat')) fill(b, e + 3, eyeY + 2 + talk, 1, 2, 'night0');
+      }
+      if (ex.includes('earpiece')) {
+        px(b, hx + 2, eyeY, 'grey1');
+        px(b, hx + 2, eyeY + 1, 'white');
+      }
     }
   }
   // orejas enormes (se mueven al hablar/emocionarse y hacen sombra en la cara)
@@ -422,6 +507,8 @@ export function ensureCharAnims(scene: Phaser.Scene, who: string): void {
   mk('idle', [0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 9, 9], 4);
   mk('special', [10], 1, 0);
   if (who === 'oier') mk('cheer', [10, 0, 10, 0, 10, 0], 6, 0);
+  if (who === 'gilliguayo') mk('talk', [10, 0, 10, 0, 10, 0, 10, 0], 7, 0);
+  if (who === 'yamu') mk('nod', [0, 10, 0, 10, 0], 4, 0);
   if (who === 'daniel') mk('shine', [0, 0, 0, 0, 0, 0, 10, 0, 0, 9, 0, 0, 0, 0], 5);
   if (who.startsWith('ibonardo')) {
     mk('ears', [0, 9, 0, 10, 0, 9], 8, 0);
@@ -447,13 +534,16 @@ const PORTRAIT_SHAPES: Record<string, PortraitSpec> = {
   ibonardo_ok: { bg: ['teal', 'cyanDark'], faceW: 12, faceH: 15 },
   gilliguayo: { bg: ['blue', 'cyanDark'], faceW: 15, faceH: 17 },
   gilliguayo_serio: { bg: ['night0', 'redDark'], faceW: 15, faceH: 17 },
-  yamu: { bg: ['feltDark', 'teal'], faceW: 15, faceH: 17 },
+  yamu: { bg: ['pinkDark', 'cyanDark'], faceW: 14, faceH: 17 },
 };
 
 export function ellipse(ctx: CanvasRenderingContext2D, cx: number, cy: number, rx: number, ry: number, c: PalName | string): void {
   for (let y = -ry; y <= ry; y++)
     for (let x = -rx; x <= rx; x++) if ((x * x) / (rx * rx) + (y * y) / (ry * ry) <= 1.05) dot(ctx, cx + x, cy + y, c);
 }
+
+/** Variante "hablando" del retrato (bigote que se mueve). */
+let TALK = false;
 
 function drawPortrait(ctx: CanvasRenderingContext2D, s: CharSpec, ox: number): void {
   const shape = PORTRAIT_SHAPES[s.key] ?? { bg: ['night2', 'purple'] as [PalName, PalName], faceW: 15, faceH: 17 };
@@ -503,10 +593,23 @@ function drawPortrait(ctx: CanvasRenderingContext2D, s: CharSpec, ox: number): v
     dot(ctx, cx - 9, 30, 'night0');
     dot(ctx, cx + 8, 29, 'skin1');
   }
-  // pelo de fondo (largo)
+  // pelo de fondo (largo; con 'longhair', melena que cae por encima de los hombros)
   if (s.hair === 'long') {
-    ellipse(ctx, cx, cy + 2, rx + 3, ry + 3, s.hairC);
-    rect(ctx, cx - rx - 3, cy, rx * 2 + 6, 14, s.hairC);
+    const long = ex.includes('longhair');
+    if (long) {
+      // melena por debajo de los hombros: dos cortinas a los lados de la cara
+      const hl = s.hairHi ?? s.hairC;
+      ellipse(ctx, cx, cy - 2, rx + 4, ry, s.hairC);
+      rect(ctx, cx - rx - 5, cy - 3, 6, 34 - cy, s.hairC);
+      rect(ctx, cx + rx - 1, cy - 3, 6, 34 - cy, s.hairC);
+      for (let y = cy; y < 31; y += 3) {
+        dot(ctx, cx - rx - 3, y, hl);
+        dot(ctx, cx + rx + 2, y + 1, hl);
+      }
+    } else {
+      ellipse(ctx, cx, cy + 2, rx + 3, ry + 3, s.hairC);
+      rect(ctx, cx - rx - 3, cy, rx * 2 + 6, 14, s.hairC);
+    }
   }
   // cara
   ellipse(ctx, cx, cy, rx, ry, s.skin);
@@ -549,6 +652,15 @@ function drawPortrait(ctx: CanvasRenderingContext2D, s: CharSpec, ox: number): v
       ellipse(ctx, cx, cy - ry - 3, 4, 3, s.hairC);
       dot(ctx, cx - 2, cy - ry - 4, hi);
       break;
+    case 'quiff':
+      // tupé alto, peinado hacia atrás y con brillo
+      ellipse(ctx, cx, cy - ry + 2, rx + 1, 4, s.hairC);
+      ellipse(ctx, cx + 1, cy - ry - 1, rx, 4, s.hairC);
+      ellipse(ctx, cx + 3, cy - ry - 3, rx - 3, 2, s.hairC);
+      for (const [x, y] of [[-3, -ry - 2], [-1, -ry - 3], [1, -ry - 4], [4, -ry - 4]]) dot(ctx, cx + x, cy + y, hi);
+      rect(ctx, cx - rx - 1, cy - ry + 2, 2, 5, s.hairC);
+      rect(ctx, cx + rx, cy - ry + 2, 2, 5, s.hairC);
+      break;
     case 'slick':
       ellipse(ctx, cx, cy - ry + 2, rx + 1, 4, s.hairC);
       for (let k = -rx + 1; k < rx; k += 3) dot(ctx, cx + k, cy - ry + 1, hi);
@@ -575,6 +687,16 @@ function drawPortrait(ctx: CanvasRenderingContext2D, s: CharSpec, ox: number): v
   } else if (ex.includes('shades')) {
     rect(ctx, e1 - 2, ey - 1, e2 - e1 + 5, 3, 'night0');
     dot(ctx, e1 - 1, ey - 1, 'pink');
+  } else if (ex.includes('shadesGold')) {
+    // gafas de marca: montura dorada y cristales degradados
+    rect(ctx, e1 - 2, ey - 2, e2 - e1 + 6, 1, 'gold');
+    rect(ctx, e1 - 2, ey - 1, 5, 3, 'purple');
+    rect(ctx, e2 - 1, ey - 1, 5, 3, 'purple');
+    rect(ctx, e1 - 2, ey + 1, 5, 1, 'pinkDark');
+    rect(ctx, e2 - 1, ey + 1, 5, 1, 'pinkDark');
+    dot(ctx, e1 - 1, ey - 1, 'pinkLight');
+    dot(ctx, e2, ey - 1, 'pinkLight');
+    dot(ctx, e1 + 3, ey - 1, 'gold');
   } else if (s.key === 'yamu') {
     // ojos entornados: siempre tranquilo
     rect(ctx, e1, ey, 2, 2, 'white');
@@ -616,11 +738,11 @@ function drawPortrait(ctx: CanvasRenderingContext2D, s: CharSpec, ox: number): v
     rect(ctx, cx - 3, ey + 4, 6, 2, 'redDark');
     rect(ctx, cx - 2, ey + 4, 4, 1, 'white');
   } else if (s.key === 'gilliguayo') {
-    // sonrisa de charlatán
-    rect(ctx, cx - 3, ey + 4, 6, 2, 'redDark');
-    rect(ctx, cx - 2, ey + 4, 4, 1, 'white');
+    // sonrisa de charlatán (debajo del bigote); hablando, la boca se abre
+    if (TALK) rect(ctx, cx - 2, ey + 6, 4, 3, 'redDark');
+    else rect(ctx, cx - 2, ey + 8, 4, 1, 'redDark');
   } else if (s.key === 'gilliguayo_serio') {
-    rect(ctx, cx - 3, ey + 5, 6, 1, 'night0');
+    rect(ctx, cx - 2, ey + 8, 4, 1, 'night0');
   } else if (s.key === 'yamu') {
     // media sonrisa tranquila
     rect(ctx, cx - 2, ey + 5, 4, 1, 'skin3');
@@ -634,6 +756,38 @@ function drawPortrait(ctx: CanvasRenderingContext2D, s: CharSpec, ox: number): v
   if (ex.includes('beard')) {
     ellipse(ctx, cx, cy + ry - 2, rx - 1, 4, s.hairC);
     rect(ctx, cx - 2, ey + 4, 4, 1, 'night0');
+  }
+  if (ex.includes('mustache')) {
+    const hl = s.hairC;
+    const mc = 'night0';
+    if (ex.includes('mustacheFlat')) {
+      // serio: bigote quieto y recto
+      rect(ctx, cx - 9, ey + 4, 18, 3, mc);
+      for (const k of [-7, -3, 1, 5]) dot(ctx, cx + k, ey + 4, hl);
+    } else {
+      // bigotazo poblado con las puntas caídas; al hablar sube y baja
+      const m = ey + 4 - (TALK ? 1 : 0);
+      ellipse(ctx, cx - 4, m, 5, 2, mc);
+      ellipse(ctx, cx + 4, m, 5, 2, mc);
+      rect(ctx, cx - 10, m + 1, 3, 4, mc);
+      rect(ctx, cx + 7, m + 1, 3, 4, mc);
+      dot(ctx, cx - 10, m + 5, mc);
+      dot(ctx, cx + 9, m + 5, mc);
+      for (const k of [-7, -4, -1, 2, 5]) dot(ctx, cx + k, m - 1, hl);
+    }
+  }
+  if (ex.includes('earpiece')) {
+    // auricular y cable rizado hasta el cuello
+    dot(ctx, cx + rx + 1, cy + 1, 'white');
+    for (let y = cy + 2; y < 30; y++) dot(ctx, cx + rx + 1 + ((y >> 1) % 2), y, 'grey1');
+  }
+  if (ex.includes('earring')) dot(ctx, cx - rx - 1, cy + 3, 'gold');
+  if (ex.includes('stripes')) {
+    // chaqueta de diseño: solapas con franjas de neón
+    rect(ctx, cx - 8, 27, 2, 5, 'cyan');
+    rect(ctx, cx + 6, 27, 2, 5, 'pink');
+    rect(ctx, cx - 11, 29, 2, 3, 'pink');
+    rect(ctx, cx + 9, 29, 2, 3, 'cyan');
   }
   if (s.key === 'txomin') {
     rect(ctx, cx - 4, ey + 4, 3, 1, s.hairC);
@@ -656,6 +810,11 @@ function drawPortrait(ctx: CanvasRenderingContext2D, s: CharSpec, ox: number): v
 export function generatePortraits(scene: Phaser.Scene): void {
   for (const s of CHARS) {
     makeTexture(scene, `portrait-${s.key}`, 32, 32, (ctx) => drawPortrait(ctx, s, 0));
+    if (s.extras?.includes('mustache') && !s.extras.includes('mustacheFlat')) {
+      TALK = true;
+      makeTexture(scene, `portrait-${s.key}-talk`, 32, 32, (ctx) => drawPortrait(ctx, s, 0));
+      TALK = false;
+    }
   }
   // "Txomin" en sombra (antes de revelarse)
   makeTexture(scene, 'portrait-shadow', 32, 32, (ctx) => {

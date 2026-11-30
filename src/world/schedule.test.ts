@@ -30,7 +30,7 @@ describe('horarios de los NPCs (schedules.json)', () => {
     expect(onShift('beto', 'bar', parseHM('21:59'))).toBe(false);
     expect(onShift('beto', 'bar', parseHM('22:00'))).toBe(true);
     expect(onShift('beto', 'bar', parseHM('03:59'))).toBe(true);
-    expect(onShift('beto_guard', 'bar', parseHM('12:00'))).toBe(false);
+    expect(onShift('scooby', 'bar', parseHM('12:00'))).toBe(false);
   });
 
   it('Gilliguayo va de mesa en mesa y se va a las 19:00', () => {

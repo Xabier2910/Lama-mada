@@ -141,6 +141,7 @@ export class DialogScene extends Phaser.Scene {
     this.portrait.setVisible(!narrator && !!portrait && this.textures.exists(portrait));
     if (this.portrait.visible) this.portrait.setTexture(portrait);
     this.shineKey = this.portrait.visible && this.textures.exists(`${portrait}-shine`) ? portrait : '';
+    this.talkKey = this.portrait.visible && this.textures.exists(`${portrait}-talk`) ? portrait : '';
     this.body.setX(narrator ? 10 : 46);
     this.body.setWordWrapWidth(narrator ? 300 : 266);
     this.body.setColor(narrator ? PAL.cyan : PAL.white);
@@ -174,10 +175,13 @@ export class DialogScene extends Phaser.Scene {
   }
 
   private shineKey = '';
+  /** Retratos que se mueven al hablar (el bigote de Gilliguayo). */
+  private talkKey = '';
 
   update(t: number, dt: number): void {
     // retratos con brillo (el diente de oro de Beto)
     if (this.shineKey) this.portrait.setTexture(Math.floor(t / 450) % 4 === 0 ? `${this.shineKey}-shine` : this.shineKey);
+    if (this.talkKey) this.portrait.setTexture(this.typing && Math.floor(t / 130) % 2 === 0 ? `${this.talkKey}-talk` : this.talkKey);
     if (!this.typing) return;
     const ms = msPerChar();
     this.acc += dt;

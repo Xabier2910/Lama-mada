@@ -31,7 +31,7 @@
     ],
     "txomin": [{ "from": "07:00", "to": "04:00" }],
     "beto": [{ "from": "22:00", "to": "04:00" }],
-    "beto_guard": [{ "from": "22:00", "to": "04:00" }],
+    "scooby": [{ "from": "22:00", "to": "04:00" }],
     "gilliguayo": [
       { "from": "12:00", "to": "15:00", "room": "bar" },
       { "from": "15:00", "to": "19:00", "room": "tables" }
@@ -53,7 +53,7 @@
     "basement": { "from": "20:00", "to": "04:00", "msg": "El sótano solo abre de noche: de 20:00 a 4:00." }
   },
   "notes": {
-    "beto": "El reservado de Beto (y su guardaespaldas) solo funciona de 22:00 a 4:00.",
+    "beto": "El reservado de Beto (y Scooby, su guardaespaldas) solo funciona de 22:00 a 4:00.",
     "gilliguayo": "A las 19:00 en punto se pone serio y se marcha, esté donde esté. No vuelve hasta el día siguiente.",
     "patron4-7": "Clientes extra de noche: el casino se llena a partir de las 20:00-22:00."
   }

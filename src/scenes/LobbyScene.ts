@@ -194,7 +194,7 @@ export class LobbyScene extends Phaser.Scene {
         const door = this.room.doors.find((dd) => dd.x === x && dd.y === y);
         let solid = SOLID_CHARS.has(ch);
         if (door) {
-          // las salas cerradas por el guardaespaldas de Beto también se bloquean
+          // las salas cerradas por Scooby (el guardaespaldas de Beto) también se bloquean
           const open = isUnlocked(door.lock, store.d) && !roomBlocked(store.d, door.to) && roomOpen(door.to, store.d.time.minute);
           solid = !open;
           if (!open) tile = ch === 'E' ? T.elevatorLocked : ch === 'v' ? T.stairsLocked : T.doorLocked;
@@ -277,14 +277,14 @@ export class LobbyScene extends Phaser.Scene {
       const closed = !roomOpen(door.to, store.d.time.minute);
       if (isUnlocked(door.lock, store.d) && !blocked && !closed) continue;
       if (blocked) {
-        // el guardaespaldas vigila la puerta
+        // Scooby vigila la puerta
         const top = door.y <= 1;
         const gy = (top ? door.y + 2 : door.y) * TILE - 2;
-        this.add.image(door.x * TILE + 8, gy, 'char-guard', top ? 0 : 3).setOrigin(0.5, 1).setDepth(gy);
+        this.add.image(door.x * TILE + 8, gy, 'char-scooby', top ? 0 : 3).setOrigin(0.5, 1).setDepth(gy);
       }
       this.addInter(door.x * TILE, door.y * TILE, TILE, TILE, () => {
         sfx('error');
-        if (blocked) this.openDialog({ id: 'guard_block' });
+        if (blocked) this.openDialog({ id: 'scooby_block' });
         else if (closed && isUnlocked(door.lock, store.d)) toast(roomHoursMsg(door.to), PAL.orange);
         else if (door.lock === 'vip' && store.d.chapter >= 5) this.talkTo('doorman');
         else toast(lockMessage(door.lock!), PAL.orange);
@@ -875,7 +875,7 @@ export class LobbyScene extends Phaser.Scene {
   }
 
   /**
-   * Beto y su guardaespaldas vienen a cobrar: entran por una puerta, se acercan despacio,
+   * Beto y Scooby, su guardaespaldas, vienen a cobrar: entran por una puerta, se acercan despacio,
    * se quedan un objeto o cierran una sala, y se van. Sin violencia: son negocios.
    */
   private betoVisit(): void {
@@ -887,9 +887,9 @@ export class LobbyScene extends Phaser.Scene {
     const sx = door.x * TILE + 8;
     const sy = (door.y <= 1 ? door.y + 2 : door.y) * TILE - 2;
     ensureCharAnims(this, 'beto');
-    ensureCharAnims(this, 'guard');
+    ensureCharAnims(this, 'scooby');
     const beto = this.add.sprite(sx, sy, 'char-beto', 0).setOrigin(0.5, 1);
-    const guard = this.add.sprite(sx, sy, 'char-guard', 0).setOrigin(0.5, 1);
+    const scooby = this.add.sprite(sx, sy, 'char-scooby', 0).setOrigin(0.5, 1);
     const tx = this.player.x + (this.player.x > sx ? -30 : 30);
     const ty = this.player.y;
     const slow = movement.npc.wander * 0.8; // Beto anda despacio
@@ -914,7 +914,7 @@ export class LobbyScene extends Phaser.Scene {
       });
     };
     sfx('door');
-    walk(guard, 'guard', tx + (tx < this.player.x ? -16 : 16), ty - 4, 900);
+    walk(scooby, 'scooby', tx + (tx < this.player.x ? -16 : 16), ty - 4, 900);
     walk(beto, 'beto', tx, ty, 0, () => {
       const unlocked = ['slots', 'tables', 'basement'].filter((r) => r === 'slots' || isUnlocked(r as never, d));
       const v = doVisit(d, this.room.id, unlocked);
@@ -934,8 +934,8 @@ export class LobbyScene extends Phaser.Scene {
       this.openDialog({ lines: tpl(id, tk) }, () => {
         this.busy = true;
         walk(beto, 'beto', sx, sy, 0, () => beto.destroy());
-        walk(guard, 'guard', sx, sy, 200, () => {
-          guard.destroy();
+        walk(scooby, 'scooby', sx, sy, 200, () => {
+          scooby.destroy();
           this.busy = false;
           if (v.kind === 'block') {
             store.d.pos = { x: Math.round(this.player.x), y: Math.round(this.player.y) };

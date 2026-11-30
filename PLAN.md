@@ -85,6 +85,16 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 - Botón "?" / tecla H en cada mesa: ventana de ayuda (Cómo jugar, Apuestas con dibujo, Pagos, Consejos de Daniel).
 - Pistas contextuales opcionales (Ajustes) y tutoriales re-visitables desde el diario.
 
+## Aspecto de Gilliguayo y Yamu, y Scooby (v0.8)
+
+- Gilliguayo: melena por debajo de los hombros y bigote enorme (sprite y retrato); el bigote se mueve al hablar
+  (retrato `-talk` y animación `gilliguayo-talk`) y, a las 19:00, se queda quieto y recto (`gilliguayo_serio`).
+- Yamu: tupé, gafas de marca con montura dorada, chaqueta blanca con franjas de neón, cadena, pendiente y zapatillas
+  caras. Casi no habla: al tocarle, gesto o "…" (yamu_gesture_N), a veces fanfarronea (yamu_brag_N); los tics de
+  calorías y de la policía también van fanfarroneando. Asiente con la animación `yamu-nod`.
+- Scooby: el guardaespaldas de Beto (id `scooby` en npcs.json, schedules.json y dialogs.json), con auricular.
+- El resumen del día oculta la Fiebre mientras no exista (aparece sola cuando `fever` deje de ser null).
+
 ## Horario y días, Gilliguayo y Yamu (v0.7)
 
 - Reloj del juego (lógica pura en src/core/time.ts, en marcha en src/core/clock.ts, config en src/data/time.json):
@@ -97,8 +107,7 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
   cortante (gilli_leave_N) y se va. Si hablas con él, corta la conversación. Nunca explica por qué.
 - Yamu: tics al azar en bocadillo (yamu_cal_N, a menudo) y la policía en su casa (yamu_police_N, raro); Cristina le mira
   de reojo si está cerca. Logros: Son las siete, Puntual como un reloj, Contador oficial, Todo bien en casa.
-- Pendiente: aspecto definitivo de Gilliguayo y Yamu (ahora llevan uno ochentero neutro provisional), la Fiebre (el
-  resumen del día muestra "—"), la tienda (sus ofertas diarias usarán los días de juego) y una suite donde dormir
+- Pendiente: la Fiebre (el resumen del día la oculta hasta que exista), la tienda (sus ofertas diarias usarán los días de juego) y una suite donde dormir
   (de momento se duerme saliendo por la puerta de la entrada).
 
 ## Nombres de los NPCs (v0.6)
@@ -106,15 +115,15 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 Graciela (caja), Iván (portero, tutorial inicial), Don Pollo (el viejo de Lucky Lucy), Amaia (crupier del blackjack),
 Julio (ruleta), Zurdo (encargado de sala), Josebo (camarero), Cristina (detective encubierta), Txomin (dueño),
 Lukeng, Oier, Daniel, Ibonardo y Beto. Los clientes que pasean no tienen nombre.
-Pendiente de nombre: el guardaespaldas de Beto. Pendiente de crear: el NPC de apoyo de la Fiebre (la Fiebre no existe aún).
+El guardaespaldas de Beto se llama Scooby. Pendiente de crear: el NPC de apoyo de la Fiebre (la Fiebre no existe aún).
 
 ## Beto, el prestamista (v0.5)
 
 - Muy gordo y muy rico (sprite de 32 px de ancho, el doble que el jugador), traje de seda blanco, anillos, cadenas,
   puro y abanico de billetes; retrato con diente de oro que brilla. Sentado en su reservado del bar (sofá de
-  terciopelo y mesa llena de comida) con su guardaespaldas.
+  terciopelo y mesa llena de comida) con Scooby, su guardaespaldas.
 - Préstamos con interés compuesto por día de juego y fecha límite (src/data/beto.json, lógica en src/story/beto.ts).
-  Si no pagas, Beto y su guardaespaldas te visitan: embargan un objeto del inventario o cierran una sala hasta que pagues.
+  Si no pagas, Beto y Scooby te visitan: embargan un objeto del inventario o cierran una sala hasta que pagues.
 - La misión "Rescatar a Ibonardo" pasa por Beto: pagarle, ganarle a las cartas o llevarle los puros de Txomin.
 - Pendiente (sistemas que no existen todavía): la Fiebre, el DLC "Calle Abajo" y el modo Tycoon.
 

@@ -25,8 +25,9 @@ export class DaySummaryScene extends Phaser.Scene {
       ['Fichas del día', `${net >= 0 ? '+' : ''}${formatChips(net)}`, net >= 0 ? PAL.feltLight : PAL.red],
       ['Partidas jugadas', String(s.rounds), PAL.white],
       ['Misiones hechas', String(s.quests), PAL.white],
-      ['Nivel de Fiebre', s.fever === null ? '—' : String(s.fever), PAL.pink],
     ];
+    // la Fiebre solo aparece cuando exista ese sistema (fever !== null)
+    if (s.fever !== null) rows.push(['Nivel de Fiebre', String(s.fever), PAL.pink]);
     rows.forEach(([k, v, c], i) => {
       const y = 46 + i * 16;
       txt(this, 44, y, k, { color: PAL.cyan });

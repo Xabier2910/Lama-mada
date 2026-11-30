@@ -31,7 +31,7 @@ describe('Beto, el prestamista', () => {
     expect(borrow(d, BETO.maxDebt + 1)).toBe(false);
   });
 
-  it('si no pagas, el guardaespaldas embarga un objeto y luego cierra una sala', () => {
+  it('si no pagas, Scooby embarga un objeto y luego cierra una sala', () => {
     const d = createNewSave(0, 'story');
     d.flags.has_console = true;
     borrow(d, 500);

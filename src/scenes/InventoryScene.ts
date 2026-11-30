@@ -60,7 +60,7 @@ export class InventoryScene extends Phaser.Scene {
         40,
         135,
         late
-          ? `VENCIO EL DIA ${dueDay(store.d)} (HOY ES EL DIA ${gameDay(store.d)}). SU GUARDAESPALDAS TE BUSCA.`
+          ? `VENCIO EL DIA ${dueDay(store.d)} (HOY ES EL DIA ${gameDay(store.d)}). SCOOBY TE BUSCA.`
           : `VENCE EL DIA ${dueDay(store.d)} · HOY ES EL DIA ${gameDay(store.d)} · QUEDAN ${formatSpan(minutesLeft(store.d)).toUpperCase()}`,
         late ? 'red' : 'gold',
       );

@@ -89,10 +89,6 @@
    "name": "Beto",
    "portrait": "beto"
   },
-  "guard": {
-   "name": "Guardaespaldas",
-   "portrait": "guard"
-  },
   "gilliguayo": {
    "name": "Gilliguayo",
    "portrait": "gilliguayo"
@@ -120,6 +116,10 @@
   "patron7": {
    "name": "Viajante",
    "portrait": "patron7"
+  },
+  "scooby": {
+   "name": "Scooby",
+   "portrait": "scooby"
   }
  },
  "npcs": {
@@ -489,11 +489,6 @@
     "dialog": "beto_menu"
    }
   ],
-  "beto_guard": [
-   {
-    "dialog": "guard_line"
-   }
-  ],
   "gilliguayo": [
    {
     "when": {
@@ -513,7 +508,7 @@
     "dialog": "yamu_intro"
    },
    {
-    "dialog": "yamu_menu"
+    "dialog": "yamu_touch"
    }
   ],
   "patron4": [
@@ -534,6 +529,11 @@
   "patron7": [
    {
     "dialog": "patron7"
+   }
+  ],
+  "scooby": [
+   {
+    "dialog": "scooby_line"
    }
   ]
  },
@@ -3489,10 +3489,10 @@
     },
     {
      "s": "beto",
-     "t": "Si no... mi amigo aquí presente te hace una visita. De cortesía. Jo, jo, jo."
+     "t": "Si no... Scooby, aquí presente, te hace una visita. De cortesía. Jo, jo, jo."
     },
     {
-     "s": "guard",
+     "s": "scooby",
      "t": "..."
     },
     {
@@ -3572,7 +3572,8 @@
      "goto": "beto_ibo"
     },
     {
-     "t": "Nada, Beto. Que aproveche."
+     "t": "Nada, Beto. Que aproveche.",
+     "goto": "beto_bye"
     }
    ]
   },
@@ -3725,7 +3726,7 @@
    "lines": [
     {
      "s": "beto",
-     "t": "Me debes {debt} fichas y el plazo acabó el día {due}. Mi amigo ya te está buscando, socio. Con cariño."
+     "t": "Me debes {debt} fichas y el plazo acabó el día {due}. Scooby ya te está buscando, socio. Con cariño."
     }
    ],
    "repeat": true
@@ -3765,7 +3766,7 @@
    "lines": [
     {
      "s": "beto",
-     "t": "¡Saldado! Jo, jo, jo. Te devuelvo lo que era tuyo y mi amigo se aparta de las puertas. Así da gusto hacer negocios."
+     "t": "¡Saldado! Jo, jo, jo. Te devuelvo lo que era tuyo y Scooby se aparta de las puertas. Así da gusto hacer negocios."
     }
    ],
    "repeat": true
@@ -3790,7 +3791,7 @@
      "t": "...Has ganado. Jo... jo... jo. Un trato es un trato: la deuda del chaval queda borrada."
     },
     {
-     "s": "guard",
+     "s": "scooby",
      "t": "*se le escapa una sonrisa*"
     },
     {
@@ -3817,19 +3818,23 @@
    "lines": [
     {
      "s": "narrator",
-     "t": "Por la puerta asoma un traje blanco enorme y, detrás, el guardaespaldas."
+     "t": "Por la puerta asoma un traje blanco enorme y, detrás, Scooby, su guardaespaldas."
     },
     {
      "s": "beto",
      "t": "¡Amigo! Qué casualidad. Pasaba por aquí... Hoy era el día, ¿te acuerdas? Me debes {debt}."
     },
     {
-     "s": "guard",
+     "s": "scooby",
      "t": "*extiende la mano*"
     },
     {
      "s": "beto",
-     "t": "Mi amigo se queda con esto en depósito: {item}. Nada personal, son negocios. Cuando pagues, te lo devuelvo limpito y planchado. Jo, jo, jo."
+     "t": "Scooby se queda con esto en depósito: {item}. Nada personal, son negocios. Cuando pagues, te lo devuelvo limpito y planchado. Jo, jo, jo."
+    },
+    {
+     "s": "beto",
+     "t": "Scooby, nos vamos. Jo, jo, jo."
     }
    ],
    "repeat": true
@@ -3838,7 +3843,7 @@
    "lines": [
     {
      "s": "narrator",
-     "t": "Por la puerta asoma un traje blanco enorme y, detrás, el guardaespaldas."
+     "t": "Por la puerta asoma un traje blanco enorme y, detrás, Scooby, su guardaespaldas."
     },
     {
      "s": "beto",
@@ -3846,11 +3851,15 @@
     },
     {
      "s": "beto",
-     "t": "Mi amigo vigilará la entrada de {room} hasta que me pagues. Para que no te distraigas. Jo, jo, jo."
+     "t": "Scooby vigilará la entrada de {room} hasta que me pagues. Para que no te distraigas. Jo, jo, jo."
     },
     {
-     "s": "guard",
+     "s": "scooby",
      "t": "*se cruje los nudillos con mucha educación*"
+    },
+    {
+     "s": "beto",
+     "t": "Scooby, nos vamos. Jo, jo, jo."
     }
    ],
    "repeat": true
@@ -3860,28 +3869,10 @@
     {
      "s": "beto",
      "t": "Hoy solo venía a saludar, amigo. Me debes {debt}. Mañana vengo a cobrar. Jo, jo, jo."
-    }
-   ],
-   "repeat": true
-  },
-  "guard_line": {
-   "lines": [
-    {
-     "s": "guard",
-     "t": "..."
     },
     {
-     "s": "narrator",
-     "t": "(El guardaespaldas te mira. Mucho. Luego mira a Beto. Luego te mira otra vez.)"
-    }
-   ],
-   "repeat": true
-  },
-  "guard_block": {
-   "lines": [
-    {
-     "s": "guard",
-     "t": "Esta sala está cerrada hasta que le pagues a Beto. Él está en el reservado del bar. Tiene langosta."
+     "s": "beto",
+     "t": "Scooby, acompaña al amigo... no, déjalo, hoy se queda. Jo, jo, jo."
     }
    ],
    "repeat": true
@@ -3900,6 +3891,10 @@
     {
      "s": "gilliguayo",
      "t": "¡Eh, eh, eh! Cara nueva. Me encantan las caras nuevas. Soy Gilliguayo. Gi-lli-gua-yo. Como suena."
+    },
+    {
+     "s": "gilliguayo",
+     "t": "¿Te has fijado en el bigote? Todo el mundo se fija en el bigote. Veinte años cultivándolo. Y la melena, otros tantos. Es lo que hay."
     },
     {
      "s": "gilliguayo",
@@ -4297,475 +4292,6 @@
    ],
    "repeat": true
   },
-  "yamu_intro": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Hola. Soy Yamu. Tranquilo, ¿eh? Aquí nadie tiene prisa. Bueno, Gilliguayo a las siete. Pero nadie más."
-    },
-    {
-     "s": "yamu",
-     "t": "Me gusta venir a mirar. Las luces, la gente, el ruido de las fichas. Es muy relajante, si lo escuchas despacio."
-    }
-   ],
-   "actions": [
-    {
-     "do": "friendTalk",
-     "who": "yamu"
-    }
-   ],
-   "next": "yamu_menu"
-  },
-  "yamu_menu": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Hola otra vez. Con calma. ¿Qué te cuentas?"
-    }
-   ],
-   "choices": [
-    {
-     "t": "¿Qué tal, Yamu?",
-     "actions": [
-      {
-       "do": "friendTalk",
-       "who": "yamu"
-      },
-      {
-       "do": "event",
-       "name": "yamu_talk"
-      }
-     ]
-    },
-    {
-     "t": "¿Cuántas calorías tiene esto?",
-     "actions": [
-      {
-       "do": "event",
-       "name": "yamu_cal"
-      }
-     ]
-    },
-    {
-     "t": "Nada, sigue a lo tuyo."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_chat_1": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Bien. Muy bien. Hoy he visto a Oier ganar a los dados y no he dicho nada. Él tampoco. Bueno, él sí. Gritó mucho."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_chat_2": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Tranquilo. Como siempre. ¿Tú qué tal? Respira. Así. Muy bien."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_chat_3": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Estaba mirando la ruleta. No juego. Solo miro cómo gira. Es mejor que la tele."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_chat_4": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Bien, bien. Don Pollo me ha saludado con la cabeza. Eso en él es casi un abrazo."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_chat_5": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Todo en orden. Josebo me ha puesto un vaso de agua sin que se lo pida. Somos un equipo."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_chat_6": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Pues aquí, sin prisa. Si las cosas van a pasar, que pasen despacio."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_chat_7": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Bien. He contado las luces del techo. Muchas. No me acuerdo de cuántas. Da igual."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_chat_8": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Muy bien. Ibonardo ha pasado corriendo tres veces. Yo no he corrido ninguna. Uno de los dos lo está haciendo bien."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_1": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Esa ficha de 500 tiene unas 340 calorías."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_2": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "La ruleta, entera, 12.000 calorías. Sin la bola."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_3": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Tu chaqueta... 890. Más o menos."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_4": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Esa tragaperras, unas 4.300 calorías. Con las luces encendidas, algo más."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_5": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Un mazo de cartas: 210 calorías. Sin los comodines, 196."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_6": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "La barra del bar entera tiene unas 28.000 calorías. La de Josebo, digo. No la de pan."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_7": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Las gafas de Daniel, 75 calorías. Las lentes no cuentan."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_8": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "La gorra de Ibonardo, 160. Con las orejas, no sé. No pienso calcularlo."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_9": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "El piano del bar: 9.500 calorías. Afinado, 9.400."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_10": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Una placa de 5.000: 410 calorías. Se nota que es de las caras."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_11": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Este suelo... por metro cuadrado, unas 620. No lo pises con hambre."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_12": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Esa columna, 3.100 calorías. Muy sólida. Muy saciante."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_13": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "El neón de la entrada, unas 1.200. Es casi todo luz."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_14": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "El abanico de billetes de Beto, 530 calorías. Los billetes no engordan, lo dice todo el mundo."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_15": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "La máquina de dados... 2.800. Los dados solos, 14 cada uno."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_16": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Lukeng, de pie, abulta como 6.000 calorías. Pero no lo digo por mal."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_17": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "El ascensor VIP, unas 45.000. Con la moqueta de Txomin, el doble."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_18": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "La silla de Gilliguayo, 700. La deja girando, así que quema algunas."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_19": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "La pajarita de Josebo, 38 calorías. Muy bien llevadas."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_20": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "El cuaderno de deudas de Josebo, 310. Las páginas en blanco no cuentan."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_21": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Una bola de ruleta: 9 calorías. Por eso gira tan ligera."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_22": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "La gorra de Iván, el portero: 140. Y la cara de pocos amigos, gratis."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_23": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "La caja de Graciela con todo lo de dentro: 18.000. Sin lo de dentro, 900."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_24": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "La Lucky Lucy, 5.100 calorías. Don Pollo dice que más. Será por el cariño."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_25": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Ese cartel de la pared: 260. El marco aparte."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_26": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "El tapete del blackjack, 1.700. El verde engorda poco."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_27": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "La jukebox, 3.600 calorías. Con una moneda dentro, 3.601."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_28": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Tu sombra... no, la sombra no tiene. Eso es lo bueno de las sombras."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_29": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "El reloj de la pared, 240. Cada hora que pasa, un poquito menos."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_30": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "La puerta del sótano, 2.200. Cerrada pesa más."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_31": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "El sofá de terciopelo de Beto: 11.000 calorías. Sin Beto encima."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_cal_32": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "El cubo de basura de las mesas, 480. No me preguntes cómo lo sé."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_police_1": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Ah, por cierto, la policía está en mi casa."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_police_2": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Me acaba de llegar un mensaje. Sigue la policía en mi casa."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_police_3": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Por cierto, me ha llamado el vecino. Dice que la policía sigue en mi casa. Ya les he dicho que hay galletas."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_police_4": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "La policía sigue en mi casa. Han puesto música. Bien, mientras estén a gusto."
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_police_5": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Nada nuevo. La policía en mi casa, lo de siempre. ¿Qué te estaba diciendo?"
-    }
-   ],
-   "repeat": true
-  },
-  "yamu_police_6": {
-   "lines": [
-    {
-     "s": "yamu",
-     "t": "Me han escrito: la policía está en mi casa otra vez. O todavía. No sé si se han ido en algún momento."
-    }
-   ],
-   "repeat": true
-  },
   "yamu_cristina_look": {
    "lines": [
     {
@@ -4806,7 +4332,7 @@
    "lines": [
     {
      "s": "patron7",
-     "t": "Dicen que Yamu ha calculado las calorías de todo el casino. Del casino entero. Con el aparcamiento."
+     "t": "Dicen que Yamu ha calculado las calorías de todo el casino. Del casino entero. Él dice que el suyo de casa tiene más."
     }
    ],
    "repeat": true
@@ -4873,6 +4399,904 @@
     {
      "s": "narrator",
      "t": "El reservado de Beto está vacío: un sofá de terciopelo, migas de canapé y un cartel. «De 22:00 a 4:00. Jo, jo, jo.»"
+    }
+   ],
+   "repeat": true
+  },
+  "scooby_line": {
+   "lines": [
+    {
+     "s": "scooby",
+     "t": "..."
+    },
+    {
+     "s": "narrator",
+     "t": "(Scooby te mira. Mucho. Luego mira a Beto. Luego te mira otra vez. Se toca el auricular.)"
+    },
+    {
+     "s": "beto",
+     "t": "No le hagas caso, es un sentimental. Scooby, acompaña al amigo a la salida... Jo, jo, jo. Es broma. Quédate, quédate."
+    }
+   ],
+   "repeat": true
+  },
+  "scooby_block": {
+   "lines": [
+    {
+     "s": "scooby",
+     "t": "Esta sala está cerrada hasta que le pagues a Beto. Él está en el reservado del bar. Tiene langosta."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_intro": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Un tipo con chaqueta blanca de diseño, gafas de sol de marca y unas zapatillas que todavía no ha inventado nadie. Te mira por encima de las gafas."
+    },
+    {
+     "s": "yamu",
+     "t": "Yamu."
+    },
+    {
+     "s": "narrator",
+     "t": "Asiente despacio. Fin de la presentación."
+    },
+    {
+     "s": "yamu",
+     "t": "Esta chaqueta no la vas a ver en ninguna tienda. Todavía."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "yamu"
+    }
+   ]
+  },
+  "yamu_touch": {
+   "lines": [],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "yamu"
+    },
+    {
+     "do": "event",
+     "name": "yamu_touch"
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_gesture_1": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "…"
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_gesture_2": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Yamu asiente despacio, sin quitarse las gafas."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_gesture_3": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Yamu levanta una ceja por encima de las gafas. Eso es todo."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_gesture_4": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Yamu te hace un gesto con dos dedos. Puede ser un saludo. Puede ser un «luego»."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_gesture_5": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "…"
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_gesture_6": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Yamu se ajusta las gafas. Asiente."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_gesture_7": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Yamu mira tus zapatillas, niega muy despacio con la cabeza y vuelve a lo suyo."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_gesture_8": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Mm."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_gesture_9": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Yamu te mira, asiente una vez y sigue a lo suyo."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_gesture_10": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Yamu se sacude una mota invisible de la chaqueta. Asiente."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_gesture_11": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Yamu hace un gesto lento con la mano: «tranquilo»."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_gesture_12": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Yamu se mira el reloj de oro, que no da la hora porque no le hace falta, y asiente."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_gesture_13": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "…"
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_gesture_14": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Yamu te ofrece un chicle de una marca que no conoces. Antes de que lo cojas, lo guarda. Asiente."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_1": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Yo esta ruleta la tengo en casa. Más grande."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_2": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Ese coche del parking, yo tenía tres."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_3": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Txomin me pedía consejo a mí."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_4": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Estas zapatillas salen a la venta en 1995. A mí me las han adelantado."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_5": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El neón de la entrada lo diseñé yo. Bueno, lo aprobé."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_6": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Yo no apuesto. Las fichas me apuestan a mí."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_7": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Tengo un teléfono sin cable. Cabe en el bolsillo. Todavía no lo puedo enseñar."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_8": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Esta chaqueta solo la tienen dos personas. La otra me la devolvió."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_9": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "En mi casa hay piscina. Dentro del salón. Al lado de la otra piscina."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_10": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "A Josebo le enseñé yo a tocar el piano del bar. Y al piano."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_11": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Una vez gané al blackjack sin mirar las cartas. Amaia aún no se lo explica."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_12": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Mi peluquero viene en helicóptero. Es más rápido."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_13": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Las gafas son de una marca que aún no existe. Por eso no llevan nombre."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_14": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Lukeng antes era bajito. Le di un consejo."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_15": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Esta cadena la he heredado de mí mismo. De dentro de diez años."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_16": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Beto me pidió un préstamo una vez. Se lo di sin intereses. Por pena."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_17": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El bote de las tragaperras lo dejo crecer. Me da cosa llevármelo tan pronto."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_18": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Tengo un vídeo en casa que graba solo. Graba lo que no ves."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_19": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "A Don Pollo le enseñé yo a picotear."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_20": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Oier me guarda la mitad de cada bocadillo. Por respeto."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_21": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Mi colonia la hacen con neón destilado."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_22": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Yo ya he estado en 1990. Está bien. Más rosa."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_23": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Ese cuadro del bar es mío. Lo dejo aquí para que lo veáis."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_24": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Cuando entro, los dados tiran solos. Por educación."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_25": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El ascensor VIP lo tengo en casa. Sube más."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_26": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Scooby me abre la puerta a mí. A Beto no siempre."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_27": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Gilliguayo se peina el bigote con un peine que le regalé yo. Es de oro. El peine."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_1": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Esa ficha de 500 tiene unas 340 calorías. Las mías, menos: son de dieta."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_2": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La ruleta, entera, 12.000 calorías. Sin la bola. La mía de casa, 15.000."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_3": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Tu chaqueta… 890. Más o menos. La mía no tiene calorías. Es de diseño."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_4": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Esa tragaperras, unas 4.300 calorías. Con las luces encendidas, algo más."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_5": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Un mazo de cartas: 210 calorías. Sin los comodines, 196."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_6": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La barra del bar entera tiene unas 28.000 calorías. Yo me la he comido dos veces. Es broma. Una."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_7": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Las gafas de Daniel, 75 calorías. Las mías, cero. Son de importación."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_8": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La gorra de Ibonardo, 160. Con las orejas, no lo pienso calcular."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_9": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El piano del bar: 9.500 calorías. Afinado, 9.400."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_10": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Una placa de 5.000: 410 calorías. Yo las uso de posavasos."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_11": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Este suelo… por metro cuadrado, unas 620. El de mi casa, 1.200. Es de mármol."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_12": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Esa columna, 3.100 calorías. Muy sólida. Muy saciante."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_13": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El neón de la entrada, unas 1.200. Es casi todo luz."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_14": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El abanico de billetes de Beto, 530 calorías. Los billetes no engordan."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_15": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La mesa de dados, 2.800. Los dados solos, 14 cada uno."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_16": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Lukeng, de pie, abulta como 6.000 calorías. Pero no lo digo por mal."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_17": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El ascensor VIP, unas 45.000. Con la moqueta de Txomin, el doble."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_18": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La silla de Gilliguayo, 700. La deja girando, así que quema algunas."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_19": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El bigote de Gilliguayo, 1.100 calorías. Está muy bien cuidado. Eso suma."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_20": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La pajarita de Josebo, 38 calorías. Muy bien llevadas."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_21": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El cuaderno de deudas de Josebo, 310. Las páginas en blanco no cuentan."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_22": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Una bola de ruleta: 9 calorías. Por eso gira tan ligera."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_23": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La gorra de Iván, el portero: 140. Y la cara de pocos amigos, gratis."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_24": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La caja de Graciela con todo lo de dentro: 18.000. Sin lo de dentro, 900."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_25": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La Lucky Lucy, 5.100 calorías. Don Pollo dice que más. Será por el cariño."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_26": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Ese cartel de la pared: 260. El marco aparte."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_27": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El tapete del blackjack, 1.700. El verde engorda poco."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_28": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La jukebox, 3.600 calorías. Con una moneda dentro, 3.601."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_29": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Tu sombra… no, la sombra no tiene. Eso es lo bueno de las sombras."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_30": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El reloj de la pared, 240. El mío, 2. Es muy fino."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_31": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La puerta del sótano, 2.200. Cerrada pesa más."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_32": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El sofá de terciopelo de Beto: 11.000 calorías. Sin Beto encima."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_33": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El cubo de basura de las mesas, 480. No me preguntes cómo lo sé."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_34": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Scooby, entero, con traje: 9.000 calorías. El auricular, 3."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_35": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Mis zapatillas, 12 calorías. Las tuyas, 400. Se nota."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_36": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La moqueta de la entrada, 7.000. Yo en casa tengo dos, una encima de otra."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_37": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Un chicle de los míos, 0 calorías. Lo inventé yo."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_police_1": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La policía está en mi casa. Les he dejado el sofá bueno."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_police_2": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Ah, por cierto, la policía está en mi casa. Les he puesto la tele grande. La de 30 pulgadas."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_police_3": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Me acaba de llegar un mensaje. Sigue la policía en mi casa. No se quieren ir. Normal."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_police_4": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La policía está en mi casa otra vez. Les gusta el jacuzzi."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_police_5": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Nada, la policía en mi casa. Ya les he dicho dónde están las toallas de invitados. Las de seda."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_police_6": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Me escriben: la policía sigue en mi casa. Les he dejado pedir pizza a mi cuenta."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_police_7": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La policía está en mi casa. Mi casa es más grande que la comisaría, así que lo entiendo."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_police_8": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Por cierto. La policía en mi casa. Han traído a sus amigos. Hay sitio."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_police_9": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La policía sigue en mi casa. Me han preguntado de dónde saco el dinero. Les he dicho que de casa."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_police_10": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Ah. La policía está en mi casa. Tranquilo. Yo estoy aquí."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_15": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Este bigote ha visto más manos de póker que Txomin. Y las ha visto mejor, porque no lleva gafas."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_16": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Una vez Amaia me pidió que me recogiera la melena para jugar al blackjack. Decía que le tapaba las cartas al de al lado. Yo creo que era envidia."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_17": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Yamu dice que mi bigote tiene 1.100 calorías. Me lo tomo como un cumplido."
+    }
+   ],
+   "repeat": true
+  },
+  "beto_bye": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "Scooby, acompaña al amigo a la salida… Jo, jo, jo. Es broma, es broma. Vuelve cuando quieras, socio."
+    },
+    {
+     "s": "scooby",
+     "t": "*se toca el auricular y asiente*"
     }
    ],
    "repeat": true

@@ -133,7 +133,8 @@ export function validateDialogFile(file: DialogFile): string[] {
   for (const [npc, list] of Object.entries(file.npcs))
     for (const e of list) if (!ids.has(e.dialog)) errs.push(`npc ${npc} -> ${e.dialog} no existe`);
   for (const [id, dlg] of Object.entries(file.dialogs)) {
-    if (!dlg.lines?.length) errs.push(`${id} sin líneas`);
+    // un diálogo sin líneas solo vale si sus líneas las pone un evento (p. ej. yamu_touch)
+    if (!dlg.lines?.length && !dlg.actions?.some((a) => a.do === 'event')) errs.push(`${id} sin líneas`);
     for (const l of dlg.lines ?? []) if (l.s !== 'player' && l.s !== 'narrator' && !file.speakers[l.s]) errs.push(`${id}: hablante ${l.s}`);
     if (dlg.next && !ids.has(dlg.next)) errs.push(`${id}: next ${dlg.next}`);
     for (const c of dlg.choices ?? []) if (c.goto && !ids.has(c.goto)) errs.push(`${id}: goto ${c.goto}`);

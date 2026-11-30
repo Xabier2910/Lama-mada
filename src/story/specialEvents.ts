@@ -10,7 +10,7 @@ import { duelDraw } from '../games/minigames/ibonardoLogic';
 import { Shoe, rankLabel } from '../games/cards';
 import { formatChips } from '../core/state';
 import { formatSpan } from '../core/time';
-import { pickFrom, lineOf, yamuTic, heardYamu, yamuContext } from './regulars';
+import { pickFrom, lineOf, yamuTouch, heardYamu, yamuContext } from './regulars';
 
 /** Líneas de un diálogo de dialogs.json con {tokens} rellenados (los textos siguen en el JSON). */
 export function tpl(id: string, tokens: Record<string, string | number>): DialogLine[] {
@@ -181,19 +181,12 @@ export function resolveEvent(name: string): EventResult {
     case 'gilli_why':
       // nunca lo explica
       return { dialog: pickFrom('gilli_why') };
-    case 'yamu_cal':
-    case 'yamu_talk': {
-      const lines: DialogLine[] = [];
-      if (name === 'yamu_talk') lines.push(lineOf(pickFrom('yamu_chat')));
-      // tic 1 (a menudo): calorías de cualquier cosa; tic 2 (raro): la policía en su casa
-      const often = name === 'yamu_cal' || rng.next() < 0.6;
-      if (often || rng.next() < 0.1) {
-        const tic = yamuTic(() => rng.next(), name === 'yamu_cal' ? 0.05 : 0.1);
-        heardYamu(tic);
-        lines.push(lineOf(tic.id));
-        if (tic.kind === 'police' && yamuContext.cristinaNear) lines.push(lineOf('yamu_cristina_look'));
-        if (tic.kind === 'police') lines.push({ s: 'yamu', t: name === 'yamu_cal' ? 'Bueno. ¿De qué querías saber las calorías?' : 'En fin. ¿Qué tal tú?' });
-      }
+    case 'yamu_touch': {
+      // Yamu casi no habla: un gesto, "…" o, a veces, una fanfarronada (con total calma)
+      const tic = yamuTouch();
+      heardYamu(tic);
+      const lines: DialogLine[] = [lineOf(tic.id)];
+      if (tic.kind === 'police' && yamuContext.cristinaNear) lines.push(lineOf('yamu_cristina_look'));
       return { lines };
     }
     case 'lukeng_reach': {

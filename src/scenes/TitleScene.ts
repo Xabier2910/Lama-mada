@@ -8,7 +8,7 @@ import { PAL, COL } from '../gfx/palette';
 import { sfx } from '../audio/sfx';
 import { playMusic } from '../audio/music';
 
-/** Pantalla de título con el letrero de neón de "El Gran Neón" parpadeando. */
+/** Pantalla de título con el letrero de neón de "Lama Mada" parpadeando. */
 export class TitleScene extends Phaser.Scene {
   private letters: Phaser.GameObjects.Text[] = [];
   private glows: Phaser.GameObjects.Text[] = [];
@@ -35,7 +35,8 @@ export class TitleScene extends Phaser.Scene {
     this.buildSign();
     this.buildBulbs();
 
-    mini(this, 2, 173, 'V' + __APP_VERSION__, 'dark').setAlpha(0.8);
+    // versión y fecha del despliegue
+    mini(this, 2, 173, `V${__APP_VERSION__} · ${__BUILD_DATE__}`, 'cyan').setAlpha(0.75).setDepth(50);
 
     // Encendido del letrero letra a letra
     const all = [...this.letters];
@@ -76,8 +77,8 @@ export class TitleScene extends Phaser.Scene {
   }
 
   private buildSign(): void {
-    const top = 'EL GRAN';
-    const big = 'NEON';
+    const top = 'LAMA';
+    const big = 'MADA';
     const make = (s: string, x: number, y: number, size: number, color: string, glow: string) => {
       const g = txt(this, x + 1, y + 1, s, { size, color: glow });
       g.setAlpha(0.5);
@@ -89,10 +90,6 @@ export class TitleScene extends Phaser.Scene {
     [...top].forEach((c, i) => c !== ' ' && make(c, topX + i * 16, 8, 16, PAL.cyan, PAL.cyanDark));
     const bigX = 160 - (big.length * 32) / 2;
     [...big].forEach((c, i) => make(c, bigX + i * 32, 28, 32, PAL.pink, PAL.pinkDark));
-    // tilde de la Ó dibujada a mano (forma parte del tubo "roto")
-    const acc = this.add.graphics();
-    acc.fillStyle(COL.pink).fillRect(bigX + 2 * 32 + 14, 22, 8, 3).fillRect(bigX + 2 * 32 + 18, 19, 6, 3);
-    this.accent = acc;
     txt(this, 160, 66, t('title.subtitle'), { origin: [0.5, 0], color: PAL.gold });
   }
 
@@ -114,7 +111,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   private flicker(): void {
-    const o = this.letters.length - 2; // la "Ó"
+    const o = this.letters.length - 2; // la "D", con el tubo medio roto
     const l = this.letters[o];
     if (l && l.alpha > 0.5 && Math.random() < 0.08) {
       l.setAlpha(0.15);
@@ -184,4 +181,5 @@ export class TitleScene extends Phaser.Scene {
 
 declare global {
   const __APP_VERSION__: string;
+  const __BUILD_DATE__: string;
 }

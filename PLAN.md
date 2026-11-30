@@ -1,4 +1,4 @@
-# PLAN — El Gran Neón (Neon Bay, 1987)
+# PLAN — Lama Mada (Neon Bay, 1987)
 
 Simulador de casino 2D pixel art (320x180, 16 bits) con modo historia, modo libre y autoguardado.
 Fichas ficticias: no hay dinero real ni pagos.
@@ -84,6 +84,11 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
   con flecha parpadeante señalando cada paso. Lo gestiona la base común CasinoScene.
 - Botón "?" / tecla H en cada mesa: ventana de ayuda (Cómo jugar, Apuestas con dibujo, Pagos, Consejos de Daniel).
 - Pistas contextuales opcionales (Ajustes) y tutoriales re-visitables desde el diario.
+
+## Despliegue
+
+- GitHub Actions (`.github/workflows/deploy.yml`): tests + build + GitHub Pages en cada push a `main`.
+- Versión y fecha del build en la esquina inferior izquierda del título.
 
 ## Fases (commit al final de cada una; tests en verde antes de empezar la siguiente)
 

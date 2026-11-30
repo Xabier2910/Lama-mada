@@ -467,7 +467,7 @@
     },
     {
      "s": "narrator",
-     "t": "El Gran Neón lleva cinco años cerrado. Esta noche, y solo esta noche, vuelve a abrir sus puertas."
+     "t": "Lama Mada lleva cinco años cerrado. Esta noche, y solo esta noche, vuelve a abrir sus puertas."
     },
     {
      "s": "narrator",
@@ -589,7 +589,7 @@
    "lines": [
     {
      "s": "cashier",
-     "t": "¡Bienvenido al Gran Neón! Soy Paqui, de la caja. Aquí cambias fichas por fichas, que dinero de verdad no aceptamos."
+     "t": "¡Bienvenido a Lama Mada! Soy Paqui, de la caja. Aquí cambias fichas por fichas, que dinero de verdad no aceptamos."
     },
     {
      "s": "cashier",
@@ -1589,7 +1589,7 @@
     },
     {
      "s": "narrator",
-     "t": "Y tú te quedas con El Gran Neón... y con la verdad. FINAL BUENO."
+     "t": "Y tú te quedas con Lama Mada... y con la verdad. FINAL BUENO."
     }
    ],
    "important": true
@@ -2164,7 +2164,7 @@
     },
     {
      "s": "oier",
-     "t": "Soy Oier. Rey de los dados del Gran Neón. ¿Duelo? Cinco tiradas cada uno, el que más saque, gana."
+     "t": "Soy Oier. Rey de los dados de Lama Mada. ¿Duelo? Cinco tiradas cada uno, el que más saque, gana."
     },
     {
      "s": "oier",
@@ -2354,7 +2354,7 @@
     },
     {
      "s": "daniel",
-     "t": "He calculado la ventaja de la casa de todos los juegos del Gran Neón. ¿Quieres que te explique alguno?"
+     "t": "He calculado la ventaja de la casa de todos los juegos de Lama Mada. ¿Quieres que te explique alguno?"
     },
     {
      "s": "daniel",
@@ -2739,7 +2739,7 @@
    "lines": [
     {
      "s": "ibonardo",
-     "t": "Ey, ey, ey. Tú. Sí, tú. ¿Sabes con quién estás hablando? Ibonardo. El rey del Gran Neón."
+     "t": "Ey, ey, ey. Tú. Sí, tú. ¿Sabes con quién estás hablando? Ibonardo. El rey de Lama Mada."
     },
     {
      "s": "player",

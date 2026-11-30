@@ -35,7 +35,7 @@ export class EndingScene extends Phaser.Scene {
   private credits(): void {
     const d = store.d;
     const lines: [string, string][] = [
-      ['EL GRAN NEÓN', PAL.pink],
+      ['LAMA MADA', PAL.pink],
       [TITLES[this.ending], PAL.gold],
       ['', PAL.white],
       [`${d.name}`, PAL.cyan],

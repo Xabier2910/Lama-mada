@@ -10,7 +10,7 @@ export interface SaveStorage {
   getSync?(key: string): string | undefined;
 }
 
-const LS_PREFIX = 'gran-neon:';
+const LS_PREFIX = 'lama-mada:';
 
 export class LocalStorageBackend implements SaveStorage {
   async get(key: string) {

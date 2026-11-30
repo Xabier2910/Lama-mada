@@ -1,4 +1,4 @@
-# El Gran Neón
+# Lama Mada
 
 Simulador de casino en 2D con estética pixel art de 16 bits (Neon Bay, 1987), modo historia, modo libre y autoguardado.
 
@@ -34,7 +34,10 @@ Genera la carpeta `dist/` (rutas relativas, funciona en la raíz o en una subcar
 
 - **Netlify**: arrastra `dist/` a app.netlify.com/drop, o conecta el repo con build `npm run build` y carpeta `dist`.
 - **Vercel**: importa el repo; framework "Vite", build `npm run build`, salida `dist`.
-- **GitHub Pages**: sube el contenido de `dist/` a la rama `gh-pages` (por ejemplo con `npx gh-pages -d dist`) y activa Pages en esa rama.
+- **GitHub Pages (automático)**: el workflow `.github/workflows/deploy.yml` pasa los tests, hace el build y publica
+  en Pages en cada push a `main`. Requiere *Settings → Pages → Source: GitHub Actions*. La web queda en
+  `https://USUARIO.github.io/lama-mada/` (la base se toma de la configuración de Pages; en local se usa `./`).
+  Se puede añadir a la pantalla de inicio del iPad/iPhone desde Safari (Compartir → Añadir a pantalla de inicio).
 
 ## Controles
 

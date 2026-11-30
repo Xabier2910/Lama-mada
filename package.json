@@ -1,6 +1,6 @@
 {
-  "name": "el-gran-neon",
-  "version": "0.1.0",
+  "name": "lama-mada",
+  "version": "0.2.0",
   "description": "Simulador de casino retro pixel art con modo historia (fichas ficticias)",
   "scripts": {
     "dev": "vite",

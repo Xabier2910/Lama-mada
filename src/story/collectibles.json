@@ -1,13 +1,13 @@
 {
   "_info": "Coleccionables y su entrada en el diario. kind: clipping (recorte), photo (foto), chip (ficha antigua). 'at' = posición en el mapa (tiles). 'high': solo lo alcanza Lukeng. 'from': se consigue en una misión.",
   "items": [
-    { "id": "c01", "kind": "clipping", "title": "\"El Gran Neón cierra sus puertas\"", "at": { "room": "entrance", "x": 3, "y": 10 },
-      "text": "Diario de Neon Bay, 20-08-1982. Tras la desaparición de su propietario, Victor Velvet, el casino El Gran Neón cierra indefinidamente. La policía no descarta ninguna hipótesis." },
+    { "id": "c01", "kind": "clipping", "title": "\"Lama Mada cierra sus puertas\"", "at": { "room": "entrance", "x": 3, "y": 10 },
+      "text": "Diario de Neon Bay, 20-08-1982. Tras la desaparición de su propietario, Victor Velvet, el casino Lama Mada cierra indefinidamente. La policía no descarta ninguna hipótesis." },
     { "id": "c02", "kind": "photo", "title": "Ramiro y Lucía, 1957", "at": { "room": "slots", "x": 13, "y": 9 },
       "text": "Una foto en blanco y negro: un Ramiro joven y una mujer sonriente posan junto a una tragaperras recién estrenada. Detrás, a boli: \"Mi Lucy y su Lucy\"." },
     { "id": "c03", "kind": "chip", "title": "Ficha de la inauguración (1962)", "at": { "room": "slots", "x": 9, "y": 2, "high": true },
-      "text": "Ficha conmemorativa de 1962, año de apertura del Gran Neón. Estaba encima de una tragaperras, donde solo llega alguien muy, muy alto." },
-    { "id": "c04", "kind": "clipping", "title": "\"Apagón en el Gran Neón: el bote desaparece\"", "at": { "room": "tables", "x": 22, "y": 10 },
+      "text": "Ficha conmemorativa de 1962, año de apertura de Lama Mada. Estaba encima de una tragaperras, donde solo llega alguien muy, muy alto." },
+    { "id": "c04", "kind": "clipping", "title": "\"Apagón en Lama Mada: el bote desaparece\"", "at": { "room": "tables", "x": 22, "y": 10 },
       "text": "13-08-1982. Un apagón de once minutos interrumpe el pago del mayor bote progresivo de la historia de Neon Bay: un millón en fichas. Cuando vuelve la luz, el ticket ganador y el Sr. Velvet han desaparecido." },
     { "id": "c05", "kind": "photo", "title": "Velvet, Zurdo y los Coral", "from": "marked_cards",
       "text": "Victor Velvet y su encargado Zurdo estrechan la mano a tres hombres trajeados. Al dorso: \"Préstamo Coral, 1981. Vencimiento: agosto\"." },

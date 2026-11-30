@@ -31,7 +31,7 @@ export class CashierScene extends Phaser.Scene {
     this.add.image(0, 0, 'bg-felt-blue').setOrigin(0);
     panel(this, 4, 4, 312, 172, 'gold');
     this.add.image(10, 9, 'portrait-cashier').setOrigin(0);
-    txt(this, 48, 10, 'CAJA DEL GRAN NEÓN', { color: PAL.gold });
+    txt(this, 48, 10, 'CAJA DE LAMA MADA', { color: PAL.gold });
     txt(this, 48, 22, 'Fichas ficticias: aquí no entra dinero real.', { color: PAL.cyan, wrap: 260 });
 
     // rack de fichas

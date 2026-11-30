@@ -39,6 +39,6 @@ export const es = {
   'save.backupUsed': 'Guardado dañado o modificado: se cargó la copia anterior.',
   'save.migrated': 'Partida actualizada a la nueva versión.',
   'credits.text':
-    'EL GRAN NEÓN\n\nUn simulador de casino retro.\nFichas ficticias: no hay dinero real ni pagos.\n\nCódigo, arte y música generados por programa.\nFuente: Press Start 2P (OFL).\n\nJuega con cabeza. La casa siempre gana...',
+    'LAMA MADA\n\nUn simulador de casino retro.\nFichas ficticias: no hay dinero real ni pagos.\n\nCódigo, arte y música generados por programa.\nFuente: Press Start 2P (OFL).\n\nJuega con cabeza. La casa siempre gana...',
 };
 export type I18nKey = keyof typeof es;

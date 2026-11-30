@@ -17,7 +17,7 @@ export interface Settings {
   hints: boolean;
 }
 
-const KEY = 'gran-neon:settings';
+const KEY = 'lama-mada:settings';
 
 export const DEFAULT_SETTINGS: Settings = {
   musicVolume: 0.5,

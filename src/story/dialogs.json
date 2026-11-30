@@ -69,10 +69,6 @@
    "name": "Ibonardo",
    "portrait": "ibonardo_ok"
   },
-  "lender": {
-   "name": "Chema (prestamista)",
-   "portrait": "lender"
-  },
   "patron0": {
    "name": "Cliente trajeado",
    "portrait": "patron0"
@@ -88,6 +84,14 @@
   "patron3": {
    "name": "Chica del walkman",
    "portrait": "patron3"
+  },
+  "beto": {
+   "name": "Beto",
+   "portrait": "beto"
+  },
+  "guard": {
+   "name": "Guardaespaldas",
+   "portrait": "guard"
   }
  },
  "npcs": {
@@ -426,17 +430,6 @@
     "dialog": "ibo_menu"
    }
   ],
-  "lender": [
-   {
-    "when": {
-     "notSeen": "lender_intro"
-    },
-    "dialog": "lender_intro"
-   },
-   {
-    "dialog": "lender_repeat"
-   }
-  ],
   "patron0": [
    {
     "dialog": "patron0"
@@ -455,6 +448,22 @@
   "patron3": [
    {
     "dialog": "patron3"
+   }
+  ],
+  "beto": [
+   {
+    "when": {
+     "notSeen": "beto_intro"
+    },
+    "dialog": "beto_intro"
+   },
+   {
+    "dialog": "beto_menu"
+   }
+  ],
+  "beto_guard": [
+   {
+    "dialog": "guard_line"
    }
   ]
  },
@@ -2832,8 +2841,8 @@
      ]
     },
     {
-     "t": "Lo de tu deuda con Chema...",
-     "goto": "ibo_chema",
+     "t": "Lo de tu deuda con Beto...",
+     "goto": "ibo_beto",
      "when": {
       "quest": "rescue",
       "notFlag": "ibo_debt_paid"
@@ -3089,7 +3098,7 @@
     },
     {
      "s": "ibonardo",
-     "t": "Debo 2.000 fichas a Chema, el prestamista de la entrada. Y a ti. Y a Tito. Y a mi abuela, que no juega pero me presta."
+     "t": "Le debo una fortuna a Beto, el del reservado del bar. Y a ti. Y a Tito. Y a mi abuela, que no juega pero me presta."
     },
     {
      "s": "ibonardo",
@@ -3109,15 +3118,6 @@
    ],
    "important": true,
    "next": "ibo_menu"
-  },
-  "ibo_chema": {
-   "lines": [
-    {
-     "s": "ibonardo",
-     "t": "Chema está en la entrada, junto a la salida. Si le pagas tú... te lo devuelvo. Algún día. Con intereses de rey."
-    }
-   ],
-   "repeat": true
   },
   "ibo_air_hint": {
    "lines": [
@@ -3337,65 +3337,6 @@
    ],
    "important": true
   },
-  "lender_intro": {
-   "lines": [
-    {
-     "s": "lender",
-     "t": "Chema. Préstamos rápidos e intereses lentos... no, al revés. Siempre se me olvida."
-    },
-    {
-     "s": "lender",
-     "t": "¿Conoces a un chaval con orejas de radar? Me debe 2.000. Si le ves, dile que Chema no olvida. Bueno, sí olvida, pero lo tengo apuntado."
-    }
-   ],
-   "important": true
-  },
-  "lender_repeat": {
-   "lines": [
-    {
-     "s": "lender",
-     "t": "Aquí no se presta a cualquiera. Solo a quien no deba ya. O sea, a nadie."
-    }
-   ],
-   "choices": [
-    {
-     "t": "Pagar la deuda de Ibonardo (2.000)",
-     "goto": "lender_paid",
-     "actions": [
-      {
-       "do": "chips",
-       "amount": -2000
-      },
-      {
-       "do": "flag",
-       "flag": "ibo_debt_paid"
-      }
-     ],
-     "when": {
-      "quest": "rescue",
-      "notFlag": "ibo_debt_paid"
-     },
-     "cost": 2000
-    },
-    {
-     "t": "Nada, Chema."
-    }
-   ],
-   "repeat": true
-  },
-  "lender_paid": {
-   "lines": [
-    {
-     "s": "lender",
-     "t": "¿Pagas tú lo del orejas? Hay que tener un corazón muy grande. O muy pocas luces. Saldado."
-    },
-    {
-     "s": "narrator",
-     "t": "Chema tacha una línea de su libreta. Debajo hay otras cuarenta con el nombre de Ibonardo, todas tachadas por su abuela."
-    }
-   ],
-   "important": true
-  },
   "doorman_dni": {
    "lines": [
     {
@@ -3440,6 +3381,428 @@
     {
      "s": "patron3",
      "t": "Llevo toda la noche con la misma cinta en el walkman. Es que es muy buena."
+    }
+   ],
+   "repeat": true
+  },
+  "beto_intro": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "Jo, jo, jo. Pasa, amigo, pasa. Siéntate... bueno, ahí no, que ese sitio es de mi langosta."
+    },
+    {
+     "s": "beto",
+     "t": "Me llamo Beto. Presto fichas a quien las necesita. Y aquí todo el mundo las necesita, ¿verdad, socio?"
+    },
+    {
+     "s": "beto",
+     "t": "Mis condiciones son muy sencillas: te dejo lo que quieras, la deuda sube un poquito cada día y, el día que toca, me pagas."
+    },
+    {
+     "s": "beto",
+     "t": "Si no... mi amigo aquí presente te hace una visita. De cortesía. Jo, jo, jo."
+    },
+    {
+     "s": "guard",
+     "t": "..."
+    },
+    {
+     "s": "beto",
+     "t": "No habla mucho. Pero escucha muchísimo."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "met_beto"
+    }
+   ],
+   "important": true,
+   "next": "beto_menu"
+  },
+  "beto_menu": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "*da una calada al puro* ¿En qué puedo ayudarte, amigo?"
+    }
+   ],
+   "repeat": true,
+   "choices": [
+    {
+     "t": "Pedir 500 fichas",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beto_borrow_500"
+      }
+     ]
+    },
+    {
+     "t": "Pedir 2.000 fichas",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beto_borrow_2000"
+      }
+     ]
+    },
+    {
+     "t": "Pedir 10.000 fichas",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beto_borrow_10000"
+      }
+     ]
+    },
+    {
+     "t": "¿Cuánto te debo?",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beto_status"
+      }
+     ]
+    },
+    {
+     "t": "Pagarte todo lo que pueda",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beto_pay"
+      }
+     ]
+    },
+    {
+     "t": "Lo de la deuda de Ibonardo...",
+     "when": {
+      "quest": "rescue",
+      "notFlag": "ibo_debt_paid"
+     },
+     "goto": "beto_ibo"
+    },
+    {
+     "t": "Nada, Beto. Que aproveche."
+    }
+   ]
+  },
+  "beto_ibo": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "¿El chaval de las orejas? Jo, jo, jo. Me debe 2.000 fichas, tres disculpas y una oreja de reserva."
+    },
+    {
+     "s": "beto",
+     "t": "Pero hoy estoy generoso, socio. Te ofrezco tres caminos:"
+    }
+   ],
+   "repeat": true,
+   "choices": [
+    {
+     "t": "Pagar su deuda (2.000)",
+     "cost": 2000,
+     "actions": [
+      {
+       "do": "chips",
+       "amount": -2000
+      },
+      {
+       "do": "flag",
+       "flag": "ibo_debt_paid"
+      }
+     ],
+     "goto": "beto_ibo_paid"
+    },
+    {
+     "t": "Jugárnosla a las cartas",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beto_cards"
+      }
+     ]
+    },
+    {
+     "t": "¿Hay algo que te interese?",
+     "when": {
+      "notFlag": "has_cigars"
+     },
+     "goto": "beto_ibo_hint"
+    },
+    {
+     "t": "Te traigo tus puros del 82",
+     "when": {
+      "flag": "has_cigars"
+     },
+     "goto": "beto_ibo_cigars"
+    },
+    {
+     "t": "Me lo pensaré."
+    }
+   ]
+  },
+  "beto_ibo_paid": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "Saldado. Jo, jo, jo. Qué buen amigo tiene ese chaval. Que no se le ocurra volver a pedirme, ¿eh? Bueno, sí, que vuelva. Es buen cliente."
+    }
+   ],
+   "important": true
+  },
+  "beto_ibo_hint": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "Hay una cosa... Txomin tenía una caja de puros Neon Bay del 82. Los mejores del mundo. No queda ni una caja."
+    },
+    {
+     "s": "beto",
+     "t": "Dicen que la escondió en este mismo bar, cerca de la música. Si me la traes, lo del chaval queda olvidado."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "beto_wants_cigars"
+    }
+   ],
+   "important": true
+  },
+  "beto_ibo_cigars": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "¡Neon Bay del 82! *los huele* Jo, jo, jo... Esto, amigo, esto es la gloria."
+    },
+    {
+     "s": "beto",
+     "t": "La deuda del chaval queda olvidada. Y tú, socio, tienes un amigo. O sea, un cliente con descuento."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "has_cigars",
+     "value": false
+    },
+    {
+     "do": "flag",
+     "flag": "ibo_debt_paid"
+    }
+   ],
+   "important": true
+  },
+  "piano_cigars": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Levantas la tapa del piano. Entre las cuerdas hay una caja de madera: \"Habanos Neon Bay · Cosecha 1982 · Propiedad de Txomin\"."
+    },
+    {
+     "s": "player",
+     "t": "Cerca de la música, decía Beto. Muy fino."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "has_cigars"
+    }
+   ],
+   "important": true
+  },
+  "beto_status": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "Me debes {debt} fichas, amigo. Vence el día {due}. Hoy es el día {day}: te quedan {mins} minutos de juego. Jo, jo, jo."
+    }
+   ],
+   "repeat": true
+  },
+  "beto_status_none": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "No me debes nada, socio. Todavía. Jo, jo, jo."
+    }
+   ],
+   "repeat": true
+  },
+  "beto_status_late": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "Me debes {debt} fichas y el plazo acabó el día {due}. Mi amigo ya te está buscando, socio. Con cariño."
+    }
+   ],
+   "repeat": true
+  },
+  "beto_borrow_ok": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Beto saca un fajo del abanico de billetes y te lo cambia por {amount} fichas."
+    },
+    {
+     "s": "beto",
+     "t": "Aquí tienes, socio. Ahora me debes {debt}. Vence el día {due}... y cada día que pase, sube un poquito. Jo, jo, jo."
+    }
+   ],
+   "repeat": true
+  },
+  "beto_borrow_no": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "Uy, amigo, ya me debes demasiado. Págame un poquito y luego hablamos de cosas bonitas."
+    }
+   ],
+   "repeat": true
+  },
+  "beto_pay_part": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "Gracias por esos {paid}, socio. Aún me quedan por cobrar {debt}. No te olvides de mí, que yo no me olvido de ti."
+    }
+   ],
+   "repeat": true
+  },
+  "beto_pay_clear": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "¡Saldado! Jo, jo, jo. Te devuelvo lo que era tuyo y mi amigo se aparta de las puertas. Así da gusto hacer negocios."
+    }
+   ],
+   "repeat": true
+  },
+  "beto_pay_none": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "Sin fichas no hay pago, amigo. Y sin pago... ya sabes. Pero hoy invito a las aceitunas."
+    }
+   ],
+   "repeat": true
+  },
+  "beto_cards_win": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Tres manos a la carta más alta: {hands}."
+    },
+    {
+     "s": "beto",
+     "t": "...Has ganado. Jo... jo... jo. Un trato es un trato: la deuda del chaval queda borrada."
+    },
+    {
+     "s": "guard",
+     "t": "*se le escapa una sonrisa*"
+    },
+    {
+     "s": "beto",
+     "t": "No te rías."
+    }
+   ],
+   "repeat": true
+  },
+  "beto_cards_lose": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Tres manos a la carta más alta: {hands}."
+    },
+    {
+     "s": "beto",
+     "t": "Jo, jo, jo. La casa siempre gana, socio. Y yo soy casa. Ahora tú también me debes {lost} fichas."
+    }
+   ],
+   "repeat": true
+  },
+  "beto_visit_seize": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Por la puerta asoma un traje blanco enorme y, detrás, el guardaespaldas."
+    },
+    {
+     "s": "beto",
+     "t": "¡Amigo! Qué casualidad. Pasaba por aquí... Hoy era el día, ¿te acuerdas? Me debes {debt}."
+    },
+    {
+     "s": "guard",
+     "t": "*extiende la mano*"
+    },
+    {
+     "s": "beto",
+     "t": "Mi amigo se queda con esto en depósito: {item}. Nada personal, son negocios. Cuando pagues, te lo devuelvo limpito y planchado. Jo, jo, jo."
+    }
+   ],
+   "repeat": true
+  },
+  "beto_visit_block": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Por la puerta asoma un traje blanco enorme y, detrás, el guardaespaldas."
+    },
+    {
+     "s": "beto",
+     "t": "Socio, socio... Me debes {debt} y el plazo acabó. Como no llevas nada de valor encima, he pensado una cosa."
+    },
+    {
+     "s": "beto",
+     "t": "Mi amigo vigilará la entrada de {room} hasta que me pagues. Para que no te distraigas. Jo, jo, jo."
+    },
+    {
+     "s": "guard",
+     "t": "*se cruje los nudillos con mucha educación*"
+    }
+   ],
+   "repeat": true
+  },
+  "beto_visit_warn": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "Hoy solo venía a saludar, amigo. Me debes {debt}. Mañana vengo a cobrar. Jo, jo, jo."
+    }
+   ],
+   "repeat": true
+  },
+  "guard_line": {
+   "lines": [
+    {
+     "s": "guard",
+     "t": "..."
+    },
+    {
+     "s": "narrator",
+     "t": "(El guardaespaldas te mira. Mucho. Luego mira a Beto. Luego te mira otra vez.)"
+    }
+   ],
+   "repeat": true
+  },
+  "guard_block": {
+   "lines": [
+    {
+     "s": "guard",
+     "t": "Esta sala está cerrada hasta que le pagues a Beto. Él está en el reservado del bar. Tiene langosta."
+    }
+   ],
+   "repeat": true
+  },
+  "ibo_beto": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "Beto está en el reservado del bar, el del sofá rojo. Si negocias con él... te lo devuelvo. Algún día. Con intereses de rey."
     }
    ],
    "repeat": true

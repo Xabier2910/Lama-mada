@@ -1,0 +1,12 @@
+{
+  "_info": "Préstamos de Beto. Un día de juego dura 'dayMinutes' minutos de partida. La deuda crece 'dailyInterest' cada día (interés compuesto) y vence 'termDays' días después del primer préstamo. Si vence, su guardaespaldas te visita una vez por día: se queda un objeto del inventario o, si no llevas nada, te cierra una sala hasta que pagues.",
+  "dayMinutes": 10,
+  "dailyInterest": 0.15,
+  "termDays": 3,
+  "loanOptions": [500, 2000, 10000],
+  "maxDebt": 60000,
+  "iboDebt": 2000,
+  "cardsLossDebt": 1000,
+  "seizableItems": ["has_ibo_glasses", "has_console", "has_sandwich", "has_jacket", "has_cigars", "has_letter"],
+  "blockableRooms": ["slots", "tables", "basement"]
+}

@@ -95,6 +95,7 @@ Todo el contenido editable está en `src/story/`:
 | `achievements.json` | Logros |
 | `../data/cosmetics.json` | Catálogo de cosméticos por capas (creador de personaje y futura Boutique) |
 | `../data/movement.json` | Velocidades de andar, correr y de los NPCs |
+| `../data/beto.json` | Préstamos de Beto: interés diario, plazo, cantidades y embargos |
 
 Los textos de la interfaz están en `src/i18n/` (español por defecto e inglés). Los textos de historia admiten
 `{ "es": "...", "en": "..." }`; los que solo tienen español se muestran en español en ambos idiomas.

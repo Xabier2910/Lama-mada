@@ -161,7 +161,7 @@
       "giver": "ibonardo",
       "steps": [
         {
-          "text": "Paga la deuda de Ibonardo a Chema, el prestamista (entrada, junto a la salida).",
+          "text": "Salda la deuda de Ibonardo con Beto (reservado del bar): pagarle, ganarle a las cartas o llevarle algo que le interese.",
           "done": {
             "any": [
               {

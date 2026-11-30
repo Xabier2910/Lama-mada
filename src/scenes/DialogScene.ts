@@ -136,6 +136,7 @@ export class DialogScene extends Phaser.Scene {
     const portrait = s === 'player' ? 'portrait-player' : sp?.portrait ? `portrait-${sp.portrait}` : '';
     this.portrait.setVisible(!narrator && !!portrait && this.textures.exists(portrait));
     if (this.portrait.visible) this.portrait.setTexture(portrait);
+    this.shineKey = this.portrait.visible && this.textures.exists(`${portrait}-shine`) ? portrait : '';
     this.body.setX(narrator ? 10 : 46);
     this.body.setWordWrapWidth(narrator ? 300 : 266);
     this.body.setColor(narrator ? PAL.cyan : PAL.white);
@@ -168,7 +169,11 @@ export class DialogScene extends Phaser.Scene {
     this.arrow.setVisible(true);
   }
 
-  update(_t: number, dt: number): void {
+  private shineKey = '';
+
+  update(t: number, dt: number): void {
+    // retratos con brillo (el diente de oro de Beto)
+    if (this.shineKey) this.portrait.setTexture(Math.floor(t / 450) % 4 === 0 ? `${this.shineKey}-shine` : this.shineKey);
     if (!this.typing) return;
     const ms = msPerChar();
     this.acc += dt;

@@ -174,6 +174,9 @@ export const ROOMS: Record<RoomId, RoomDef> = {
       { id: 'piano', tex: 'obj-piano', x: 22, y: 7, w: 2, h: 1, interact: { type: 'inspect', id: 'piano' } },
       { id: 'jukebox', tex: 'obj-jukebox', x: 26, y: 2, w: 1, h: 1, interact: { type: 'inspect', id: 'jukebox' } },
       { id: 'counter', tex: '', x: 1, y: 3, w: 9, h: 1, interact: { type: 'inspect', id: 'counter' } },
+      // reservado de Beto: sofá de terciopelo y mesa llena de comida
+      { id: 'velvet_sofa', tex: 'obj-velvet-sofa', x: 23, y: 8, w: 3, h: 1 },
+      { id: 'food_table', tex: 'obj-food-table', x: 23, y: 10, w: 3, h: 1, animated: true },
     ],
     doors: [
       { id: 'to-basement', x: 23, y: 1, to: 'basement', toDoor: 'to-bar', lock: 'basement' },

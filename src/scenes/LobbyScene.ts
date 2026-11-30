@@ -23,6 +23,9 @@ import npcsJson from '../story/npcs.json';
 import { checkCond, type Cond } from '../story/dialogEngine';
 import { toast } from './UIScene';
 import { checkBankruptcy } from '../story/progression';
+import { roomBlocked, visitDue, doVisit, debt as betoDebt } from '../story/beto';
+import { tpl } from '../story/specialEvents';
+import { formatChips as fmtChips } from '../core/state';
 import movement from '../data/movement.json';
 import { settings } from '../core/settings';
 import { findPath, nearestFreeAround, type Tile } from '../world/path';
@@ -77,6 +80,8 @@ export class LobbyScene extends Phaser.Scene {
   private destMark?: Phaser.GameObjects.Image;
   private tutorial?: OpeningTutorial;
   private hudBtns: Record<string, Btn> = {};
+  private lastVisitCheck = 0;
+  private rebuildAfterDialog = false;
 
   constructor() {
     super('Lobby');
@@ -119,6 +124,7 @@ export class LobbyScene extends Phaser.Scene {
     // tocar el suelo para andar hasta ahí (doble toque = correr); tocar un NPC u objeto para ir e interactuar
     this.input.on('pointerup', (p: Phaser.Input.Pointer) => this.onTap(p));
     this.offs.push(bus.on('chips', () => this.refreshHud()));
+    this.offs.push(bus.on('beto:cleared', (r: { unblocked: string[] }) => (this.rebuildAfterDialog = r.unblocked.length > 0)));
     this.follow = undefined;
     this.events.once('shutdown', () => {
       this.tutorial?.destroy();
@@ -172,7 +178,8 @@ export class LobbyScene extends Phaser.Scene {
         const door = this.room.doors.find((dd) => dd.x === x && dd.y === y);
         let solid = SOLID_CHARS.has(ch);
         if (door) {
-          const open = isUnlocked(door.lock, store.d);
+          // las salas cerradas por el guardaespaldas de Beto también se bloquean
+          const open = isUnlocked(door.lock, store.d) && !roomBlocked(store.d, door.to);
           solid = !open;
           if (!open) tile = ch === 'E' ? T.elevatorLocked : ch === 'v' ? T.stairsLocked : T.doorLocked;
         }
@@ -250,10 +257,18 @@ export class LobbyScene extends Phaser.Scene {
     }
     // puertas cerradas (mensaje)
     for (const door of this.room.doors) {
-      if (isUnlocked(door.lock, store.d)) continue;
+      const blocked = roomBlocked(store.d, door.to);
+      if (isUnlocked(door.lock, store.d) && !blocked) continue;
+      if (blocked) {
+        // el guardaespaldas vigila la puerta
+        const top = door.y <= 1;
+        const gy = (top ? door.y + 2 : door.y) * TILE - 2;
+        this.add.image(door.x * TILE + 8, gy, 'char-guard', top ? 0 : 3).setOrigin(0.5, 1).setDepth(gy);
+      }
       this.addInter(door.x * TILE, door.y * TILE, TILE, TILE, () => {
         sfx('error');
-        if (door.lock === 'vip' && store.d.chapter >= 5) this.talkTo('doorman');
+        if (blocked) this.openDialog({ id: 'guard_block' });
+        else if (door.lock === 'vip' && store.d.chapter >= 5) this.talkTo('doorman');
         else toast(lockMessage(door.lock!), PAL.orange);
       });
     }
@@ -312,10 +327,11 @@ export class LobbyScene extends Phaser.Scene {
       this.physics.add.collider(npc.sprite, this.colLayer);
       const r = this.addInter(0, 0, 16, 16, () => this.talkTo(def.id, npc), { npc, hidden: () => npc.hidden });
       // la caja de interacción sigue al NPC
-      Object.defineProperty(r, 'x', { get: () => npc.sprite.x - 9 });
+      const iw = Math.max(18, npc.sprite.width - 4);
+      Object.defineProperty(r, 'x', { get: () => npc.sprite.x - iw / 2 });
       Object.defineProperty(r, 'y', { get: () => npc.sprite.y - Math.min(npc.sprite.height, 24) });
       Object.defineProperty(r, 'h', { get: () => Math.min(npc.sprite.height, 24) + 2 });
-      r.w = 18;
+      r.w = iw;
     }
   }
 
@@ -430,6 +446,10 @@ export class LobbyScene extends Phaser.Scene {
 
     if (this.follow) this.updateFollow(time);
     this.tutorial?.update(time);
+    if (time - this.lastVisitCheck > 2000) {
+      this.lastVisitCheck = time;
+      if (!this.busy && !this.follow && !this.tutorial?.active && this.room.id !== 'bar' && visitDue(store.d)) this.betoVisit();
+    }
 
     if (this.busy) {
       this.player.setVelocity(0, 0);
@@ -467,7 +487,7 @@ export class LobbyScene extends Phaser.Scene {
     const tx = Math.floor(this.player.x / TILE);
     const ty = Math.floor((this.player.y - 3) / TILE);
     const door = this.room.doors.find((dd) => dd.x === tx && dd.y === ty);
-    if (door && isUnlocked(door.lock, store.d)) {
+    if (door && isUnlocked(door.lock, store.d) && !roomBlocked(store.d, door.to)) {
       this.changeRoom(door);
       return;
     }
@@ -659,6 +679,11 @@ export class LobbyScene extends Phaser.Scene {
       onEnd: (out: ActionOutcome) => {
         this.controls.reset();
         this.busy = false;
+        if (this.rebuildAfterDialog) {
+          this.rebuildAfterDialog = false;
+          store.d.pos = { x: Math.round(this.player.x), y: Math.round(this.player.y) };
+          this.time.delayedCall(50, () => this.scene.restart({ room: this.room.id }));
+        }
         this.npcs.forEach((n) => (n.talking = false));
         this.refreshHud();
         this.handleOutcome(out);
@@ -737,6 +762,10 @@ export class LobbyScene extends Phaser.Scene {
       case 'lucy':
         dialog = 'lucy_inspect';
         break;
+      case 'piano':
+        // la caja de puros de Txomin, si Beto te ha hablado de ella
+        if (store.flag('beto_wants_cigars') && !store.flag('has_cigars') && !store.flag('ibo_debt_paid')) dialog = 'piano_cigars';
+        break;
       case 'mirror':
         store.d.pos = { x: Math.round(this.player.x), y: Math.round(this.player.y) };
         store.requestSave('mirror');
@@ -796,6 +825,78 @@ export class LobbyScene extends Phaser.Scene {
           break;
       }
     }
+  }
+
+  /**
+   * Beto y su guardaespaldas vienen a cobrar: entran por una puerta, se acercan despacio,
+   * se quedan un objeto o cierran una sala, y se van. Sin violencia: son negocios.
+   */
+  private betoVisit(): void {
+    const d = store.d;
+    this.busy = true;
+    this.cancelPath();
+    this.player.setVelocity(0, 0);
+    const door = this.room.doors[0];
+    const sx = door.x * TILE + 8;
+    const sy = (door.y <= 1 ? door.y + 2 : door.y) * TILE - 2;
+    ensureCharAnims(this, 'beto');
+    ensureCharAnims(this, 'guard');
+    const beto = this.add.sprite(sx, sy, 'char-beto', 0).setOrigin(0.5, 1);
+    const guard = this.add.sprite(sx, sy, 'char-guard', 0).setOrigin(0.5, 1);
+    const tx = this.player.x + (this.player.x > sx ? -30 : 30);
+    const ty = this.player.y;
+    const slow = movement.npc.wander * 0.8; // Beto anda despacio
+    const walk = (s: Phaser.GameObjects.Sprite, who: string, toX: number, toY: number, delay: number, done?: () => void) => {
+      const dx = toX - s.x;
+      const dy = toY - s.y;
+      s.play(Math.abs(dx) > Math.abs(dy) ? `${who}-walk-side` : dy > 0 ? `${who}-walk-down` : `${who}-walk-up`);
+      s.setFlipX(dx < 0 && Math.abs(dx) > Math.abs(dy));
+      s.anims.timeScale = 0.6;
+      this.tweens.add({
+        targets: s,
+        x: toX,
+        y: toY,
+        delay,
+        duration: (Math.hypot(dx, dy) / slow) * 1000,
+        onUpdate: () => s.setDepth(s.y),
+        onComplete: () => {
+          s.anims.stop();
+          s.setFrame(0);
+          done?.();
+        },
+      });
+    };
+    sfx('door');
+    walk(guard, 'guard', tx + (tx < this.player.x ? -16 : 16), ty - 4, 900);
+    walk(beto, 'beto', tx, ty, 0, () => {
+      const unlocked = ['slots', 'tables', 'basement'].filter((r) => r === 'slots' || isUnlocked(r as never, d));
+      const v = doVisit(d, this.room.id, unlocked);
+      const ITEM: Record<string, string> = {
+        has_ibo_glasses: 'las gafas de flipado',
+        has_console: 'la Game Pocket de Daniel',
+        has_sandwich: 'el bocadillo legendario',
+        has_jacket: 'la chaqueta de Lukeng',
+        has_cigars: 'la caja de puros del 82',
+        has_letter: 'tu carta sin remite',
+      };
+      const ROOM: Record<string, string> = { slots: 'el salón de tragaperras', tables: 'las mesas', basement: 'el sótano' };
+      const tk = { debt: fmtChips(betoDebt(d)), item: v.kind === 'seize' ? ITEM[v.item] ?? v.item : '', room: v.kind === 'block' ? ROOM[v.room] : '' };
+      const id = v.kind === 'seize' ? 'beto_visit_seize' : v.kind === 'block' ? 'beto_visit_block' : 'beto_visit_warn';
+      store.requestSave('beto-visit');
+      beto.play('beto-special');
+      this.openDialog({ lines: tpl(id, tk) }, () => {
+        this.busy = true;
+        walk(beto, 'beto', sx, sy, 0, () => beto.destroy());
+        walk(guard, 'guard', sx, sy, 200, () => {
+          guard.destroy();
+          this.busy = false;
+          if (v.kind === 'block') {
+            store.d.pos = { x: Math.round(this.player.x), y: Math.round(this.player.y) };
+            this.scene.restart({ room: this.room.id });
+          }
+        });
+      });
+    });
   }
 
   private maybeStartTutorial(): void {

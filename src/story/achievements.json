@@ -210,6 +210,16 @@
       }
     },
     {
+      "id": "beto_paid",
+      "name": "Socio de Beto",
+      "desc": "Devuélvele a Beto un préstamo entero.",
+      "when": {
+        "counterMin": {
+          "beto_cleared": 1
+        }
+      }
+    },
+    {
       "id": "end_good",
       "name": "La verdad",
       "desc": "Consigue el final bueno.",

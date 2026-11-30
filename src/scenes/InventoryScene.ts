@@ -4,6 +4,7 @@ import { formatChips } from '../core/state';
 import { txt, mini, Btn, Menu, drawPanel, blocker } from '../ui/widgets';
 import { PAL } from '../gfx/palette';
 import { sfx } from '../audio/sfx';
+import { debt, dueDay, gameDay, minutesLeft, overdue, accrue } from '../story/beto';
 
 interface Item {
   icon: string;
@@ -20,6 +21,7 @@ const ITEMS: Item[] = [
   { icon: 'icon-star', name: 'Chaqueta larguísima', desc: 'Talla XXL-Larga. Es de Lukeng.', has: () => store.flag('has_jacket') },
   { icon: 'icon-star', name: 'Bocadillo legendario', desc: 'Pan de cristal y tortilla. Para Oier.', has: () => store.flag('has_sandwich') },
   { icon: 'icon-star', name: 'Game Pocket', desc: 'La consola de Daniel. Nivel 99.', has: () => store.flag('has_console') },
+  { icon: 'icon-star', name: 'Puros Neon Bay del 82', desc: 'La caja de Txomin. A Beto le encantaría.', has: () => store.flag('has_cigars') },
 ];
 
 /** Inventario: lo que llevas encima (tecla I o botón de la pantalla). */
@@ -45,6 +47,24 @@ export class InventoryScene extends Phaser.Scene {
       mini(this, 58, y + 9, desc.toUpperCase().slice(0, 56), '');
     });
     if (list.length === 1) mini(this, 58, 54, 'NO LLEVAS NADA MAS... DE MOMENTO', '');
+    // pagaré de Beto: cuánto le debes y la fecha límite
+    accrue(store.d);
+    const owed = debt(store.d);
+    const seized = Object.keys(store.d.flags).filter((f) => f.startsWith('beto_seized:') && store.d.flags[f]).length;
+    if (owed > 0 || seized) {
+      const late = overdue(store.d);
+      txt(this, 40, 124, `Deuda con Beto: ${formatChips(owed)}`, { color: late ? PAL.red : PAL.orange });
+      mini(
+        this,
+        40,
+        135,
+        late
+          ? `VENCIO EL DIA ${dueDay(store.d)} (HOY ES EL DIA ${gameDay(store.d)}). SU GUARDAESPALDAS TE BUSCA.`
+          : `VENCE EL DIA ${dueDay(store.d)} · HOY ES EL DIA ${gameDay(store.d)} · QUEDAN ${minutesLeft(store.d)} MIN DE JUEGO`,
+        late ? 'red' : 'gold',
+      );
+      if (seized) mini(this, 40, 143, `${seized} OBJETO(S) EN DEPOSITO CON BETO`, 'pink');
+    }
     const close = new Btn(this, 220, 152, 'CERRAR', () => this.close(), { w: 62, h: 13 });
     new Menu(this, [close], () => this.close());
     this.input.keyboard?.on('keydown-I', () => this.close());

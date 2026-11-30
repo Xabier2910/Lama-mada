@@ -67,7 +67,9 @@ export class Npc {
     this.sprite = scene.physics.add.sprite(x, y, `char-${def.sprite}`, 0);
     this.sprite.setOrigin(0.5, 1);
     const body = this.sprite.body as Phaser.Physics.Arcade.Body;
-    body.setSize(10, 6).setOffset(3, this.sprite.height - 6);
+    // los personajes anchos (Beto) tienen un cuerpo más ancho
+    const bw = this.sprite.width > 16 ? 24 : 10;
+    body.setSize(bw, 6).setOffset((this.sprite.width - bw) / 2, this.sprite.height - 6);
     body.setImmovable(true);
     this.facing = spot.facing ?? 'down';
     this.face(this.facing);

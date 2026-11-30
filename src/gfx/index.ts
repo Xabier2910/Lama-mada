@@ -5,6 +5,7 @@ import { generateUiArt } from './uiArt';
 import { generateWorldArt } from './worldArt';
 import { generateCharacters } from './characters';
 import { generateCardsArt } from './cardsArt';
+import { generateBetoArt } from './beto';
 
 /** Genera todas las texturas del juego por código. */
 export function generateAll(scene: Phaser.Scene): void {
@@ -14,4 +15,5 @@ export function generateAll(scene: Phaser.Scene): void {
   generateWorldArt(scene);
   generateCharacters(scene);
   generateCardsArt(scene);
+  generateBetoArt(scene);
 }

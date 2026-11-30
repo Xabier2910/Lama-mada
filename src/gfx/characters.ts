@@ -60,8 +60,8 @@ export const CHARS: CharSpec[] = [
   { key: 'ibonardo', h: 13, headW: 8, headH: 7, bodyW: 6, bodyH: 3, legH: 2, legW: 2, armW: 1, hair: 'capback', hat: 'red', skin: 'skin1', hairC: 'brown', shirt: 'darkBrown', accent: 'gold', pants: 'blue', shoes: 'white', extras: ['ears', 'shades', 'chain', 'holes', 'baggy'] },
   // Ibonardo rescatado: ropa limpia, orejas levantadas y contento.
   { key: 'ibonardo_ok', h: 13, headW: 8, headH: 7, bodyW: 6, bodyH: 3, legH: 2, legW: 2, armW: 1, hair: 'mop', skin: 'skin1', hairC: 'brown', hairHi: 'orange', shirt: 'white', accent: 'cyan', pants: 'night3', shoes: 'white', extras: ['ears', 'earsUp'] },
-  // Chema, el prestamista
-  { key: 'lender', ...base, hair: 'slick', skin: 'skin2', hairC: 'night0', hairHi: 'grey2', shirt: 'feltDark', accent: 'gold', pants: 'feltDark', shoes: 'night0', extras: ['shades', 'chain'] },
+  // Guardaespaldas de Beto: grande, traje negro, gafas de sol y calvo.
+  { key: 'guard', h: 20, headW: 10, headH: 8, bodyW: 12, bodyH: 6, legH: 4, legW: 4, armW: 2, hair: 'bald', skin: 'skin2', hairC: 'night1', shirt: 'night1', accent: 'white', pants: 'night1', shoes: 'night0', extras: ['shades', 'tie'] },
   { key: 'daniel', h: 14, headW: 10, headH: 8, bodyW: 12, bodyH: 4, legH: 2, legW: 3, hair: 'mop', skin: 'skin1', hairC: 'darkBrown', hairHi: 'brown', shirt: 'feltDark', accent: 'feltLight', pants: 'night3', shoes: 'red', extras: ['glasses', 'backpack'] },
 ];
 

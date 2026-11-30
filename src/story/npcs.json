@@ -156,18 +156,6 @@
       ]
     },
     {
-      "id": "lender",
-      "sprite": "lender",
-      "spots": [
-        {
-          "room": "entrance",
-          "x": 13,
-          "y": 10,
-          "facing": "up"
-        }
-      ]
-    },
-    {
       "id": "crupier",
       "sprite": "crupier",
       "spots": [
@@ -419,6 +407,30 @@
             8,
             7
           ]
+        }
+      ]
+    },
+    {
+      "id": "beto",
+      "sprite": "beto",
+      "spots": [
+        {
+          "room": "bar",
+          "x": 24,
+          "y": 9,
+          "facing": "down"
+        }
+      ]
+    },
+    {
+      "id": "beto_guard",
+      "sprite": "guard",
+      "spots": [
+        {
+          "room": "bar",
+          "x": 26,
+          "y": 10,
+          "facing": "left"
         }
       ]
     }

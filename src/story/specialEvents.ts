@@ -5,6 +5,26 @@ import { lendOutcome } from '../games/minigames/ibonardoLogic';
 import { rng } from '../core/rng';
 import { bus } from '../core/events';
 import { addFriendship } from './storyState';
+import { BETO, borrow, pay, debt, dueDay, gameDay, minutesLeft, overdue, accrue, addDebt } from './beto';
+import { duelDraw } from '../games/minigames/ibonardoLogic';
+import { Shoe, rankLabel } from '../games/cards';
+import { formatChips } from '../core/state';
+
+/** Líneas de un diálogo de dialogs.json con {tokens} rellenados (los textos siguen en el JSON). */
+export function tpl(id: string, tokens: Record<string, string | number>): DialogLine[] {
+  const def = DIALOGS.dialogs[id];
+  if (!def) return [];
+  return def.lines.map((l) => {
+    let t = typeof l.t === 'string' ? l.t : l.t.es;
+    for (const [k, v] of Object.entries(tokens)) t = t.split(`{${k}}`).join(String(v));
+    return { s: l.s, t };
+  });
+}
+
+function betoTokens(): Record<string, string | number> {
+  const d = store.d;
+  return { debt: formatChips(debt(d)), due: dueDay(d), day: gameDay(d), mins: minutesLeft(d) };
+}
 
 const ROOM_NAMES: Record<string, string> = {
   entrance: 'la entrada',
@@ -104,6 +124,55 @@ export function resolveEvent(name: string): EventResult {
           { s: 'narrator', t: 'Has conseguido: las gafas de flipado de Ibonardo.' },
         ],
       };
+    }
+    case 'beto_borrow_500':
+    case 'beto_borrow_2000':
+    case 'beto_borrow_10000': {
+      const amount = parseInt(name.split('_').pop()!, 10);
+      if (!borrow(store.d, amount)) return { lines: tpl('beto_borrow_no', {}) };
+      bus.emit('chips', store.chips);
+      bus.emit('sfx', 'coin');
+      store.requestSave('beto');
+      return { lines: tpl('beto_borrow_ok', { ...betoTokens(), amount: formatChips(amount) }) };
+    }
+    case 'beto_status': {
+      accrue(store.d);
+      if (!debt(store.d)) return { lines: tpl('beto_status_none', {}) };
+      return { lines: tpl(overdue(store.d) ? 'beto_status_late' : 'beto_status', betoTokens()) };
+    }
+    case 'beto_pay': {
+      const r = pay(store.d);
+      bus.emit('chips', store.chips);
+      store.requestSave('beto');
+      if (!r.paid) return { lines: tpl('beto_pay_none', {}) };
+      bus.emit('sfx', 'coin');
+      if (r.cleared) {
+        store.inc('beto_cleared');
+        bus.emit('beto:cleared', r);
+        return { lines: tpl('beto_pay_clear', {}) };
+      }
+      return { lines: tpl('beto_pay_part', { ...betoTokens(), paid: formatChips(r.paid) }) };
+    }
+    case 'beto_cards': {
+      // a la carta más alta, al mejor de tres
+      const shoe = new Shoe(1);
+      let wins = 0;
+      const hands: string[] = [];
+      for (let i = 0; i < 3; i++) {
+        const h = duelDraw(shoe);
+        if (h.win) wins++;
+        hands.push(`${rankLabel(h.mine.rank)} contra ${rankLabel(h.his.rank)} (${h.win ? 'tú' : 'Beto'})`);
+      }
+      const tk = { hands: hands.join(', '), lost: formatChips(BETO.cardsLossDebt) };
+      if (wins >= 2) {
+        store.setFlag('ibo_debt_paid');
+        bus.emit('sfx', 'win');
+        return { lines: tpl('beto_cards_win', tk) };
+      }
+      addDebt(store.d, BETO.cardsLossDebt);
+      bus.emit('sfx', 'lose');
+      store.requestSave('beto');
+      return { lines: tpl('beto_cards_lose', tk) };
     }
     case 'lukeng_reach': {
       const got = ['c03', 'c07'].filter((id) => d.flags[`high_seen:${id}`] && !d.collectibles.includes(id));

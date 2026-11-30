@@ -66,7 +66,7 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 - Va de máquina en máquina en el salón de tragaperras (en el capítulo 4, junto a la Viuda en el sótano).
 - Préstamos (rara vez devuelve el doble; casi siempre te debe más, con contador en su ficha de amistad),
   "sistema infalible" de consejos malos que Daniel desmonta con números, minijuego "Doble o nada".
-- Misión "Rescatar a Ibonardo": pagar a Chema el prestamista, salir a tomar el aire, pedir ayuda a Lukeng, Oier
+- Misión "Rescatar a Ibonardo": pagar a Beto el prestamista, salir a tomar el aire, pedir ayuda a Lukeng, Oier
   y Daniel. Al completarla cambia de sprite, devuelve la deuda y te da sus gafas de flipado.
 - En el torneo VIP es el bot "all-in con cualquier cosa" y suele caer el primero (escena propia).
 
@@ -84,6 +84,16 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
   con flecha parpadeante señalando cada paso. Lo gestiona la base común CasinoScene.
 - Botón "?" / tecla H en cada mesa: ventana de ayuda (Cómo jugar, Apuestas con dibujo, Pagos, Consejos de Daniel).
 - Pistas contextuales opcionales (Ajustes) y tutoriales re-visitables desde el diario.
+
+## Beto, el prestamista (v0.5)
+
+- Muy gordo y muy rico (sprite de 32 px de ancho, el doble que el jugador), traje de seda blanco, anillos, cadenas,
+  puro y abanico de billetes; retrato con diente de oro que brilla. Sentado en su reservado del bar (sofá de
+  terciopelo y mesa llena de comida) con su guardaespaldas.
+- Préstamos con interés compuesto por día de juego y fecha límite (src/data/beto.json, lógica en src/story/beto.ts).
+  Si no pagas, Beto y su guardaespaldas te visitan: embargan un objeto del inventario o cierran una sala hasta que pagues.
+- La misión "Rescatar a Ibonardo" pasa por Beto: pagarle, ganarle a las cartas o llevarle los puros de Txomin.
+- Pendiente (sistemas que no existen todavía): la Fiebre, el DLC "Calle Abajo" y el modo Tycoon.
 
 ## Personaje y tutorial inicial (v0.4)
 

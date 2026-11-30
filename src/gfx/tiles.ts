@@ -1,0 +1,26 @@
+/** Índices del tileset 'tiles' (16x16). */
+export const T = {
+  empty: 0,
+  wallTop: 1,
+  wallFace: 2,
+  wallFaceCyan: 3,
+  carpetPurple: 4,
+  carpetRed: 5,
+  wood: 6,
+  concrete: 7,
+  vip: 8,
+  rug: 9,
+  doorOpen: 10,
+  doorLocked: 11,
+  elevator: 12,
+  stairs: 13,
+  poster: 14,
+  window: 15,
+  shelf: 16,
+  cashier: 17,
+  neonSign: 18,
+  elevatorLocked: 19,
+  stairsLocked: 20,
+  exitDoor: 21,
+} as const;
+export const TILE_COUNT = 22;

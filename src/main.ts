@@ -8,6 +8,7 @@ import { settings } from './core/settings';
 import { bus } from './core/events';
 import { audio } from './audio/engine';
 import { SCENES } from './scenes';
+import { initTouch } from './ui/touch';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -55,5 +56,6 @@ bus.on('settings', layoutCrt);
 game.events.once(Phaser.Core.Events.READY, () => setTimeout(layoutCrt, 50));
 
 store.installAutosave();
+initTouch();
 
 (window as any).__game = game;

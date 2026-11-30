@@ -18,6 +18,7 @@ export class TitleScene extends Phaser.Scene {
   private menu?: Menu;
   private chase = 0;
   private accent?: Phaser.GameObjects.Graphics;
+  private disclaimer?: Phaser.GameObjects.Text;
 
   constructor() {
     super('Title');
@@ -54,7 +55,7 @@ export class TitleScene extends Phaser.Scene {
 
     this.press = txt(this, 160, 152, t('title.press'), { origin: [0.5, 0], color: PAL.gold });
     this.tweens.add({ targets: this.press, alpha: 0, duration: 500, yoyo: true, repeat: -1, hold: 300 });
-    txt(this, 160, 168, t('title.disclaimer'), { origin: [0.5, 0], color: PAL.lilac }).setScale(1);
+    this.disclaimer = txt(this, 160, 168, t('title.disclaimer'), { origin: [0.5, 0], color: PAL.lilac });
 
     const start = () => {
       if (this.menu || isModalOpen()) return;
@@ -137,6 +138,7 @@ export class TitleScene extends Phaser.Scene {
 
   private async showMenu(): Promise<void> {
     this.press?.destroy();
+    this.disclaimer?.setVisible(false);
     const sums = await store.saves.summaries();
     const hasSave = sums.some((s) => s);
     const W = 128;

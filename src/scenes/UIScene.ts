@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { bus } from '../core/events';
 import { txt, drawPanel } from '../ui/widgets';
 import { PAL } from '../gfx/palette';
+import { sfx, type SfxName } from '../audio/sfx';
 
 interface ToastMsg {
   text: string;
@@ -35,6 +36,7 @@ export class UIScene extends Phaser.Scene {
       bus.on('save:end', () => {
         this.saving = false;
       }),
+      bus.on('sfx', (n: SfxName) => sfx(n)),
       bus.on('toast', (m: ToastMsg | string) => this.enqueue(typeof m === 'string' ? { text: m } : m)),
     );
     this.events.once('shutdown', () => this.offs.forEach((f) => f()));

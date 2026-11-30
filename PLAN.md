@@ -45,6 +45,19 @@ src/
 Principios: la lógica de juego y de progresión no importa Phaser; las escenas solo dibujan y llaman a la lógica.
 Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdidas) y dispara un autoguardado.
 
+## NPCs especiales (Lukeng, Oier, Daniel)
+
+- Sprites propios (Lukeng casi el doble de alto y se agacha en las puertas; Oier rubio y redondo, salta al ganar;
+  Daniel bajito con gafas que brillan y mochila), animación de andar e idle, retratos y icono "!" cuando hay novedades.
+- Medidor de amistad (0-100) en el guardado: sube al hablar (1 vez por capítulo), completar su misión o ganarles.
+  Amistad máxima: +10 % de fichas en su juego (Lukeng: cara o cruz/carta; Oier: dados; Daniel: tragaperras/arcade).
+- Minijuegos: Lukeng (cara o cruz / adivina la carta), Oier (duelo de dados a 5 tiradas), Daniel (arcade tipo Snake).
+- Misiones: chaqueta de la talla de Lukeng en el guardarropa; bocadillo legendario para Oier (se desbloquea
+  al ganar en baccarat); consola portátil de Daniel (la tiene la detective).
+- Son los 3 rivales del torneo VIP: Lukeng calculador, Oier agresivo y farolero, Daniel matemático y conservador.
+- Daniel explica reglas y pagos de cada juego (tutorial). Lukeng vende pistas y alcanza coleccionables altos.
+- Diálogos en /src/story/dialogs.json.
+
 ## Fases (commit al final de cada una; tests en verde antes de empezar la siguiente)
 
 1. **Base**: Vite + TS + Phaser, RNG, estado, guardado (IDB/localStorage, copia, checksum, migración, export/import),

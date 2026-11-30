@@ -36,6 +36,8 @@ export interface SaveData {
   counters: Record<string, number>;
   collectibles: string[];
   quests: Record<string, 'active' | 'done'>;
+  /** Amistad 0-100 con los NPCs especiales (lukeng, oier, daniel). */
+  friendship: Record<string, number>;
 
   stats: Partial<Record<GameId, GameStats>>;
   biggestWin: number;
@@ -77,6 +79,7 @@ export function createNewSave(slot: number, mode: GameMode, name = 'Forastero', 
     counters: {},
     collectibles: [],
     quests: {},
+    friendship: {},
     stats: {},
     biggestWin: 0,
     achievements: [],

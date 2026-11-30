@@ -1,33 +1,588 @@
 import Phaser from 'phaser';
 import { store } from '../core/store';
+import { bus } from '../core/events';
+import { lt } from '../core/i18n';
 import { formatChips } from '../core/state';
-import { txt } from '../ui/widgets';
-import { PAL } from '../gfx/palette';
+import { TILE, type RoomId, type GameId } from '../config';
+import { ROOMS, SOLID_CHARS, FACE_CHARS, type RoomDef, type DoorDef, type Interaction } from '../world/rooms';
+import { isUnlocked, lockMessage } from '../world/locks';
+import { Npc, type NpcDef, type Facing } from '../world/Npc';
+import { Controls } from '../world/controls';
+import { T } from '../gfx/tiles';
+import { ensureCharAnims } from '../gfx/characters';
+import { txt, mini, drawPanel } from '../ui/widgets';
+import { PAL, COL } from '../gfx/palette';
+import { sfx } from '../audio/sfx';
+import { playMusic } from '../audio/music';
+import { setTouchMode } from '../ui/touch';
+import { DIALOGS, COLLECTIBLES, addCollectible, type ActionOutcome } from '../story/storyState';
+import { hasNews, pickDialog, type DialogLine } from '../story/dialogEngine';
+import npcsJson from '../story/npcs.json';
+import { checkCond, type Cond } from '../story/dialogEngine';
+import { toast } from './UIScene';
+import type { DialogData } from './DialogScene';
 
-/** Vestíbulo (provisional en la fase 1: muestra la partida cargada y prueba el autoguardado). */
+interface Inter {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  run: () => void;
+  npc?: Npc;
+  hidden?: () => boolean;
+}
+
+/** Escena de juego para cada juego de casino (se registran en la fase 3/4). */
+export const GAME_SCENES: Partial<Record<GameId | 'lukeng' | 'oier' | 'arcade' | 'cashier', string>> = {};
+
+const SPEED = 82;
+
+/** Vestíbulo 2D visto desde arriba: salas, NPCs, puertas, objetos y coleccionables. */
 export class LobbyScene extends Phaser.Scene {
+  private room!: RoomDef;
+  private player!: Phaser.Physics.Arcade.Sprite;
+  private playerShadow!: Phaser.GameObjects.Image;
+  private facing: Facing = 'down';
+  private controls!: Controls;
+  private npcs: Npc[] = [];
+  private inters: Inter[] = [];
+  private colLayer!: Phaser.Tilemaps.TilemapLayer;
+  visLayer!: Phaser.Tilemaps.TilemapLayer;
+  private prompt!: Phaser.GameObjects.Image;
+  private busy = false;
+  private chipsText!: Phaser.GameObjects.Text;
+  private dark?: Phaser.GameObjects.RenderTexture;
+  private lastPosSave = 0;
+  private lastNews = 0;
+  private offs: (() => void)[] = [];
+  private stepT = 0;
+
   constructor() {
     super('Lobby');
   }
 
-  create(): void {
+  create(data: { room?: RoomId; door?: string } = {}): void {
     const d = store.d;
-    txt(this, 8, 8, `${d.name} · ${d.mode}`, { color: PAL.cyan });
-    const chips = txt(this, 8, 24, '', { color: PAL.gold });
-    const refresh = () => chips.setText(`${formatChips(store.chips)} fichas`);
-    refresh();
-    txt(this, 8, 48, '+ / - : cambiar fichas (autoguardado)\nESC : título', { color: PAL.white });
-    this.input.keyboard?.on('keydown', async (e: KeyboardEvent) => {
-      if (e.key === '+') store.addChips(100);
-      if (e.key === '-') store.addChips(-100);
-      if (e.key === '+' || e.key === '-') {
-        refresh();
-        store.requestSave('debug');
-      }
-      if (e.key === 'Escape') {
-        await store.unload();
-        this.scene.start('Title', { skipIntro: true });
-      }
+    this.npcs = [];
+    this.inters = [];
+    this.busy = false;
+    this.offs = [];
+    const roomId = data.room ?? d.room;
+    this.room = ROOMS[roomId];
+    d.room = roomId;
+    playMusic(this.room.music);
+    setTouchMode('lobby');
+    this.controls = new Controls(this);
+    ensureCharAnims(this, 'player');
+
+    this.buildMap();
+    this.spawnPlayer(data.door);
+    this.spawnNpcs();
+    this.spawnCollectibles();
+    this.buildHud();
+    if (this.room.dark) this.buildDarkness();
+
+    const W = this.room.map[0].length * TILE;
+    const H = this.room.map.length * TILE;
+    const cam = this.cameras.main;
+    cam.setBounds(Math.min(0, (W - 320) / 2), Math.min(0, (H - 180) / 2), Math.max(W, 320), Math.max(H, 180));
+    cam.startFollow(this.player, true, 0.2, 0.2);
+    cam.setRoundPixels(true);
+    cam.fadeIn(250, 0, 0, 0);
+
+    this.prompt = this.add.image(0, 0, 'icon-e').setDepth(9000).setVisible(false);
+    this.offs.push(bus.on('chips', () => this.refreshHud()));
+    this.events.once('shutdown', () => {
+      this.offs.forEach((f) => f());
+      this.npcs.forEach((n) => n.destroy());
     });
+    this.events.on('resume', () => {
+      this.controls.reset();
+      this.busy = false;
+      this.refreshHud();
+    });
+
+    store.requestSave('room');
+    if (d.pendingCutscene) {
+      const id = d.pendingCutscene;
+      this.time.delayedCall(400, () => this.playCutscene(id));
+    }
+  }
+
+  // ------------------------------------------------------------------ mapa
+
+  private isWallish(ch: string | undefined): boolean {
+    return ch === undefined || ch === '#' || FACE_CHARS[ch] !== undefined;
+  }
+
+  private buildMap(): void {
+    const m = this.room.map;
+    const H = m.length;
+    const W = m[0].length;
+    const vis: number[][] = [];
+    const col: number[][] = [];
+    for (let y = 0; y < H; y++) {
+      vis.push([]);
+      col.push([]);
+      for (let x = 0; x < W; x++) {
+        const ch = m[y][x];
+        let tile: number = this.room.floor;
+        if (ch === '#') tile = this.isWallish(m[y + 1]?.[x]) || y === H - 1 ? T.wallTop : T.wallFace;
+        else if (FACE_CHARS[ch] !== undefined) tile = FACE_CHARS[ch];
+        else if (ch === '=') tile = T.rug;
+        const door = this.room.doors.find((dd) => dd.x === x && dd.y === y);
+        let solid = SOLID_CHARS.has(ch);
+        if (door) {
+          const open = isUnlocked(door.lock, store.d);
+          solid = !open;
+          if (!open) tile = ch === 'E' ? T.elevatorLocked : ch === 'v' ? T.stairsLocked : T.doorLocked;
+        }
+        vis[y].push(tile);
+        col[y].push(solid ? 1 : 0);
+      }
+    }
+    // huellas de los objetos
+    for (const o of this.room.objects)
+      for (let j = 0; j < o.h; j++) for (let i = 0; i < o.w; i++) if (col[o.y + j]) col[o.y + j][o.x + i] = 1;
+
+    const vmap = this.make.tilemap({ data: vis, tileWidth: TILE, tileHeight: TILE });
+    const vts = vmap.addTilesetImage('tiles', 'tiles', TILE, TILE, 0, 0)!;
+    this.visLayer = vmap.createLayer(0, vts, 0, 0)!.setDepth(-10);
+    const cmap = this.make.tilemap({ data: col, tileWidth: TILE, tileHeight: TILE });
+    const cts = cmap.addTilesetImage('coltiles', 'coltiles', TILE, TILE, 0, 0)!;
+    this.colLayer = cmap.createLayer(0, cts, 0, 0)!.setVisible(false);
+    this.colLayer.setCollision(1);
+
+    // muebles por carácter
+    let slotN = 0;
+    for (let y = 0; y < H; y++)
+      for (let x = 0; x < W; x++) {
+        const ch = m[y][x];
+        const bx = x * TILE + 8;
+        const by = (y + 1) * TILE;
+        const place = (key: string, frame?: number) => this.add.image(bx, by, key, frame).setOrigin(0.5, 1).setDepth(by);
+        switch (ch) {
+          case 'p':
+            place('obj-plant');
+            break;
+          case 'c':
+            place('obj-column');
+            break;
+          case 's':
+            place('obj-stool');
+            break;
+          case 'x':
+            place('obj-crate');
+            break;
+          case 'b':
+            this.add.image(bx, by + 2, 'obj-counter').setOrigin(0.5, 1).setDepth(by - 20);
+            break;
+          case 'S': {
+            const key = `obj-slot-${slotN % 3}`;
+            const img = this.add.sprite(bx, by, key, 0).setOrigin(0.5, 1).setDepth(by);
+            this.time.addEvent({ delay: 400 + (slotN % 5) * 90, loop: true, callback: () => img.setFrame(img.frame.name === '0' ? 1 : 0) });
+            const machine = slotN++;
+            this.addInter(x * TILE, y * TILE, TILE, TILE, () => this.openGame('slots', String(machine)));
+            break;
+          }
+          case 'V': {
+            const img = this.add.sprite(bx, by, 'obj-vp', 0).setOrigin(0.5, 1).setDepth(by);
+            this.time.addEvent({ delay: 700, loop: true, callback: () => img.setFrame(img.frame.name === '0' ? 1 : 0) });
+            this.addInter(x * TILE, y * TILE, TILE, TILE, () => this.openGame('videopoker'));
+            break;
+          }
+        }
+      }
+    // objetos de la sala
+    for (const o of this.room.objects) {
+      const bx = o.x * TILE + (o.w * TILE) / 2;
+      const by = (o.y + o.h) * TILE;
+      if (o.tex) {
+        if (o.animated) {
+          const sp = this.add.sprite(bx, by, o.tex, 0).setOrigin(0.5, 1).setDepth(by);
+          this.time.addEvent({ delay: 500, loop: true, callback: () => sp.setFrame(sp.frame.name === '0' ? 1 : 0) });
+        } else this.add.image(bx, by, o.tex).setOrigin(0.5, 1).setDepth(by);
+      }
+      if (o.interact) {
+        const it = o.interact;
+        this.addInter(o.x * TILE, o.y * TILE, o.w * TILE, o.h * TILE, () => this.runInteraction(it));
+      }
+    }
+    // puertas cerradas (mensaje)
+    for (const door of this.room.doors) {
+      if (isUnlocked(door.lock, store.d)) continue;
+      this.addInter(door.x * TILE, door.y * TILE, TILE, TILE, () => {
+        sfx('error');
+        if (door.lock === 'vip' && store.d.chapter >= 5) this.talkTo('doorman');
+        else toast(lockMessage(door.lock!), PAL.orange);
+      });
+    }
+  }
+
+  private addInter(x: number, y: number, w: number, h: number, run: () => void, extra: Partial<Inter> = {}): Inter {
+    const it: Inter = { x, y, w, h, run, ...extra };
+    this.inters.push(it);
+    return it;
+  }
+
+  // ------------------------------------------------------------------ jugador
+
+  private spawnPlayer(doorId?: string): void {
+    const d = store.d;
+    let px: number;
+    let py: number;
+    const door = doorId ? this.room.doors.find((x) => x.id === doorId) : undefined;
+    if (door) {
+      const top = door.y <= 1;
+      px = door.x * TILE + 8;
+      py = (top ? door.y + 2 : door.y) * TILE - 2;
+      this.facing = top ? 'down' : 'up';
+    } else if (d.pos.x >= 0 && d.pos.y >= 0) {
+      px = d.pos.x;
+      py = d.pos.y;
+    } else {
+      px = this.room.spawn.x * TILE + 8;
+      py = (this.room.spawn.y + 1) * TILE - 2;
+    }
+    this.playerShadow = this.add.image(px, py, 'shadow').setAlpha(0.35);
+    this.player = this.physics.add.sprite(px, py, 'char-player', 0).setOrigin(0.5, 1);
+    const body = this.player.body as Phaser.Physics.Arcade.Body;
+    body.setSize(10, 6).setOffset(3, 10);
+    this.physics.add.collider(this.player, this.colLayer);
+    this.setFacingFrame();
+  }
+
+  private setFacingFrame(): void {
+    const f = this.facing;
+    this.player.anims.stop();
+    this.player.setFrame(f === 'down' ? 0 : f === 'up' ? 3 : 6);
+    this.player.setFlipX(f === 'left');
+  }
+
+  // ------------------------------------------------------------------ NPCs
+
+  private spawnNpcs(): void {
+    const defs = (npcsJson as { npcs: NpcDef[] }).npcs;
+    for (const def of defs) {
+      const spot = def.spots.find((s) => checkCond(s.when as Cond | undefined, store.d));
+      if (!spot || spot.room !== this.room.id) continue;
+      const npc = new Npc(this, def, spot);
+      this.npcs.push(npc);
+      this.physics.add.collider(this.player, npc.sprite);
+      this.physics.add.collider(npc.sprite, this.colLayer);
+      const r = this.addInter(0, 0, 16, 16, () => this.talkTo(def.id, npc), { npc, hidden: () => npc.hidden });
+      // la caja de interacción sigue al NPC
+      Object.defineProperty(r, 'x', { get: () => npc.sprite.x - 9 });
+      Object.defineProperty(r, 'y', { get: () => npc.sprite.y - Math.min(npc.sprite.height, 24) });
+      Object.defineProperty(r, 'h', { get: () => Math.min(npc.sprite.height, 24) + 2 });
+      r.w = 18;
+    }
+  }
+
+  npc(id: string): Npc | undefined {
+    return this.npcs.find((n) => n.id === id);
+  }
+
+  // ------------------------------------------------------------------ coleccionables
+
+  private spawnCollectibles(): void {
+    if (!this.anims.exists('sparkle')) {
+      this.anims.create({
+        key: 'sparkle',
+        frames: [0, 1, 2, 3, 2, 1].map((f) => ({ key: 'obj-sparkle', frame: f })),
+        frameRate: 8,
+        repeat: -1,
+        repeatDelay: 600,
+      });
+    }
+    const d = store.d;
+    if (d.mode !== 'story') return;
+    for (const c of COLLECTIBLES) {
+      if (!c.at || c.at.room !== this.room.id || d.collectibles.includes(c.id)) continue;
+      const x = c.at.x * TILE + 8;
+      const y = c.at.y * TILE + (c.at.high ? -2 : 10);
+      const sp = this.add.sprite(x, y, 'obj-sparkle').play('sparkle').setDepth(c.at.high ? 8000 : y);
+      const it = this.addInter(c.at.x * TILE, c.at.y * TILE + (c.at.high ? 16 : 0), TILE, TILE, () => {
+        if (c.at!.high) {
+          store.setFlag(`high_seen:${c.id}`);
+          this.openDialog({ id: 'high_item' });
+          return;
+        }
+        sp.destroy();
+        this.inters = this.inters.filter((i) => i !== it);
+        addCollectible(c.id);
+        const lines: DialogLine[] = [
+          { s: 'narrator', t: `Has encontrado: ${c.title}` },
+          { s: 'narrator', t: c.text },
+        ];
+        this.openDialog({ lines });
+      });
+    }
+  }
+
+  // ------------------------------------------------------------------ HUD
+
+  private buildHud(): void {
+    const g = this.add.graphics().setScrollFactor(0).setDepth(10000);
+    drawPanel(g, 2, 2, 86, 14, 'dark');
+    this.add.image(10, 9, 'icon-chip').setScrollFactor(0).setDepth(10001);
+    this.chipsText = txt(this, 18, 5, '', { color: PAL.gold }).setScrollFactor(0).setDepth(10001);
+    const name = lt(this.room.name);
+    const d = store.d;
+    const label = d.mode === 'story' ? (d.chapter <= 5 ? `CAP.${d.chapter}` : 'FIN') : 'LIBRE';
+    const nt = mini(this, 318, 4, name.toUpperCase(), 'cyan').setOrigin(1, 0).setScrollFactor(0).setDepth(10001);
+    mini(this, 318, 11, label, 'pink').setOrigin(1, 0).setScrollFactor(0).setDepth(10001);
+    const g2 = this.add.graphics().setScrollFactor(0).setDepth(10000);
+    drawPanel(g2, 318 - nt.width - 6, 1, nt.width + 8, 17, 'dark');
+    if (!store.flag('hint_controls')) {
+      const hint = txt(this, 160, 168, 'E: hablar · O: objetivos · ESC: menú', {
+        origin: [0.5, 0],
+        color: PAL.white,
+      })
+        .setScrollFactor(0)
+        .setDepth(10001)
+        .setScale(1);
+      this.time.delayedCall(7000, () => this.tweens.add({ targets: hint, alpha: 0, duration: 800, onComplete: () => hint.destroy() }));
+      store.setFlag('hint_controls');
+    }
+    this.refreshHud();
+  }
+
+  private refreshHud(): void {
+    this.chipsText?.setText(formatChips(store.chips));
+  }
+
+  private buildDarkness(): void {
+    this.dark = this.add.renderTexture(0, 0, 320, 180).setOrigin(0).setScrollFactor(0).setDepth(9500);
+  }
+
+  // ------------------------------------------------------------------ bucle
+
+  update(time: number, delta: number): void {
+    if (!this.player) return;
+    this.npcs.forEach((n) => n.update(time));
+    this.player.setDepth(this.player.y);
+    this.playerShadow.setPosition(this.player.x, this.player.y - 1).setDepth(this.player.y - 1);
+
+    if (this.dark) {
+      const cam = this.cameras.main;
+      this.dark.clear();
+      this.dark.fill(COL.black, 0.82);
+      this.dark.erase('light', Math.round(this.player.x - cam.scrollX - 56), Math.round(this.player.y - 8 - cam.scrollY - 56));
+    }
+
+    if (time - this.lastNews > 500) {
+      this.lastNews = time;
+      for (const n of this.npcs) n.setNews(hasNews(DIALOGS, n.id, store.d));
+    }
+
+    if (this.busy) {
+      this.player.setVelocity(0, 0);
+      this.prompt.setVisible(false);
+      return;
+    }
+
+    const v = this.controls.vector();
+    this.player.setVelocity(v.x * SPEED, v.y * SPEED);
+    if (v.x || v.y) {
+      if (Math.abs(v.x) > Math.abs(v.y)) this.facing = v.x > 0 ? 'right' : 'left';
+      else this.facing = v.y > 0 ? 'down' : 'up';
+      const anim = this.facing === 'down' ? 'player-walk-down' : this.facing === 'up' ? 'player-walk-up' : 'player-walk-side';
+      this.player.play(anim, true);
+      this.player.setFlipX(this.facing === 'left');
+      this.stepT += delta;
+      if (this.stepT > 260) {
+        this.stepT = 0;
+        sfx('step');
+      }
+    } else if (this.player.anims.isPlaying) this.setFacingFrame();
+
+    // puertas
+    const tx = Math.floor(this.player.x / TILE);
+    const ty = Math.floor((this.player.y - 3) / TILE);
+    const door = this.room.doors.find((dd) => dd.x === tx && dd.y === ty);
+    if (door && isUnlocked(door.lock, store.d)) {
+      this.changeRoom(door);
+      return;
+    }
+
+    // objetivo de interacción
+    const target = this.findTarget();
+    if (target) {
+      this.prompt.setVisible(true);
+      const top = target.npc ? target.npc.sprite.y - target.npc.sprite.height - 16 : target.y - 8;
+      this.prompt.setPosition(Math.round(target.x + target.w / 2), Math.round(top + Math.sin(time / 150)));
+    } else this.prompt.setVisible(false);
+
+    if (this.controls.interact() && target) {
+      target.run();
+    }
+    if (this.controls.objectives()) this.openOverlay('Objectives');
+    if (this.controls.journal()) this.openOverlay('Menu', { tab: 'journal' });
+    if (this.controls.menu()) this.openOverlay('Menu');
+
+    if (time - this.lastPosSave > 500) {
+      this.lastPosSave = time;
+      store.d.pos = { x: Math.round(this.player.x), y: Math.round(this.player.y) };
+    }
+  }
+
+  private findTarget(): Inter | null {
+    const fx = this.facing === 'left' ? -1 : this.facing === 'right' ? 1 : 0;
+    const fy = this.facing === 'up' ? -1 : this.facing === 'down' ? 1 : 0;
+    const rx = this.player.x + fx * 10;
+    const ry = this.player.y - 4 + fy * 10;
+    let best: Inter | null = null;
+    let bestD = 9;
+    for (const it of this.inters) {
+      if (it.hidden?.()) continue;
+      const cx = Phaser.Math.Clamp(rx, it.x, it.x + it.w);
+      const cy = Phaser.Math.Clamp(ry, it.y, it.y + it.h);
+      const dist = Math.hypot(rx - cx, ry - cy);
+      if (dist < bestD) {
+        bestD = dist;
+        best = it;
+      }
+    }
+    return best;
+  }
+
+  // ------------------------------------------------------------------ acciones
+
+  private changeRoom(door: DoorDef): void {
+    if (this.busy) return;
+    this.busy = true;
+    sfx('door');
+    this.player.setVelocity(0, 0);
+    const d = store.d;
+    d.room = door.to;
+    d.pos = { x: -1, y: -1 };
+    this.cameras.main.fadeOut(200, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      store.requestSave('room');
+      this.scene.restart({ room: door.to, door: door.toDoor });
+    });
+  }
+
+  openDialog(data: DialogData, after?: (out: ActionOutcome) => void): void {
+    this.busy = true;
+    this.prompt.setVisible(false);
+    this.scene.launch('Dialog', {
+      ...data,
+      onEnd: (out: ActionOutcome) => {
+        this.controls.reset();
+        this.busy = false;
+        this.npcs.forEach((n) => (n.talking = false));
+        this.refreshHud();
+        this.handleOutcome(out);
+        after?.(out);
+      },
+    } satisfies DialogData);
+  }
+
+  talkTo(id: string, npc?: Npc): void {
+    const n = npc ?? this.npc(id);
+    const dialog = pickDialog(DIALOGS, id, store.d);
+    if (!dialog) return;
+    if (n) {
+      n.talking = true;
+      n.sprite.setVelocity(0, 0);
+      n.faceTowards(this.player.x, this.player.y);
+      const dx = n.sprite.x - this.player.x;
+      const dy = n.sprite.y - this.player.y;
+      this.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
+      this.setFacingFrame();
+    }
+    sfx('blip');
+    this.openDialog({ id: dialog });
+  }
+
+  private runInteraction(it: Interaction): void {
+    switch (it.type) {
+      case 'game':
+        this.openGame(it.game, it.variant);
+        break;
+      case 'cashier':
+        this.talkTo('cashier');
+        break;
+      case 'arcade':
+        this.openGame('arcade');
+        break;
+      case 'inspect':
+        this.inspect(it.id);
+        break;
+    }
+  }
+
+  /** Objetos inspeccionables: el diálogo depende del estado de la historia. */
+  private inspect(id: string): void {
+    const d = store.d;
+    const q = (k: string) => d.quests[k];
+    let dialog = `${id}_inspect`;
+    switch (id) {
+      case 'trash':
+        dialog = q('marked_cards') === 'active' && store.counter('bj_hands') >= 3 && !store.flag('found_marked_deck') ? 'trash_found' : 'trash_nothing';
+        break;
+      case 'cloakroom':
+        dialog = q('jacket') === 'active' && !store.flag('has_jacket') ? 'cloakroom_jacket' : 'cloakroom_inspect';
+        break;
+      case 'fusebox':
+        if (store.flag('cursed_fixed')) dialog = 'fusebox_done';
+        else if (!d.collectibles.includes('c09')) dialog = 'fusebox_locked';
+        else if (store.counter('cursed_spins') < 10) dialog = 'fusebox_spins';
+        else dialog = 'fusebox_open';
+        break;
+      case 'lucy':
+        dialog = 'lucy_inspect';
+        break;
+    }
+    if (DIALOGS.dialogs[dialog]) this.openDialog({ id: dialog });
+  }
+
+  openGame(game: string, variant?: string): void {
+    const key = GAME_SCENES[game as GameId];
+    if (!key || !this.scene.get(key)) {
+      toast('Próximamente...', PAL.cyan);
+      return;
+    }
+    store.d.pos = { x: Math.round(this.player.x), y: Math.round(this.player.y) };
+    store.requestSave('game');
+    this.busy = true;
+    sfx('select');
+    this.cameras.main.fadeOut(180, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(key, { variant, room: this.room.id }));
+  }
+
+  private openOverlay(key: string, data: Record<string, unknown> = {}): void {
+    if (!this.scene.get(key)) {
+      if (key === 'Menu') {
+        // provisional: volver al título
+        void store.flushSave().then(() => {
+          void store.unload().then(() => this.scene.start('Title', { skipIntro: true }));
+        });
+      }
+      return;
+    }
+    this.busy = true;
+    this.player.setVelocity(0, 0);
+    this.scene.pause();
+    this.scene.launch(key, { ...data, from: 'Lobby' });
+  }
+
+  private handleOutcome(out: ActionOutcome): void {
+    for (const o of out.opens) {
+      if (o.what === 'game' && o.id) this.openGame(o.id);
+      else if (o.what === 'minigame' && o.id) this.openGame(o.id);
+      else if (o.what === 'cashier') this.openGame('cashier');
+    }
+    for (const ev of out.events) bus.emit('story:event', ev, this);
+    if (out.events.includes('oier_cheer')) this.npc('oier')?.cheer('¡¡EL LEGENDARIOOO!!');
+  }
+
+  private playCutscene(id: string): void {
+    const d = store.d;
+    d.pendingCutscene = null;
+    store.requestSave('cutscene');
+    if (DIALOGS.dialogs[id]) this.openDialog({ id });
   }
 }

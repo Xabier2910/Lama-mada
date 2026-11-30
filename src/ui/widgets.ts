@@ -36,6 +36,10 @@ export function txt(scene: Phaser.Scene, x: number, y: number, s: string, o: Tex
   return t;
 }
 
+export function stripAccents(s: string): string {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
 /** Texto con la fuente mini 3x5 (BitmapText). */
 export function mini(
   scene: Phaser.Scene,
@@ -44,7 +48,7 @@ export function mini(
   s: string,
   variant: '' | 'dark' | 'gold' | 'red' | 'cyan' | 'pink' = '',
 ): Phaser.GameObjects.BitmapText {
-  return scene.add.bitmapText(Math.round(x), Math.round(y), variant ? `mini-${variant}` : 'mini', s);
+  return scene.add.bitmapText(Math.round(x), Math.round(y), variant ? `mini-${variant}` : 'mini', stripAccents(s));
 }
 
 export type PanelStyle = 'dark' | 'neon' | 'gold' | 'felt' | 'light';
@@ -86,6 +90,8 @@ export interface BtnOpts {
   size?: number;
   disabled?: boolean;
   sound?: boolean;
+  /** Texto en varias líneas alineado a la izquierda (requiere w). */
+  wrap?: boolean;
 }
 
 /** Botón pixel art clicable/tocable. */
@@ -103,10 +109,19 @@ export class Btn extends Phaser.GameObjects.Container {
     super(scene, Math.round(x), Math.round(y));
     this.style = o.style ?? 'dark';
     this.baseColor = o.color ?? PAL.white;
-    this.label = txt(scene, 0, 0, text, { size: o.size ?? 8, color: this.baseColor, align: 'center' });
+    this.label = txt(scene, 0, 0, text, {
+      size: o.size ?? 8,
+      color: this.baseColor,
+      align: o.wrap ? 'left' : 'center',
+      wrap: o.wrap && o.w ? o.w - 10 : undefined,
+      lineSpacing: 2,
+    });
     this.bw = o.w ?? Math.max(24, this.label.width + 10);
-    this.bh = o.h ?? 14;
-    this.label.setPosition(Math.round((this.bw - this.label.width) / 2), Math.round((this.bh - this.label.height) / 2) + 1);
+    this.bh = o.h ?? (o.wrap ? this.label.height + 6 : 14);
+    this.label.setPosition(
+      o.wrap ? 5 : Math.round((this.bw - this.label.width) / 2),
+      Math.round((this.bh - this.label.height) / 2) + 1,
+    );
     this.bg = scene.add.graphics();
     this.add([this.bg, this.label]);
     this.setSize(this.bw, this.bh);

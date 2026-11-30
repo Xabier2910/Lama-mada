@@ -18,6 +18,7 @@ export const MIGRATIONS: Record<number, (d: Raw) => Raw> = {
     out.achievements ??= [];
     out.pendingCutscene ??= null;
     out.chapterCounterSnapshot ??= {};
+    out.friendship ??= {};
     out.version = 2;
     return out;
   },

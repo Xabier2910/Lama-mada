@@ -1,0 +1,2601 @@
+{
+ "_info": "Diálogos del juego. 'npcs' elige el primer diálogo cuyo 'when' se cumpla. Cada línea: s = hablante, t = texto (cadena en español u objeto {es, en}). Acciones: flag, inc, chips, quest, collectible, friend, friendTalk, open, clue, event, goto. {name} = nombre del jugador.",
+ "speakers": {
+  "narrator": {
+   "name": "",
+   "portrait": ""
+  },
+  "cashier": {
+   "name": "Paqui (caja)",
+   "portrait": "cashier"
+  },
+  "doorman": {
+   "name": "Bruno (portero)",
+   "portrait": "doorman"
+  },
+  "oldman": {
+   "name": "Don Ramiro",
+   "portrait": "oldman"
+  },
+  "crupier": {
+   "name": "Mari (crupier)",
+   "portrait": "crupier"
+  },
+  "croupier2": {
+   "name": "Julio (ruleta)",
+   "portrait": "croupier2"
+  },
+  "lefty": {
+   "name": "Zurdo (encargado)",
+   "portrait": "lefty"
+  },
+  "barman": {
+   "name": "Tito (camarero)",
+   "portrait": "barman"
+  },
+  "tourist": {
+   "name": "Turista",
+   "portrait": "detective"
+  },
+  "detective": {
+   "name": "Inspectora Cruz",
+   "portrait": "detective"
+  },
+  "velvet": {
+   "name": "Sr. Velvet",
+   "portrait": "velvet"
+  },
+  "shadow": {
+   "name": "???",
+   "portrait": "shadow"
+  },
+  "lukeng": {
+   "name": "Lukeng",
+   "portrait": "lukeng"
+  },
+  "oier": {
+   "name": "Oier",
+   "portrait": "oier"
+  },
+  "daniel": {
+   "name": "Daniel",
+   "portrait": "daniel"
+  },
+  "patron0": {
+   "name": "Cliente trajeado",
+   "portrait": "patron0"
+  },
+  "patron1": {
+   "name": "Señora de lentejuelas",
+   "portrait": "patron1"
+  },
+  "patron2": {
+   "name": "Turista sudado",
+   "portrait": "patron2"
+  },
+  "patron3": {
+   "name": "Chica del walkman",
+   "portrait": "patron3"
+  }
+ },
+ "npcs": {
+  "cashier": [
+   {
+    "dialog": "cashier_intro",
+    "when": {
+     "notSeen": "cashier_intro"
+    }
+   },
+   {
+    "dialog": "cashier_repeat"
+   }
+  ],
+  "doorman": [
+   {
+    "when": {
+     "mode": "free"
+    },
+    "dialog": "doorman_free"
+   },
+   {
+    "when": {
+     "flag": "vip_paid"
+    },
+    "dialog": "doorman_paid"
+   },
+   {
+    "when": {
+     "chapterMin": 5
+    },
+    "dialog": "doorman_pay"
+   },
+   {
+    "dialog": "doorman_closed"
+   }
+  ],
+  "oldman": [
+   {
+    "when": {
+     "mode": "free"
+    },
+    "dialog": "oldman_free"
+   },
+   {
+    "when": {
+     "notFlag": "talked_oldman"
+    },
+    "dialog": "oldman_intro"
+   },
+   {
+    "when": {
+     "flag": "cursed_fixed",
+     "notSeen": "oldman_fixed"
+    },
+    "dialog": "oldman_fixed"
+   },
+   {
+    "when": {
+     "chapterMin": 5
+    },
+    "dialog": "oldman_ch5"
+   },
+   {
+    "when": {
+     "chapterMin": 4,
+     "notSeen": "oldman_ch4"
+    },
+    "dialog": "oldman_ch4"
+   },
+   {
+    "when": {
+     "chapterMin": 4,
+     "notFlag": "cursed_fixed"
+    },
+    "dialog": "oldman_ch4_repeat"
+   },
+   {
+    "when": {
+     "chapterMin": 4
+    },
+    "dialog": "oldman_ch5"
+   },
+   {
+    "when": {
+     "chapterMin": 3
+    },
+    "dialog": "oldman_ch3"
+   },
+   {
+    "when": {
+     "chapterMin": 2
+    },
+    "dialog": "oldman_ch2"
+   },
+   {
+    "dialog": "oldman_ch1"
+   }
+  ],
+  "crupier": [
+   {
+    "when": {
+     "mode": "free"
+    },
+    "dialog": "mari_free"
+   },
+   {
+    "when": {
+     "notSeen": "mari_intro"
+    },
+    "dialog": "mari_intro"
+   },
+   {
+    "when": {
+     "quest": "marked_cards",
+     "questState": "done"
+    },
+    "dialog": "mari_after"
+   },
+   {
+    "when": {
+     "flag": "found_marked_deck"
+    },
+    "dialog": "mari_accuse"
+   },
+   {
+    "when": {
+     "counterMin": {
+      "bj_hands": 3
+     },
+     "notSeen": "mari_hands_done"
+    },
+    "dialog": "mari_hands_done"
+   },
+   {
+    "when": {
+     "counterMin": {
+      "bj_hands": 3
+     }
+    },
+    "dialog": "mari_hands_done"
+   },
+   {
+    "dialog": "mari_waiting"
+   }
+  ],
+  "croupier2": [
+   {
+    "dialog": "julio"
+   }
+  ],
+  "lefty": [
+   {
+    "dialog": "lefty"
+   }
+  ],
+  "barman": [
+   {
+    "when": {
+     "mode": "free"
+    },
+    "dialog": "tito_free"
+   },
+   {
+    "when": {
+     "notSeen": "tito_intro"
+    },
+    "dialog": "tito_intro"
+   },
+   {
+    "dialog": "tito_menu"
+   }
+  ],
+  "detective": [
+   {
+    "when": {
+     "quest": "console",
+     "notFlag": "has_console",
+     "mode": "free"
+    },
+    "dialog": "tourist_console"
+   },
+   {
+    "when": {
+     "mode": "free"
+    },
+    "dialog": "cruz_free"
+   },
+   {
+    "when": {
+     "quest": "console",
+     "notFlag": "has_console",
+     "chapterMax": 2
+    },
+    "dialog": "tourist_console"
+   },
+   {
+    "when": {
+     "notSeen": "tourist_intro",
+     "chapterMax": 2
+    },
+    "dialog": "tourist_intro"
+   },
+   {
+    "when": {
+     "chapterMax": 2
+    },
+    "dialog": "tourist_repeat"
+   },
+   {
+    "when": {
+     "quest": "console",
+     "notFlag": "has_console",
+     "chapterMin": 3
+    },
+    "dialog": "tourist_console"
+   },
+   {
+    "when": {
+     "chapterMin": 5
+    },
+    "dialog": "cruz_ch5"
+   },
+   {
+    "when": {
+     "chapterMin": 4
+    },
+    "dialog": "cruz_ch4"
+   },
+   {
+    "dialog": "cruz_bar"
+   }
+  ],
+  "velvet": [
+   {
+    "when": {
+     "flag": "tournament_won"
+    },
+    "dialog": "velvet_after"
+   },
+   {
+    "when": {
+     "notSeen": "velvet_intro"
+    },
+    "dialog": "velvet_intro"
+   },
+   {
+    "dialog": "velvet_ready"
+   }
+  ],
+  "lukeng": [
+   {
+    "when": {
+     "mode": "free",
+     "seen": "lukeng_intro"
+    },
+    "dialog": "lukeng_menu"
+   },
+   {
+    "when": {
+     "notSeen": "lukeng_intro"
+    },
+    "dialog": "lukeng_intro"
+   },
+   {
+    "dialog": "lukeng_menu"
+   }
+  ],
+  "oier": [
+   {
+    "when": {
+     "notSeen": "oier_intro"
+    },
+    "dialog": "oier_intro"
+   },
+   {
+    "dialog": "oier_menu"
+   }
+  ],
+  "daniel": [
+   {
+    "when": {
+     "notSeen": "daniel_intro"
+    },
+    "dialog": "daniel_intro"
+   },
+   {
+    "dialog": "daniel_menu"
+   }
+  ],
+  "patron0": [
+   {
+    "dialog": "patron0"
+   }
+  ],
+  "patron1": [
+   {
+    "dialog": "patron1"
+   }
+  ],
+  "patron2": [
+   {
+    "dialog": "patron2"
+   }
+  ],
+  "patron3": [
+   {
+    "dialog": "patron3"
+   }
+  ]
+ },
+ "dialogs": {
+  "intro": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Neon Bay, 1987. La lluvia ácida de agosto hace brillar el paseo marítimo como una tragaperras."
+    },
+    {
+     "s": "narrator",
+     "t": "El Gran Neón lleva cinco años cerrado. Esta noche, y solo esta noche, vuelve a abrir sus puertas."
+    },
+    {
+     "s": "narrator",
+     "t": "Su dueño, el Sr. Velvet, desapareció la noche del último gran bote, en 1982. Nadie volvió a verle."
+    },
+    {
+     "s": "narrator",
+     "t": "Tú llegas con 1.000 fichas en el bolsillo y una carta sin remite:"
+    },
+    {
+     "s": "narrator",
+     "t": "\"La casa siempre gana... hasta esta noche.\""
+    },
+    {
+     "s": "player",
+     "t": "Vale. Pues a ver quién gana."
+    }
+   ],
+   "important": true
+  },
+  "ch1_end": {
+   "lines": [
+    {
+     "s": "oldman",
+     "t": "Chaval... tienes buena mano. Y has encontrado ese recorte. Lo sabía."
+    },
+    {
+     "s": "oldman",
+     "t": "Toma. La llave de las mesas. Me la dio Velvet hace mil años, cuando aún éramos amigos."
+    },
+    {
+     "s": "narrator",
+     "t": "Don Ramiro abre la puerta del salón de las mesas. Huele a tapete nuevo y a secretos viejos."
+    }
+   ],
+   "important": true
+  },
+  "ch2_end": {
+   "lines": [
+    {
+     "s": "crupier",
+     "t": "Diez mil fichas, cinco manos ganadas y un pleno. Tú no eres un turista cualquiera."
+    },
+    {
+     "s": "crupier",
+     "t": "El bar está arriba. Tito, el camarero, lo sabe todo... pero cobra por saberlo."
+    },
+    {
+     "s": "narrator",
+     "t": "Mari gira una llave dorada. La puerta del bar se abre con un suspiro de jazz."
+    }
+   ],
+   "important": true
+  },
+  "ch3_end": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "Has pagado tus pistas, has ganado a los dados y aún te quedan fichas. Eso tiene mérito."
+    },
+    {
+     "s": "barman",
+     "t": "La escalera del sótano. Allí abajo está la Viuda, la máquina que nunca paga."
+    },
+    {
+     "s": "barman",
+     "t": "Si bajas, no le des la espalda."
+    },
+    {
+     "s": "narrator",
+     "t": "Tito descorre la cadena de la escalera. Del sótano sube un aire frío con olor a monedas."
+    }
+   ],
+   "important": true
+  },
+  "ch4_end": {
+   "lines": [
+    {
+     "s": "doorman",
+     "t": "Me han dado orden de arriba. La planta VIP está abierta... para quien pueda pagar."
+    },
+    {
+     "s": "doorman",
+     "t": "Cien mil fichas en la puerta. Ni una menos. El Sr. Velvet te espera."
+    },
+    {
+     "s": "narrator",
+     "t": "El ascensor dorado se ilumina. En el piso de arriba alguien está barajando."
+    }
+   ],
+   "important": true
+  },
+  "tito_loan": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "Eh, eh, eh. Te veo sin fichas. Mala racha, ¿eh?"
+    },
+    {
+     "s": "barman",
+     "t": "Toma 500. Invita la casa... bueno, invito yo. Solo una vez por capítulo, que nos conocemos."
+    }
+   ]
+  },
+  "chapter_restart": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "Otra vez a cero... Lo siento, chaval. Ya no puedo fiarte más."
+    },
+    {
+     "s": "narrator",
+     "t": "La noche se rebobina como una cinta de casete. Vuelves al principio del capítulo con las fichas con las que empezaste."
+    }
+   ],
+   "important": true
+  },
+  "cashier_intro": {
+   "lines": [
+    {
+     "s": "cashier",
+     "t": "¡Bienvenido al Gran Neón! Soy Paqui, de la caja. Aquí cambias fichas por fichas, que dinero de verdad no aceptamos."
+    },
+    {
+     "s": "cashier",
+     "t": "Elige con qué fichas quieres jugar: de 1, 5, 25, 100 y 500. Las placas grandes, para los valientes."
+    }
+   ],
+   "choices": [
+    {
+     "t": "Abrir la caja",
+     "actions": [
+      {
+       "do": "open",
+       "what": "cashier"
+      }
+     ]
+    },
+    {
+     "t": "Luego vuelvo."
+    }
+   ]
+  },
+  "cashier_repeat": {
+   "lines": [
+    {
+     "s": "cashier",
+     "t": "¿Cambio, cielo?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "Abrir la caja",
+     "actions": [
+      {
+       "do": "open",
+       "what": "cashier"
+      }
+     ]
+    },
+    {
+     "t": "No, gracias."
+    }
+   ],
+   "repeat": true
+  },
+  "doorman_closed": {
+   "lines": [
+    {
+     "s": "doorman",
+     "t": "Planta VIP. Cerrada. Vuelve cuando la noche esté más madura."
+    }
+   ],
+   "repeat": true
+  },
+  "doorman_pay": {
+   "lines": [
+    {
+     "s": "doorman",
+     "t": "La entrada a la planta VIP son 100.000 fichas. ¿Pagas?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "Pagar 100.000 fichas",
+     "goto": "doorman_paid_now",
+     "actions": [
+      {
+       "do": "chips",
+       "amount": -100000
+      },
+      {
+       "do": "flag",
+       "flag": "vip_paid"
+      },
+      {
+       "do": "event",
+       "name": "vip_open"
+      }
+     ],
+     "cost": 100000
+    },
+    {
+     "t": "Todavía no."
+    }
+   ]
+  },
+  "doorman_paid_now": {
+   "lines": [
+    {
+     "s": "doorman",
+     "t": "Adelante. Y suerte... la vas a necesitar."
+    }
+   ],
+   "important": true
+  },
+  "doorman_paid": {
+   "lines": [
+    {
+     "s": "doorman",
+     "t": "El Sr. Velvet no espera a nadie. Bueno, a ti sí."
+    }
+   ],
+   "repeat": true
+  },
+  "doorman_free": {
+   "lines": [
+    {
+     "s": "doorman",
+     "t": "Modo libre, ¿eh? La planta VIP está abierta. Hay una mesa de Hold'em esperando."
+    }
+   ],
+   "repeat": true
+  },
+  "oldman_intro": {
+   "lines": [
+    {
+     "s": "oldman",
+     "t": "Shhh. No me la despistes. Esta máquina y yo llevamos treinta años de noviazgo."
+    },
+    {
+     "s": "player",
+     "t": "¿Treinta años jugando a la misma tragaperras?"
+    },
+    {
+     "s": "oldman",
+     "t": "Se llama Lucky Lucy. Como mi Lucía, que en paz descanse. Algún día me pagará lo que me debe."
+    },
+    {
+     "s": "oldman",
+     "t": "La noche del último gran bote, en el 82, se fue la luz. Cuando volvió, Velvet se había esfumado. Y el bote también."
+    },
+    {
+     "s": "oldman",
+     "t": "Los periódicos de aquella noche siguen por ahí tirados. Busca algún recorte, chaval. Y gana algo, que con mil fichas no se va a ningún sitio."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "talked_oldman"
+    }
+   ],
+   "important": true
+  },
+  "oldman_ch1": {
+   "lines": [
+    {
+     "s": "oldman",
+     "t": "Dos mil quinientas fichas y un recorte del periódico. Entonces te abriré las mesas. Palabra de Ramiro."
+    }
+   ],
+   "repeat": true
+  },
+  "oldman_ch2": {
+   "lines": [
+    {
+     "s": "oldman",
+     "t": "Mari, la del blackjack, es buena chica. Dice que alguien marca las cartas. Échale una mano... o cinco."
+    }
+   ],
+   "repeat": true
+  },
+  "oldman_ch3": {
+   "lines": [
+    {
+     "s": "oldman",
+     "t": "Tito vende pistas. Unas valen oro y otras son humo. Como todo en este casino."
+    }
+   ],
+   "repeat": true
+  },
+  "oldman_ch4": {
+   "lines": [
+    {
+     "s": "oldman",
+     "t": "¿Has bajado al sótano? ¿Has visto a la Viuda?"
+    },
+    {
+     "s": "oldman",
+     "t": "Esa máquina estaba arriba, al lado de mi Lucy. La noche del apagón la bajaron. Desde entonces no ha pagado ni un duro."
+    },
+    {
+     "s": "oldman",
+     "t": "Juega con ella unas cuantas veces. Y busca la ficha de servicio: era la llave de su panel. Algo esconde ahí dentro."
+    }
+   ],
+   "actions": [
+    {
+     "do": "quest",
+     "id": "cursed",
+     "state": "active"
+    }
+   ],
+   "important": true
+  },
+  "oldman_ch4_repeat": {
+   "lines": [
+    {
+     "s": "oldman",
+     "t": "Diez tiradas en la Viuda, la ficha de servicio y luego mira en la caja de fusibles del sótano."
+    }
+   ],
+   "repeat": true
+  },
+  "oldman_fixed": {
+   "lines": [
+    {
+     "s": "oldman",
+     "t": "¿El ticket del bote? ¿Con mi nombre? Treinta años... treinta años pensando que la máquina me odiaba."
+    },
+    {
+     "s": "oldman",
+     "t": "Gracias, chaval. Ahora gánale a Velvet. Hazlo por Lucía."
+    }
+   ],
+   "important": true
+  },
+  "oldman_ch5": {
+   "lines": [
+    {
+     "s": "oldman",
+     "t": "Arriba te espera Velvet. Juega tranquilo: el póker no es suerte, es paciencia."
+    }
+   ],
+   "repeat": true
+  },
+  "oldman_free": {
+   "lines": [
+    {
+     "s": "oldman",
+     "t": "Treinta años con Lucy y aún me sorprende. Siéntate en otra, que esta es mía."
+    }
+   ],
+   "repeat": true
+  },
+  "lucy_inspect": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Lucky Lucy, la máquina de Don Ramiro. Tiene el asiento con su forma exacta. Mejor no tocarla."
+    }
+   ],
+   "repeat": true
+  },
+  "mari_intro": {
+   "lines": [
+    {
+     "s": "crupier",
+     "t": "Bienvenido a mi mesa. Zapato de seis barajas, el crupier se planta en 17 y el blackjack paga 3 a 2."
+    },
+    {
+     "s": "crupier",
+     "t": "Te voy a contar algo, pero baja la voz: alguien está marcando las cartas. Lo noto en los cantos."
+    },
+    {
+     "s": "crupier",
+     "t": "Juega unas manos y fíjate bien. Si encuentras algo, dímelo."
+    }
+   ],
+   "choices": [
+    {
+     "t": "Jugar al blackjack",
+     "actions": [
+      {
+       "do": "open",
+       "what": "game",
+       "id": "blackjack"
+      }
+     ]
+    },
+    {
+     "t": "Investigaré."
+    }
+   ],
+   "actions": [
+    {
+     "do": "quest",
+     "id": "marked_cards",
+     "state": "active"
+    }
+   ],
+   "important": true
+  },
+  "mari_waiting": {
+   "lines": [
+    {
+     "s": "crupier",
+     "t": "Juega al menos tres manos y estate atento a quién ronda la mesa."
+    }
+   ],
+   "choices": [
+    {
+     "t": "Jugar al blackjack",
+     "actions": [
+      {
+       "do": "open",
+       "what": "game",
+       "id": "blackjack"
+      }
+     ]
+    },
+    {
+     "t": "Nada, luego hablamos."
+    }
+   ],
+   "repeat": true
+  },
+  "mari_hands_done": {
+   "lines": [
+    {
+     "s": "crupier",
+     "t": "¿Lo has visto? Cada vez que pasa el encargado, alguien tira algo a la papelera del fondo."
+    },
+    {
+     "s": "crupier",
+     "t": "Mira en la papelera, junto a la pared. Con disimulo."
+    }
+   ],
+   "choices": [
+    {
+     "t": "Jugar al blackjack",
+     "actions": [
+      {
+       "do": "open",
+       "what": "game",
+       "id": "blackjack"
+      }
+     ]
+    },
+    {
+     "t": "Voy a mirar."
+    }
+   ]
+  },
+  "trash_nothing": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Una papelera de latón. Colillas, tickets arrugados y un chicle de fresa. Nada más."
+    }
+   ],
+   "repeat": true
+  },
+  "trash_found": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Debajo de los tickets hay una baraja con los cantos marcados con rotulador. Los trazos van inclinados... hacia la izquierda."
+    },
+    {
+     "s": "player",
+     "t": "Esto lo ha hecho alguien zurdo."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "found_marked_deck"
+    }
+   ],
+   "important": true
+  },
+  "mari_accuse": {
+   "lines": [
+    {
+     "s": "crupier",
+     "t": "¿Has encontrado algo? Déjame ver... Sí, están marcadas. ¿Quién crees que ha sido?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "Julio, el de la ruleta.",
+     "goto": "mari_wrong"
+    },
+    {
+     "t": "Zurdo, el encargado de sala.",
+     "goto": "mari_right"
+    },
+    {
+     "t": "Don Ramiro.",
+     "goto": "mari_wrong_ramiro"
+    },
+    {
+     "t": "Déjame pensarlo."
+    }
+   ],
+   "repeat": true
+  },
+  "mari_wrong": {
+   "lines": [
+    {
+     "s": "crupier",
+     "t": "¿Julio? Julio no sabe ni barajar con las dos manos. Piensa en los trazos."
+    }
+   ],
+   "repeat": true
+  },
+  "mari_wrong_ramiro": {
+   "lines": [
+    {
+     "s": "crupier",
+     "t": "¿Ramiro? Si ese hombre solo tiene ojos para su Lucy. No, mira bien la inclinación."
+    }
+   ],
+   "repeat": true
+  },
+  "mari_right": {
+   "lines": [
+    {
+     "s": "crupier",
+     "t": "Zurdo. Claro. Escribe con la izquierda y era la sombra de Velvet en el 82."
+    },
+    {
+     "s": "crupier",
+     "t": "Le diré a seguridad que lo acompañe a la salida. Toma, esto se le cayó del bolsillo una vez. Lo guardé por si acaso."
+    },
+    {
+     "s": "narrator",
+     "t": "Mari te da una foto antigua: Velvet y Zurdo con unos hombres trajeados frente al casino."
+    }
+   ],
+   "actions": [
+    {
+     "do": "quest",
+     "id": "marked_cards",
+     "state": "done"
+    },
+    {
+     "do": "flag",
+     "flag": "lefty_caught"
+    },
+    {
+     "do": "collectible",
+     "id": "c05"
+    },
+    {
+     "do": "chips",
+     "amount": 1000
+    }
+   ],
+   "important": true
+  },
+  "mari_after": {
+   "lines": [
+    {
+     "s": "crupier",
+     "t": "Desde que se fue Zurdo, las cartas están limpias. ¿Una mano?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "Jugar al blackjack",
+     "actions": [
+      {
+       "do": "open",
+       "what": "game",
+       "id": "blackjack"
+      }
+     ]
+    },
+    {
+     "t": "Nada, luego hablamos."
+    }
+   ],
+   "repeat": true
+  },
+  "mari_free": {
+   "lines": [
+    {
+     "s": "crupier",
+     "t": "Mesa de blackjack abierta. Seis barajas, 3 a 2. ¿Te sientas?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "Jugar al blackjack",
+     "actions": [
+      {
+       "do": "open",
+       "what": "game",
+       "id": "blackjack"
+      }
+     ]
+    },
+    {
+     "t": "Nada, luego hablamos."
+    }
+   ],
+   "repeat": true
+  },
+  "julio": {
+   "lines": [
+    {
+     "s": "croupier2",
+     "t": "Ruleta europea, un solo cero. Hagan sus apuestas, señores."
+    }
+   ],
+   "choices": [
+    {
+     "t": "Jugar a la ruleta",
+     "actions": [
+      {
+       "do": "open",
+       "what": "game",
+       "id": "roulette"
+      }
+     ]
+    },
+    {
+     "t": "Nada, luego hablamos."
+    }
+   ],
+   "repeat": true
+  },
+  "lefty": {
+   "lines": [
+    {
+     "s": "lefty",
+     "t": "Circule, circule. Aquí no hay nada que ver."
+    },
+    {
+     "s": "player",
+     "t": "(Lleva el reloj en la muñeca derecha...)"
+    }
+   ],
+   "repeat": true
+  },
+  "tito_intro": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "Bienvenido a mi bar. Copas, aceitunas y pistas. Las pistas, a 500 fichas. Las aceitunas son gratis."
+    },
+    {
+     "s": "barman",
+     "t": "Y si algún día te quedas sin fichas, ven a verme. Te fío una vez por capítulo."
+    }
+   ],
+   "important": true,
+   "next": "tito_menu"
+  },
+  "tito_menu": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "¿Qué te pongo?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "Comprar una pista (500)",
+     "actions": [
+      {
+       "do": "chips",
+       "amount": -500
+      },
+      {
+       "do": "clue"
+      }
+     ],
+     "cost": 500
+    },
+    {
+     "t": "El bocadillo legendario...",
+     "goto": "tito_sandwich_locked",
+     "when": {
+      "quest": "sandwich",
+      "notFlag": "sandwich_unlocked"
+     }
+    },
+    {
+     "t": "Un bocadillo legendario (250)",
+     "goto": "tito_sandwich",
+     "actions": [
+      {
+       "do": "chips",
+       "amount": -250
+      },
+      {
+       "do": "flag",
+       "flag": "has_sandwich"
+      }
+     ],
+     "when": {
+      "flag": "sandwich_unlocked",
+      "notFlag": "has_sandwich",
+      "quest": "sandwich"
+     },
+     "cost": 250
+    },
+    {
+     "t": "Nada, gracias."
+    }
+   ],
+   "repeat": true
+  },
+  "tito_sandwich_locked": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "¿El legendario? Solo se lo preparo a quien haya ganado en serio en el baccarat. Gana 5.000 fichas en esa mesa y hablamos."
+    }
+   ],
+   "repeat": true
+  },
+  "tito_sandwich": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "Pan de cristal, jamón del bueno, tortilla de la abuela y un secreto que no te voy a contar. Cuidado, que quema."
+    },
+    {
+     "s": "narrator",
+     "t": "Has conseguido el bocadillo legendario."
+    }
+   ],
+   "important": true
+  },
+  "tito_clue_1": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "Pista 1: Zurdo, el encargado, era la mano derecha de Velvet. Bueno... la izquierda. Nunca hace nada con la derecha."
+    }
+   ],
+   "important": true
+  },
+  "tito_clue_2": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "Pista 2: La noche del apagón, en el 82, dos tipos bajaron una tragaperras al sótano. Una negra, con una calavera."
+    }
+   ],
+   "important": true
+  },
+  "tito_clue_3": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "Pista 3: Velvet debía mucho dinero a los Coral, los prestamistas del puerto. Busca el recorte de la investigación en lo alto de mi estantería... si alcanzas."
+    }
+   ],
+   "important": true
+  },
+  "tito_clue_4": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "Pista 4: Lo de arriba de la estantería no lo alcanzo ni yo. Lukeng sí. Lukeng alcanza hasta las nubes."
+    }
+   ],
+   "important": true
+  },
+  "tito_clue_5": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "Pista 5: La Viuda tenía una llave de servicio con forma de ficha. Busca entre las cajas del sótano."
+    }
+   ],
+   "important": true
+  },
+  "tito_clue_none": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "Ya te he contado todo lo que sé. Bueno, todo lo que sé que se puede contar. Te devuelvo las fichas."
+    }
+   ],
+   "actions": [
+    {
+     "do": "chips",
+     "amount": 500
+    }
+   ],
+   "repeat": true
+  },
+  "tito_free": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "En modo libre las pistas no valen nada, pero las aceitunas siguen siendo gratis."
+    }
+   ],
+   "repeat": true
+  },
+  "counter_inspect": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "La barra brilla como un espejo. Hay una estantería altísima detrás, llena de botellas y papeles viejos."
+    }
+   ],
+   "repeat": true
+  },
+  "tourist_intro": {
+   "lines": [
+    {
+     "s": "tourist",
+     "t": "¡Hola! Soy turista. De turismo. Mira qué camisa de flores tan turística llevo."
+    },
+    {
+     "s": "player",
+     "t": "...Ya veo."
+    },
+    {
+     "s": "tourist",
+     "t": "Bueno, sigue a lo tuyo. Yo voy a hacer cosas de turista. Como mirar."
+    }
+   ],
+   "important": true
+  },
+  "tourist_repeat": {
+   "lines": [
+    {
+     "s": "tourist",
+     "t": "Qué bonito todo. Muy... casinoso."
+    }
+   ],
+   "repeat": true
+  },
+  "tourist_console": {
+   "lines": [
+    {
+     "s": "player",
+     "t": "Oye, ¿le quitaste una consola portátil a un chico con gafas?"
+    },
+    {
+     "s": "tourist",
+     "t": "¿Ese cacharro? Sospechaba que era un aparato para contar cartas. Es una prueba."
+    },
+    {
+     "s": "tourist",
+     "t": "Te la devuelvo si me cuentas algo de este casino que yo no sepa."
+    }
+   ],
+   "choices": [
+    {
+     "t": "Velvet desapareció en 1982.",
+     "goto": "tourist_console_no"
+    },
+    {
+     "t": "Don Ramiro estuvo aquí la noche del apagón.",
+     "goto": "tourist_console_yes",
+     "when": {
+      "any": [
+       {
+        "flag": "talked_oldman"
+       },
+       {
+        "mode": "free"
+       }
+      ]
+     }
+    },
+    {
+     "t": "Las aceitunas del bar son gratis.",
+     "goto": "tourist_console_olive"
+    },
+    {
+     "t": "Ya volveré."
+    }
+   ],
+   "repeat": true
+  },
+  "tourist_console_no": {
+   "lines": [
+    {
+     "s": "tourist",
+     "t": "Eso sale en todos los periódicos. Prueba otra vez."
+    }
+   ],
+   "repeat": true
+  },
+  "tourist_console_olive": {
+   "lines": [
+    {
+     "s": "tourist",
+     "t": "...Apuntado. Pero no. Eso no me sirve."
+    }
+   ],
+   "repeat": true
+  },
+  "tourist_console_yes": {
+   "lines": [
+    {
+     "s": "tourist",
+     "t": "¿Un testigo de aquella noche? Eso sí que no lo sabía. Interesante..."
+    },
+    {
+     "s": "tourist",
+     "t": "Toma la consola. Y dile a tu amigo que deje de mirarme así."
+    },
+    {
+     "s": "narrator",
+     "t": "Has recuperado la consola portátil de Daniel."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "has_console"
+    }
+   ],
+   "important": true
+  },
+  "cruz_bar": {
+   "lines": [
+    {
+     "s": "tourist",
+     "t": "Turista. Bebiendo. Turísticamente."
+    },
+    {
+     "s": "player",
+     "t": "(Mira mucho hacia la escalera del sótano...)"
+    }
+   ],
+   "repeat": true
+  },
+  "cruz_follow_caught": {
+   "lines": [
+    {
+     "s": "tourist",
+     "t": "¿Me estás siguiendo? ...No, claro que no. Nadie sigue a una turista."
+    },
+    {
+     "s": "narrator",
+     "t": "Te ha visto. Tendrás que intentarlo otra vez, con más disimulo."
+    }
+   ],
+   "repeat": true
+  },
+  "cruz_reveal": {
+   "lines": [
+    {
+     "s": "detective",
+     "t": "Vale, me has seguido hasta aquí sin que te viera. Impresionante."
+    },
+    {
+     "s": "detective",
+     "t": "Inspectora Elena Cruz, homicidios. Bueno, ahora desaparecidos. Llevo cinco años con el caso Velvet."
+    },
+    {
+     "s": "detective",
+     "t": "Esta foto la saqué yo en el 82: la Viuda bajando al sótano. Quédatela. Tú llegas a sitios donde yo no puedo."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "follow_done"
+    },
+    {
+     "do": "quest",
+     "id": "follow",
+     "state": "done"
+    },
+    {
+     "do": "collectible",
+     "id": "c08"
+    }
+   ],
+   "important": true
+  },
+  "cruz_ch4": {
+   "lines": [
+    {
+     "s": "detective",
+     "t": "La Viuda nunca paga. Eso no es mala suerte, es ingeniería. Encuentra la llave de servicio."
+    }
+   ],
+   "repeat": true
+  },
+  "cruz_ch5": {
+   "lines": [
+    {
+     "s": "detective",
+     "t": "Velvet está arriba. Si ganas, tendré a mi hombre. Si además tienes todas las pruebas, tendré la verdad."
+    }
+   ],
+   "repeat": true
+  },
+  "cruz_free": {
+   "lines": [
+    {
+     "s": "tourist",
+     "t": "Hoy no estoy de servicio. Hoy soy turista de verdad. Más o menos."
+    }
+   ],
+   "repeat": true
+  },
+  "velvet_intro": {
+   "lines": [
+    {
+     "s": "velvet",
+     "t": "Vaya, vaya. El forastero de la carta. ¿Sabes quién te la mandó?"
+    },
+    {
+     "s": "velvet",
+     "t": "Yo. Llevo cinco años escondido aquí arriba, esperando a alguien capaz de ganarme."
+    },
+    {
+     "s": "velvet",
+     "t": "Torneo de Texas Hold'em. Primero contra tus amigos Lukeng, Oier y Daniel. Si sobrevives, tú y yo, mano a mano."
+    }
+   ],
+   "choices": [
+    {
+     "t": "Empezar el torneo",
+     "actions": [
+      {
+       "do": "event",
+       "name": "tournament"
+      }
+     ]
+    },
+    {
+     "t": "Dame un momento."
+    }
+   ],
+   "important": true
+  },
+  "velvet_ready": {
+   "lines": [
+    {
+     "s": "velvet",
+     "t": "La mesa está servida."
+    }
+   ],
+   "choices": [
+    {
+     "t": "Empezar el torneo",
+     "actions": [
+      {
+       "do": "event",
+       "name": "tournament"
+      }
+     ]
+    },
+    {
+     "t": "Aún no."
+    }
+   ],
+   "repeat": true
+  },
+  "velvet_after": {
+   "lines": [
+    {
+     "s": "velvet",
+     "t": "Me has ganado. El casino es tuyo... la noche ha terminado."
+    }
+   ],
+   "repeat": true
+  },
+  "tournament_semis_won": {
+   "lines": [
+    {
+     "s": "velvet",
+     "t": "Impresionante. Has dejado a tus amigos sin fichas... y sin bocadillo."
+    },
+    {
+     "s": "oier",
+     "t": "¡EH! ¡Con el bocadillo no se juega!"
+    },
+    {
+     "s": "velvet",
+     "t": "Ahora tú y yo. Mano a mano. Como en los viejos tiempos que no viviste."
+    }
+   ],
+   "important": true
+  },
+  "ending_good": {
+   "lines": [
+    {
+     "s": "velvet",
+     "t": "...Escalera. Me has ganado."
+    },
+    {
+     "s": "detective",
+     "t": "Victor Velvet, queda detenido. Y con estas diez pruebas, el caso del 82 queda cerrado."
+    },
+    {
+     "s": "velvet",
+     "t": "Lo sé, inspectora. Yo no robé el bote. Era de Ramiro. Los Coral me iban a matar si lo pagaba... así que apagué la luz y amañé la Viuda para que nadie volviera a ganar."
+    },
+    {
+     "s": "velvet",
+     "t": "Escribí la carta porque necesitaba que alguien me ganara. Cinco años sin dormir pesan más que cualquier deuda."
+    },
+    {
+     "s": "oldman",
+     "t": "Treinta años, Victor. Pero ya está. Ya está."
+    },
+    {
+     "s": "narrator",
+     "t": "Don Ramiro cobra por fin su bote. Mari vuelve a repartir cartas limpias. Tito invita a la casa. Lukeng se pone su chaqueta nueva, Oier comparte el bocadillo y Daniel bate su récord."
+    },
+    {
+     "s": "narrator",
+     "t": "Y tú te quedas con El Gran Neón... y con la verdad. FINAL BUENO."
+    }
+   ],
+   "important": true
+  },
+  "ending_normal": {
+   "lines": [
+    {
+     "s": "velvet",
+     "t": "...Me has ganado. El casino es tuyo, forastero. Las escrituras, las fichas, las deudas. Todo."
+    },
+    {
+     "s": "player",
+     "t": "¿Y el bote del 82? ¿Qué pasó aquella noche?"
+    },
+    {
+     "s": "velvet",
+     "t": "Eso, amigo, no estaba en juego."
+    },
+    {
+     "s": "narrator",
+     "t": "Velvet sale por la puerta de atrás y se pierde entre la niebla del puerto. Te quedas con el casino, pero no con la verdad."
+    },
+    {
+     "s": "narrator",
+     "t": "FINAL NORMAL. (Encuentra los 10 coleccionables para descubrir el misterio completo.)"
+    }
+   ],
+   "important": true
+  },
+  "ending_bad": {
+   "lines": [
+    {
+     "s": "velvet",
+     "t": "La casa siempre gana, forastero. Siempre."
+    },
+    {
+     "s": "narrator",
+     "t": "Te despiertas en el sótano, junto a la Viuda, con 30.000 fichas y un dolor de cabeza de los que hacen época."
+    },
+    {
+     "s": "narrator",
+     "t": "FINAL MALO. Vuelves al capítulo 4. La noche aún no ha terminado..."
+    }
+   ],
+   "important": true
+  },
+  "exit_inspect": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "La salida. Fuera llueve neón. No, esta noche no te vas a ir con las manos vacías."
+    }
+   ],
+   "repeat": true
+  },
+  "piano_inspect": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Un piano de cola. Alguien ha dejado una partitura: \"Blues para una Viuda\"."
+    }
+   ],
+   "repeat": true
+  },
+  "jukebox_inspect": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "La gramola suena sola. Synthwave de garrafón. Te encanta."
+    }
+   ],
+   "repeat": true
+  },
+  "cloakroom_inspect": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "El guardarropa. Abrigos de 1982 que nadie vino a buscar."
+    }
+   ],
+   "repeat": true
+  },
+  "cloakroom_jacket": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Entre los abrigos hay una chaqueta larguísima. La etiqueta dice: \"Talla XXL-Larga. Propiedad de Lukeng, 1982\"."
+    },
+    {
+     "s": "player",
+     "t": "¿Desde el 82 aquí? Este hombre ya era alto entonces."
+    }
+   ],
+   "choices": [
+    {
+     "t": "Llevarse la chaqueta",
+     "actions": [
+      {
+       "do": "flag",
+       "flag": "has_jacket"
+      }
+     ]
+    },
+    {
+     "t": "Dejarla."
+    }
+   ],
+   "important": true
+  },
+  "fusebox_locked": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "La caja de fusibles de la Viuda. La cerradura tiene forma de ficha. Necesitas la ficha de servicio."
+    }
+   ],
+   "repeat": true
+  },
+  "fusebox_spins": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Tienes la ficha de servicio, pero Don Ramiro dijo que antes probaras la Viuda unas cuantas veces (10 tiradas)."
+    }
+   ],
+   "repeat": true
+  },
+  "fusebox_open": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Metes la ficha de servicio. El panel se abre con un chasquido."
+    },
+    {
+     "s": "narrator",
+     "t": "Dentro: los rodillos de la Viuda trucados con cinta aislante para que nunca coincidan... y un ticket amarillento."
+    },
+    {
+     "s": "narrator",
+     "t": "\"BOTE PROGRESIVO: 1.000.000. Ganador: Ramiro Soto. 13-08-1982.\" Firmado: V. Velvet."
+    },
+    {
+     "s": "player",
+     "t": "El bote era de Don Ramiro. Velvet lo escondió aquí."
+    },
+    {
+     "s": "narrator",
+     "t": "Quitas la cinta. La Viuda ya no está maldita."
+    }
+   ],
+   "actions": [
+    {
+     "do": "collectible",
+     "id": "c10"
+    },
+    {
+     "do": "flag",
+     "flag": "cursed_fixed"
+    },
+    {
+     "do": "quest",
+     "id": "cursed",
+     "state": "done"
+    }
+   ],
+   "important": true
+  },
+  "fusebox_done": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "El panel está abierto. La Viuda ahora juega limpio."
+    }
+   ],
+   "repeat": true
+  },
+  "high_item": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Ahí arriba brilla algo, pero está demasiado alto. Alguien muy, muy alto podría alcanzarlo..."
+    }
+   ],
+   "repeat": true
+  },
+  "lukeng_intro": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "Eh, tú, el de abajo. Sí, tú. Todo el mundo es \"el de abajo\" para mí."
+    },
+    {
+     "s": "player",
+     "t": "¿Cuánto mides?"
+    },
+    {
+     "s": "lukeng",
+     "t": "Lo suficiente para ver las cartas del crupier sin querer. Tranquilo, no se lo digo a nadie... gratis."
+    },
+    {
+     "s": "lukeng",
+     "t": "Vendo información: sobre Velvet y sobre cosas brillantes que la gente pierde en sitios altos. Y juego a cara o cruz con quien se deje."
+    },
+    {
+     "s": "lukeng",
+     "t": "Ah, y si ves una chaqueta de mi talla, avísame. Esta me queda de chaleco."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "lukeng"
+    },
+    {
+     "do": "quest",
+     "id": "jacket",
+     "state": "active"
+    }
+   ],
+   "important": true,
+   "next": "lukeng_menu"
+  },
+  "lukeng_menu": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "¿Qué se te ofrece, peque?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "Cuéntame algo de Velvet (300)",
+     "actions": [
+      {
+       "do": "chips",
+       "amount": -300
+      },
+      {
+       "do": "event",
+       "name": "lukeng_velvet"
+      }
+     ],
+     "cost": 300
+    },
+    {
+     "t": "¿Qué hay en los sitios altos? (200)",
+     "actions": [
+      {
+       "do": "chips",
+       "amount": -200
+      },
+      {
+       "do": "event",
+       "name": "lukeng_where"
+      }
+     ],
+     "cost": 200
+    },
+    {
+     "t": "¿Me alcanzas lo de arriba?",
+     "actions": [
+      {
+       "do": "event",
+       "name": "lukeng_reach"
+      }
+     ],
+     "when": {
+      "any": [
+       {
+        "flag": "high_seen:c03",
+        "notCollectible": "c03"
+       },
+       {
+        "flag": "high_seen:c07",
+        "notCollectible": "c07"
+       }
+      ]
+     }
+    },
+    {
+     "t": "Te he traído tu chaqueta.",
+     "goto": "lukeng_jacket_done",
+     "when": {
+      "flag": "has_jacket",
+      "quest": "jacket"
+     }
+    },
+    {
+     "t": "Juguemos (cara o cruz / carta)",
+     "actions": [
+      {
+       "do": "open",
+       "what": "minigame",
+       "id": "lukeng"
+      }
+     ]
+    },
+    {
+     "t": "¿Qué tal ahí arriba?",
+     "goto": "lukeng_banter"
+    },
+    {
+     "t": "Nada, me voy."
+    }
+   ],
+   "repeat": true
+  },
+  "lukeng_banter": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "Fresquito. Aquí arriba siempre hace cinco grados menos."
+    },
+    {
+     "s": "player",
+     "t": "¿Y las puertas?"
+    },
+    {
+     "s": "lukeng",
+     "t": "Las puertas y yo tenemos una relación complicada. Ellas se creen altas. Yo les demuestro que no."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "lukeng"
+    }
+   ],
+   "repeat": true
+  },
+  "lukeng_jacket_done": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "¡MI CHAQUETA! ¡La del 82! Pensaba que se la había comido una polilla gigante."
+    },
+    {
+     "s": "lukeng",
+     "t": "Me llega a las muñecas. Hacía cinco años que mis muñecas no sabían lo que era el calor."
+    },
+    {
+     "s": "lukeng",
+     "t": "Toma, por las molestias. Y desde hoy, pistas a precio de amigo."
+    }
+   ],
+   "actions": [
+    {
+     "do": "quest",
+     "id": "jacket",
+     "state": "done"
+    },
+    {
+     "do": "flag",
+     "flag": "has_jacket",
+     "value": false
+    },
+    {
+     "do": "friend",
+     "who": "lukeng",
+     "by": 30
+    },
+    {
+     "do": "chips",
+     "amount": 1000
+    }
+   ],
+   "important": true
+  },
+  "lukeng_velvet_1": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "Velvet nunca jugaba sin su anillo de oro. Decía que era de la suerte. Yo creo que era para rayar cartas."
+    }
+   ],
+   "important": true
+  },
+  "lukeng_velvet_2": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "En el 82 Velvet pidió dinero a los Coral. Los Coral no prestan: alquilan tu vida a plazos."
+    }
+   ],
+   "important": true
+  },
+  "lukeng_velvet_3": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "Velvet sigue en el edificio. Lo sé porque alguien se come los cacahuetes del bar a las cuatro de la mañana."
+    }
+   ],
+   "important": true
+  },
+  "lukeng_velvet_4": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "Al póker, Velvet farolea cuando se toca el bigote... que no tiene. O sea, cuando no lo esperas."
+    }
+   ],
+   "important": true
+  },
+  "lukeng_velvet_5": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "La carta que te llegó... la letra es la misma que la del menú del VIP. Piénsalo."
+    }
+   ],
+   "important": true
+  },
+  "lukeng_velvet_none": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "Ya no sé más de Velvet. Te devuelvo lo tuyo, que soy alto pero honrado."
+    }
+   ],
+   "actions": [
+    {
+     "do": "chips",
+     "amount": 300
+    }
+   ],
+   "repeat": true
+  },
+  "lukeng_reach_ok": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "¿Eso? Si lo tengo a la altura de la nariz. Toma, peque."
+    },
+    {
+     "s": "narrator",
+     "t": "Lukeng estira el brazo sin ponerse de puntillas y te lo da."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friend",
+     "who": "lukeng",
+     "by": 5
+    }
+   ]
+  },
+  "lukeng_win": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "Vaya. Desde aquí arriba no se te veía venir."
+    }
+   ],
+   "repeat": true
+  },
+  "lukeng_lose": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "Tranquilo. Perder contra alguien alto duele menos: es como perder contra una farola."
+    }
+   ],
+   "repeat": true
+  },
+  "lukeng_free_unused": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "Modo libre, sin dramas. ¿Una de cara o cruz?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "Juguemos",
+     "actions": [
+      {
+       "do": "open",
+       "what": "minigame",
+       "id": "lukeng"
+      }
+     ]
+    },
+    {
+     "t": "Nada, luego hablamos."
+    }
+   ],
+   "repeat": true
+  },
+  "oier_intro": {
+   "lines": [
+    {
+     "s": "oier",
+     "t": "¡EEEEH! ¡SIIIIIETE! ¡TOMAAAA! ...Ah, hola. Perdona, es que cuando gano grito."
+    },
+    {
+     "s": "player",
+     "t": "Se nota."
+    },
+    {
+     "s": "oier",
+     "t": "Soy Oier. Rey de los dados del Gran Neón. ¿Duelo? Cinco tiradas cada uno, el que más saque, gana."
+    },
+    {
+     "s": "oier",
+     "t": "Y si me consigues el bocadillo legendario de Tito, te debo una para siempre. Dicen que solo se lo hace a los campeones del baccarat."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "oier"
+    },
+    {
+     "do": "quest",
+     "id": "sandwich",
+     "state": "active"
+    }
+   ],
+   "important": true,
+   "next": "oier_menu"
+  },
+  "oier_menu": {
+   "lines": [
+    {
+     "s": "oier",
+     "t": "*ñam* ¿Qué pasa, figura?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "¡Duelo de dados!",
+     "actions": [
+      {
+       "do": "open",
+       "what": "minigame",
+       "id": "oier"
+      }
+     ]
+    },
+    {
+     "t": "Toma, el bocadillo legendario.",
+     "goto": "oier_sandwich",
+     "when": {
+      "flag": "has_sandwich",
+      "quest": "sandwich"
+     }
+    },
+    {
+     "t": "Jugar a los dados (craps)",
+     "actions": [
+      {
+       "do": "open",
+       "what": "game",
+       "id": "craps"
+      }
+     ]
+    },
+    {
+     "t": "¿Qué estás comiendo?",
+     "goto": "oier_food"
+    },
+    {
+     "t": "Nada, sigue comiendo."
+    }
+   ],
+   "repeat": true
+  },
+  "oier_food": {
+   "lines": [
+    {
+     "s": "oier",
+     "t": "Un bocata de calamares. El tercero. Bueno, el cuarto, pero el tercero no cuenta porque era pequeño."
+    },
+    {
+     "s": "player",
+     "t": "¿Y no te mancha los dados?"
+    },
+    {
+     "s": "oier",
+     "t": "Los dados con aceite ruedan mejor. Es ciencia. Pregúntale a Daniel. ...No, mejor no le preguntes."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "oier"
+    }
+   ],
+   "repeat": true
+  },
+  "oier_sandwich": {
+   "lines": [
+    {
+     "s": "oier",
+     "t": "¿Es... es EL legendario? ¿Pan de cristal? ¿Tortilla de la abuela de Tito?"
+    },
+    {
+     "s": "oier",
+     "t": "¡¡¡AAAAAAH!!! ¡¡ERES MI HÉROE!! ¡¡TE QUIERO MÁS QUE A LOS SIETES!!"
+    },
+    {
+     "s": "narrator",
+     "t": "Oier da tres saltos de alegría. El suelo tiembla. Alguien en la ruleta pierde su apuesta del susto."
+    }
+   ],
+   "actions": [
+    {
+     "do": "quest",
+     "id": "sandwich",
+     "state": "done"
+    },
+    {
+     "do": "flag",
+     "flag": "has_sandwich",
+     "value": false
+    },
+    {
+     "do": "friend",
+     "who": "oier",
+     "by": 30
+    },
+    {
+     "do": "chips",
+     "amount": 1000
+    },
+    {
+     "do": "event",
+     "name": "oier_cheer"
+    }
+   ],
+   "important": true
+  },
+  "oier_win": {
+   "lines": [
+    {
+     "s": "oier",
+     "t": "¡¡TOMAAA!! ¡¡EL REY DE LOS DADOS!! ...Venga, la revancha cuando quieras."
+    }
+   ],
+   "repeat": true
+  },
+  "oier_lose": {
+   "lines": [
+    {
+     "s": "oier",
+     "t": "¿Me has ganado? ¿A MÍ? Vale, vale. Disfrútalo. Que dure poco."
+    }
+   ],
+   "repeat": true
+  },
+  "oier_free": {
+   "lines": [
+    {
+     "s": "oier",
+     "t": "*ñam* ¿Duelo, figura?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "¡Duelo de dados!",
+     "actions": [
+      {
+       "do": "open",
+       "what": "minigame",
+       "id": "oier"
+      }
+     ]
+    },
+    {
+     "t": "Nada, luego hablamos."
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_intro": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Hola. Daniel. Probabilidad, estadística y récord mundial de esta máquina arcade. Bueno, récord del barrio."
+    },
+    {
+     "s": "daniel",
+     "t": "He calculado la ventaja de la casa de todos los juegos del Gran Neón. ¿Quieres que te explique alguno?"
+    },
+    {
+     "s": "daniel",
+     "t": "Por cierto... una turista con camisa de flores me ha quitado la consola. Dice que es \"una prueba\". Es una Game Pocket. Con mis partidas guardadas."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "daniel"
+    },
+    {
+     "do": "quest",
+     "id": "console",
+     "state": "active"
+    }
+   ],
+   "important": true,
+   "next": "daniel_menu"
+  },
+  "daniel_menu": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "*se recoloca las gafas* ¿Sí?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "Explícame un juego",
+     "goto": "daniel_tut_menu"
+    },
+    {
+     "t": "Jugar a la arcade",
+     "actions": [
+      {
+       "do": "open",
+       "what": "minigame",
+       "id": "arcade"
+      }
+     ]
+    },
+    {
+     "t": "Toma tu consola.",
+     "goto": "daniel_console_done",
+     "when": {
+      "flag": "has_console",
+      "quest": "console"
+     }
+    },
+    {
+     "t": "¿Cuál es el mejor juego?",
+     "goto": "daniel_best"
+    },
+    {
+     "t": "Nada, sigue calculando."
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_tut_menu": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "¿Cuál?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "Blackjack",
+     "goto": "daniel_tut_blackjack"
+    },
+    {
+     "t": "Ruleta",
+     "goto": "daniel_tut_roulette"
+    },
+    {
+     "t": "Tragaperras",
+     "goto": "daniel_tut_slots"
+    },
+    {
+     "t": "Video póker",
+     "goto": "daniel_tut_videopoker"
+    },
+    {
+     "t": "Dados",
+     "goto": "daniel_tut_craps"
+    },
+    {
+     "t": "Baccarat",
+     "goto": "daniel_tut_baccarat"
+    },
+    {
+     "t": "Texas Hold'em",
+     "goto": "daniel_tut_holdem"
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_tut_blackjack": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Blackjack: suma 21 sin pasarte. Las figuras valen 10 y el as 1 u 11. El crupier se planta en 17."
+    },
+    {
+     "s": "daniel",
+     "t": "Pedir, plantarse, doblar (doblas la apuesta y recibes una sola carta), dividir parejas y seguro si el crupier enseña un as."
+    },
+    {
+     "s": "daniel",
+     "t": "Blackjack paga 3 a 2, el resto 1 a 1, el seguro 2 a 1. Con estrategia básica la casa solo gana un 0,5 %. El seguro casi nunca compensa."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "daniel"
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_tut_roulette": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Ruleta europea: 37 casillas, del 0 al 36. Pleno a un número paga 35 a 1; caballo (2 números) 17 a 1; calle (3) 11 a 1; cuadro (4) 8 a 1."
+    },
+    {
+     "s": "daniel",
+     "t": "Docena y columna pagan 2 a 1. Rojo/negro, par/impar y falta (1-18)/pasa (19-36) pagan 1 a 1. Si sale el 0, las sencillas pierden."
+    },
+    {
+     "s": "daniel",
+     "t": "Ventaja de la casa: 2,7 % en todas las apuestas. La ruleta no tiene memoria: que haya salido rojo cinco veces no cambia nada."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "daniel"
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_tut_slots": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Tragaperras: 5 rodillos y 10 líneas de pago. Se cobra de izquierda a derecha con 3, 4 o 5 símbolos iguales."
+    },
+    {
+     "s": "daniel",
+     "t": "La estrella de neón es comodín. Tres monedas de bonus en cualquier sitio dan 10 giros gratis. Cinco comodines en línea... el bote progresivo."
+    },
+    {
+     "s": "daniel",
+     "t": "Cada giro aporta un poco al bote. Devuelven alrededor del 95 %. Divertidas, pero la casa siempre lleva ventaja."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "daniel"
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_tut_videopoker": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Video póker Jacks or Better: te dan 5 cartas, guardas las que quieras y cambias el resto. Una vez."
+    },
+    {
+     "s": "daniel",
+     "t": "Paga desde pareja de jotas o mejor. Escalera real con 5 monedas paga 800 por moneda. Juega siempre con 5 monedas."
+    },
+    {
+     "s": "daniel",
+     "t": "Con estrategia perfecta devuelve un 99,5 %. Es de los mejores juegos de la casa... si piensas."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "daniel"
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_tut_craps": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Dados: Pass Line gana con 7 u 11 en la salida y pierde con 2, 3 o 12. Si sale otro número, ese es el punto: tiene que repetirse antes que un 7."
+    },
+    {
+     "s": "daniel",
+     "t": "Don't Pass es lo contrario (el 12 empata). Come funciona como Pass pero en cualquier momento. Field es a una tirada: 2, 3, 4, 9, 10, 11 o 12."
+    },
+    {
+     "s": "daniel",
+     "t": "Pass tiene una ventaja de la casa del 1,41 %. Field parece generosa, pero no lo es tanto: 5,5 %."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "daniel"
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_tut_baccarat": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Baccarat: apuestas a Jugador, Banca o Empate. Se cuenta el último dígito de la suma: un 7 y un 8 son 5."
+    },
+    {
+     "s": "daniel",
+     "t": "Las terceras cartas siguen reglas fijas: no decides nada. Jugador paga 1 a 1, Banca 0,95 a 1 (comisión del 5 %), Empate 8 a 1."
+    },
+    {
+     "s": "daniel",
+     "t": "Apuesta a la Banca: 1,06 % de ventaja de la casa. El empate es una trampa con lazo: 14,4 %."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "daniel"
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_tut_holdem": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Texas Hold'em: dos cartas tuyas y cinco comunes. Gana la mejor mano de cinco cartas."
+    },
+    {
+     "s": "daniel",
+     "t": "Rondas: preflop, flop (3 cartas), turn y river. Puedes pasar, igualar, subir o retirarte. Las ciegas suben cada pocas manos."
+    },
+    {
+     "s": "daniel",
+     "t": "Lukeng es paciente y calcula. Oier sube con cualquier cosa. Yo solo juego cuando las cuentas salen. Y Velvet... Velvet es Velvet."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "daniel"
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_best": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Matemáticamente, el mejor juego es no jugar. Pero como eso es aburrido: blackjack con estrategia básica o video póker con 5 monedas."
+    },
+    {
+     "s": "player",
+     "t": "¿Y la tragaperras?"
+    },
+    {
+     "s": "daniel",
+     "t": "La tragaperras es para la gente que cree en el destino. Yo creo en la ley de los grandes números."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "daniel"
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_console_done": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "¡MI GAME POCKET! ¿Y mis partidas? ...Están. Están todas. Nivel 99. Respira, Daniel, respira."
+    },
+    {
+     "s": "daniel",
+     "t": "Te debo una. Toma, y desde hoy te paso las probabilidades exactas de lo que quieras."
+    },
+    {
+     "s": "narrator",
+     "t": "Las gafas de Daniel brillan tanto que por un momento te deslumbran."
+    }
+   ],
+   "actions": [
+    {
+     "do": "quest",
+     "id": "console",
+     "state": "done"
+    },
+    {
+     "do": "flag",
+     "flag": "has_console",
+     "value": false
+    },
+    {
+     "do": "friend",
+     "who": "daniel",
+     "by": 30
+    },
+    {
+     "do": "chips",
+     "amount": 1000
+    }
+   ],
+   "important": true
+  },
+  "daniel_win": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Estadísticamente esperable. Ha sido un placer."
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_free": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "*se recoloca las gafas* ¿Tutorial o arcade?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "Explícame un juego",
+     "goto": "daniel_tut_menu"
+    },
+    {
+     "t": "Jugar a la arcade",
+     "actions": [
+      {
+       "do": "open",
+       "what": "minigame",
+       "id": "arcade"
+      }
+     ]
+    },
+    {
+     "t": "Nada, luego hablamos."
+    }
+   ],
+   "repeat": true
+  },
+  "patron0": {
+   "lines": [
+    {
+     "s": "patron0",
+     "t": "Tengo un sistema infalible para la ruleta. Llevo perdiendo con él desde 1979."
+    }
+   ],
+   "repeat": true
+  },
+  "patron1": {
+   "lines": [
+    {
+     "s": "patron1",
+     "t": "Cariño, en el 82 yo estaba aquí la noche del apagón. Se oyó un ruido de cadenas hacia el sótano. Brrr."
+    }
+   ],
+   "repeat": true
+  },
+  "patron2": {
+   "lines": [
+    {
+     "s": "patron2",
+     "t": "¿Has visto al chaval rubio de los dados? Grita más que la sirena del puerto."
+    }
+   ],
+   "repeat": true
+  },
+  "patron3": {
+   "lines": [
+    {
+     "s": "patron3",
+     "t": "Llevo toda la noche con la misma cinta en el walkman. Es que es muy buena."
+    }
+   ],
+   "repeat": true
+  }
+ }
+}

@@ -37,7 +37,7 @@ export class TitleScene extends Phaser.Scene {
     this.buildBulbs();
 
     // versión y fecha del despliegue
-    mini(this, 3, 3, `V${__APP_VERSION__} · ${__BUILD_DATE__}`, 'cyan').setAlpha(0.75).setDepth(50);
+    mini(this, 3, 3, `V${__APP_VERSION__}\n${__BUILD_DATE__}`, 'cyan').setAlpha(0.75).setDepth(50);
 
     // Encendido del letrero letra a letra
     const all = [...this.letters];

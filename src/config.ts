@@ -11,7 +11,12 @@ export const GAME_IDS = [
   'videopoker',
   'craps',
   'baccarat',
+  'lukeng',
+  'oier',
+  'arcade',
 ] as const;
+/** Minijuegos de los NPCs (no tienen ayuda de 4 pestañas). */
+export const MINIGAME_IDS = ['lukeng', 'oier', 'arcade'] as const;
 export type GameId = (typeof GAME_IDS)[number];
 
 export const ROOM_IDS = ['entrance', 'slots', 'tables', 'bar', 'basement', 'vip'] as const;

@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { TUTORIALS } from './tutorials';
-import { GAME_IDS } from '../config';
+import { GAME_IDS, MINIGAME_IDS } from '../config';
 
 describe('tutorials.json', () => {
   it('cada juego tiene tutorial y ayuda en 4 pestañas', () => {
-    for (const g of GAME_IDS) {
+    for (const g of GAME_IDS.filter((x) => !(MINIGAME_IDS as readonly string[]).includes(x))) {
       const t = TUTORIALS[g];
       expect(t, g).toBeTruthy();
       expect(t.intro.length, g).toBeGreaterThan(1);

@@ -1,0 +1,5 @@
+{
+  "_info": "Sustituye cualquier textura generada por código por tu propio PNG. Pon el archivo en public/assets y añade aquí su clave. Ejemplo: \"images\": { \"title-bg\": \"title-bg.png\" }, \"sheets\": { \"char-player\": { \"url\": \"player.png\", \"frameWidth\": 16, \"frameHeight\": 16 } }. Las claves disponibles se listan en public/assets/README.md.",
+  "images": {},
+  "sheets": {}
+}

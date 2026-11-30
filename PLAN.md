@@ -1,0 +1,58 @@
+# PLAN — El Gran Neón (Neon Bay, 1987)
+
+Simulador de casino 2D pixel art (320x180, 16 bits) con modo historia, modo libre y autoguardado.
+Fichas ficticias: no hay dinero real ni pagos.
+
+## Arquitectura
+
+```
+src/
+  main.ts                 Configuración de Phaser (320x180, pixelArt, Scale.FIT)
+  config.ts               Constantes globales (resolución, ids de juegos, salas)
+  core/                   Sin dependencias de Phaser (testeable)
+    rng.ts                RNG mulberry32 con semilla opcional
+    events.ts             Bus de eventos mínimo
+    state.ts              Tipo SaveData + creación de partidas nuevas
+    store.ts              Partida activa: fichas, contadores, banderas, estadísticas, logros
+    settings.ts           Ajustes globales (volumen, texto, CRT, idioma, juego responsable)
+    i18n.ts               Textos de UI (es por defecto / en)
+  save/                   Autoguardado
+    checksum.ts           FNV-1a con sal sobre el JSON (detecta ediciones a mano)
+    codec.ts              Sobre {v, data, sum}, validación, exportar/importar código de texto
+    migrations.ts         Migraciones por versión (v1 -> v2 -> ...)
+    storage.ts            IndexedDB (idb-keyval) con respaldo en localStorage
+    saveManager.ts        3 ranuras, copia del guardado anterior, guardado con debounce, 30 s, beforeunload
+  story/                  Datos editables sin tocar código
+    chapters.json         Requisitos, sala que desbloquea, escena de apertura
+    dialogs.json          Diálogos (líneas, opciones, acciones) y selección por condiciones por NPC
+    collectibles.json     10 coleccionables + entradas del diario
+    quests.json           Misiones secundarias
+    achievements.json     Logros
+    progression.ts        Lógica pura: requisitos, avance de capítulo, bancarrota, finales
+  games/
+    cards.ts, pokerEval.ts                       Barajas y evaluador de manos (5 de 7)
+    <juego>/logic.ts                             Reglas y pagos puros (testeados con Vitest)
+    <juego>/<Juego>Scene.ts                      Render y animaciones Phaser
+    GameScene.ts                                 Base común (cabecera, apuestas, registro de resultados)
+  gfx/                    Texturas generadas por código (tiles, sprites, retratos, cartas, fichas, fuente mini)
+                          Sustituibles por PNG listados en public/assets/manifest.json
+  audio/                  Sintetizador Web Audio: música chiptune por secuenciador y SFX 8-bit
+  ui/                     Widgets (botones, paneles, bandeja de fichas, cuadro de diálogo con retrato)
+  world/                  Salas en ASCII, puertas, objetos interactivos, NPCs
+  scenes/                 Boot, Title, Lobby (mundo), UI (HUD, disquete, toasts), Menu, Cutscene, Ending
+```
+
+Principios: la lógica de juego y de progresión no importa Phaser; las escenas solo dibujan y llaman a la lógica.
+Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdidas) y dispara un autoguardado.
+
+## Fases (commit al final de cada una; tests en verde antes de empezar la siguiente)
+
+1. **Base**: Vite + TS + Phaser, RNG, estado, guardado (IDB/localStorage, copia, checksum, migración, export/import),
+   pantalla de título con neón animado, 3 ranuras, Continuar/Nueva partida. Tests del guardado y RNG.
+2. **Vestíbulo**: tiles y sprites generados, salas ASCII, movimiento WASD/flechas, colisiones, E para interactuar,
+   NPCs paseando, cuadro de diálogo con retrato y máquina de escribir.
+3. **Fichas + Blackjack**: bandeja de fichas, caja/cajero, blackjack completo (zapato 6 barajas, doblar, dividir, seguro).
+4. **Resto de juegos**: tragaperras (+ bote progresivo y máquina maldita), ruleta europea, video póker,
+   dados, baccarat, Texas Hold'em con bots con personalidad.
+5. **Historia**: capítulos y objetivos (tecla O), misiones, coleccionables y diario, bancarrota, torneo VIP, 3 finales, debug F9.
+6. **Pulido**: música y SFX, filtro CRT, logros, estadísticas, ajustes, juego responsable, controles táctiles, README.

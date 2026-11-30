@@ -1,0 +1,150 @@
+:root {
+  --night0: #0b0618;
+  --night1: #1a1030;
+  --pink: #ff3ea5;
+  --cyan: #3ef0ff;
+  --gold: #ffd24a;
+  --white: #f4f0ff;
+  --lilac: #8a6bc1;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #05030a;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#app { position: fixed; inset: 0; }
+#game { position: absolute; inset: 0; }
+#game canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.hidden { display: none !important; }
+
+/* ---------- Filtro CRT (superpuesto en CSS: scanlines, viñeta y parpadeo) ---------- */
+#crt {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.28) 3px, rgba(0, 0, 0, 0) 4px),
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.55) 100%);
+  mix-blend-mode: multiply;
+  animation: crt-flicker 0.12s infinite alternate;
+}
+#crt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to right, rgba(255, 0, 60, 0.04) 0 1px, rgba(0, 255, 120, 0.03) 1px 2px, rgba(0, 120, 255, 0.04) 2px 3px);
+  mix-blend-mode: screen;
+}
+@keyframes crt-flicker {
+  from { opacity: 0.92; }
+  to { opacity: 1; }
+}
+
+/* ---------- Controles táctiles ---------- */
+#touch { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+#joy {
+  position: absolute;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid rgba(62, 240, 255, 0.55);
+  background: rgba(26, 16, 48, 0.35);
+  pointer-events: auto;
+  touch-action: none;
+}
+#joy-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border-radius: 50%;
+  background: rgba(255, 62, 165, 0.75);
+  box-shadow: 0 0 10px rgba(255, 62, 165, 0.8);
+}
+#touch button {
+  position: absolute;
+  pointer-events: auto;
+  font-family: 'Press Start 2P', monospace;
+  color: var(--white);
+  border: 3px solid var(--gold);
+  background: rgba(26, 16, 48, 0.7);
+  border-radius: 50%;
+  touch-action: none;
+}
+#btn-e {
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(36px, env(safe-area-inset-bottom));
+  width: 76px;
+  height: 76px;
+  font-size: 22px;
+}
+#btn-o, #btn-menu {
+  width: 48px;
+  height: 48px;
+  font-size: 14px;
+  right: max(108px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+}
+#btn-menu { bottom: max(80px, env(safe-area-inset-bottom)); right: max(100px, env(safe-area-inset-right)); }
+#touch.games #joy, #touch.games #btn-e, #touch.games #btn-o { display: none; }
+
+/* ---------- Ventanas HTML (texto, exportar/importar) ---------- */
+#modal {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 3, 10, 0.75);
+  font-family: 'Press Start 2P', monospace;
+}
+.box {
+  width: min(560px, 92vw);
+  padding: 18px;
+  background: var(--night1);
+  border: 4px solid var(--pink);
+  box-shadow: 0 0 0 4px var(--night0), 0 0 24px rgba(255, 62, 165, 0.5);
+  color: var(--white);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.box p { margin: 0 0 12px; }
+.box input, .box textarea {
+  width: 100%;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: var(--cyan);
+  background: var(--night0);
+  border: 3px solid var(--lilac);
+  padding: 8px;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.box textarea { height: 140px; resize: none; word-break: break-all; font-size: 9px; }
+.box .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
+.box button {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  padding: 10px 14px;
+  color: var(--white);
+  background: var(--night0);
+  border: 3px solid var(--gold);
+  cursor: pointer;
+}
+.box button:hover, .box button:focus { color: var(--gold); border-color: var(--pink); outline: none; }
+.box .msg { color: var(--gold); min-height: 1.6em; }

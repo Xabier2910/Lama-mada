@@ -1,0 +1,55 @@
+import { bus } from './events';
+
+export type TextSpeed = 'slow' | 'normal' | 'fast' | 'instant';
+export type Lang = 'es' | 'en';
+
+export interface Settings {
+  musicVolume: number;
+  sfxVolume: number;
+  textSpeed: TextSpeed;
+  crt: boolean;
+  lang: Lang;
+  /** Límite de pérdidas por sesión (0 = sin límite). */
+  lossLimit: number;
+  /** Aviso de tiempo jugado cada N minutos (0 = desactivado). */
+  timeReminderMin: number;
+}
+
+const KEY = 'gran-neon:settings';
+
+export const DEFAULT_SETTINGS: Settings = {
+  musicVolume: 0.5,
+  sfxVolume: 0.7,
+  textSpeed: 'normal',
+  crt: true,
+  lang: 'es',
+  lossLimit: 0,
+  timeReminderMin: 30,
+};
+
+function load(): Settings {
+  try {
+    const raw = globalThis.localStorage?.getItem(KEY);
+    if (raw) return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+  } catch {
+    /* sin localStorage */
+  }
+  return { ...DEFAULT_SETTINGS };
+}
+
+export const settings: Settings = load();
+
+export function updateSettings(patch: Partial<Settings>): void {
+  Object.assign(settings, patch);
+  try {
+    globalThis.localStorage?.setItem(KEY, JSON.stringify(settings));
+  } catch {
+    /* ignorado */
+  }
+  bus.emit('settings', settings);
+}
+
+/** Milisegundos por carácter del efecto máquina de escribir. */
+export function msPerChar(): number {
+  return { slow: 55, normal: 30, fast: 12, instant: 0 }[settings.textSpeed];
+}

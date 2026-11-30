@@ -776,7 +776,7 @@
   "steps": [
    {
     "id": "move",
-    "text": "¡Bienvenido a Lama Mada, {name}! Soy Bruno, el portero. Toca el suelo para andar hasta ahí (o usa WASD/flechas). Ve hasta la marca brillante.",
+    "text": "¡Bienvenido a Lama Mada, {name}! Soy Iván, el portero. Toca el suelo para andar hasta ahí (o usa WASD/flechas). Ve hasta la marca brillante.",
     "target": {
      "tile": [
       10,
@@ -804,7 +804,7 @@
    },
    {
     "id": "cashier",
-    "text": "Esa es la caja de Paqui: allí cambias fichas y eliges con cuáles juegas. Tócala y echa un vistazo.",
+    "text": "Esa es la caja de Graciela: allí cambias fichas y eliges con cuáles juegas. Tócala y echa un vistazo.",
     "target": {
      "npc": "cashier"
     }
@@ -864,7 +864,7 @@
    },
    {
     "s": "player",
-    "t": "¿Y tú qué haces aquí, Bruno?"
+    "t": "¿Y tú qué haces aquí, Iván?"
    },
    {
     "s": "doorman",

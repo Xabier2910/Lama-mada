@@ -494,6 +494,8 @@ export class LobbyScene extends Phaser.Scene {
 
     // objetivo de interacción
     const target = this.findTarget();
+    // nombre sobre la cabeza del NPC que tienes delante
+    target?.npc?.showName(200);
     if (target) {
       this.prompt.setVisible(true);
       const top = target.npc ? target.npc.sprite.y - target.npc.sprite.height - 16 : target.y - 8;
@@ -535,6 +537,7 @@ export class LobbyScene extends Phaser.Scene {
     if (hit) {
       const rect = { x: Math.floor(hit.x / TILE), y: Math.floor(hit.y / TILE), w: Math.max(1, Math.round(hit.w / TILE)), h: Math.max(1, Math.round(hit.h / TILE)) };
       if (hit.npc) {
+        hit.npc.showName(3000);
         rect.x = Math.floor(hit.npc.sprite.x / TILE);
         rect.y = Math.floor((hit.npc.sprite.y - 3) / TILE);
         rect.w = 1;
@@ -706,6 +709,7 @@ export class LobbyScene extends Phaser.Scene {
       n.sprite.setVelocity(0, 0);
       n.faceTowards(this.player.x, this.player.y);
       n.talkAnim();
+      n.showName(3000);
       const dx = n.sprite.x - this.player.x;
       const dy = n.sprite.y - this.player.y;
       this.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';

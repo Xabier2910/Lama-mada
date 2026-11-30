@@ -21,7 +21,7 @@
           }
         },
         {
-          "text": "Dile a Mari quién marca las cartas.",
+          "text": "Dile a Amaia quién marca las cartas.",
           "done": {
             "quest": "marked_cards",
             "questState": "done"
@@ -107,7 +107,7 @@
           }
         },
         {
-          "text": "Pídele a Tito el bocadillo legendario.",
+          "text": "Pídele a Josebo el bocadillo legendario.",
           "done": {
             "any": [
               {

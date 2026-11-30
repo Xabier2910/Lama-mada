@@ -44,7 +44,7 @@ Genera la carpeta `dist/` (rutas relativas, funciona en la raíz o en una subcar
 - **Nueva partida** abre el vestuario: nombre, cuerpo, piel, cara, pelo, vello, ropa y accesorio por capas
   (botón DADO para aleatorio y DESHACER). Luego se puede cambiar en el espejo de la entrada
   (ropa gratis; pelo y cara en la peluquería por fichas).
-- Después, Bruno el portero da un tutorial corto (saltable y repetible desde Ajustes).
+- Después, Iván el portero da un tutorial corto (saltable y repetible desde Ajustes).
 
 ## Controles
 

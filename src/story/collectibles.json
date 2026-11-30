@@ -3,8 +3,8 @@
   "items": [
     { "id": "c01", "kind": "clipping", "title": "\"Lama Mada cierra sus puertas\"", "at": { "room": "entrance", "x": 3, "y": 10 },
       "text": "Diario de Neon Bay, 20-08-1982. Tras la desaparición de su propietario, Txomin, el casino Lama Mada cierra indefinidamente. La policía no descarta ninguna hipótesis." },
-    { "id": "c02", "kind": "photo", "title": "Ramiro y Lucía, 1957", "at": { "room": "slots", "x": 13, "y": 9 },
-      "text": "Una foto en blanco y negro: un Ramiro joven y una mujer sonriente posan junto a una tragaperras recién estrenada. Detrás, a boli: \"Mi Lucy y su Lucy\"." },
+    { "id": "c02", "kind": "photo", "title": "Don Pollo y Lucía, 1957", "at": { "room": "slots", "x": 13, "y": 9 },
+      "text": "Una foto en blanco y negro: un Don Pollo joven y una mujer sonriente posan junto a una tragaperras recién estrenada. Detrás, a boli: \"Mi Lucy y su Lucy\"." },
     { "id": "c03", "kind": "chip", "title": "Ficha de la inauguración (1962)", "at": { "room": "slots", "x": 9, "y": 2, "high": true },
       "text": "Ficha conmemorativa de 1962, año de apertura de Lama Mada. Estaba encima de una tragaperras, donde solo llega alguien muy, muy alto." },
     { "id": "c04", "kind": "clipping", "title": "\"Apagón en Lama Mada: el bote desaparece\"", "at": { "room": "tables", "x": 22, "y": 10 },
@@ -16,10 +16,10 @@
     { "id": "c07", "kind": "clipping", "title": "\"Préstamos Coral, bajo investigación\"", "at": { "room": "bar", "x": 3, "y": 2, "high": true },
       "text": "Diario de Neon Bay, 1983. La familia Coral, prestamistas del puerto, investigada por extorsión a varios negocios del paseo marítimo. Entre ellos, un casino cerrado." },
     { "id": "c08", "kind": "photo", "title": "La Viuda bajando al sótano", "from": "follow",
-      "text": "Foto tomada por la inspectora Cruz en agosto de 1982: dos hombres bajan por la escalera de servicio una tragaperras negra con una calavera. La noche del apagón." },
+      "text": "Foto tomada por la inspectora Cristina en agosto de 1982: dos hombres bajan por la escalera de servicio una tragaperras negra con una calavera. La noche del apagón." },
     { "id": "c09", "kind": "chip", "title": "Ficha de servicio de la Viuda", "at": { "room": "basement", "x": 2, "y": 7 },
       "text": "Una ficha de latón con la inscripción \"SERVICIO - V\". Encaja en la cerradura de la caja de fusibles del sótano." },
     { "id": "c10", "kind": "clipping", "title": "El ticket del bote", "from": "cursed",
-      "text": "\"BOTE PROGRESIVO: 1.000.000. Ganador: Ramiro Soto. 13-08-1982.\" Firmado por Txomin. El bote nunca se pagó: estaba escondido dentro de la Viuda." }
+      "text": "\"BOTE PROGRESIVO: 1.000.000. Ganador: Don Pollo. 13-08-1982.\" Firmado por Txomin. El bote nunca se pagó: estaba escondido dentro de la Viuda." }
   ]
 }

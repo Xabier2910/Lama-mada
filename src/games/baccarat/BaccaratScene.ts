@@ -165,7 +165,7 @@ export class BaccaratScene extends CasinoScene {
       store.inc('baccarat_won', net);
       if (store.counter('baccarat_won') >= SANDWICH_GOAL && !store.flag('sandwich_unlocked')) {
         store.setFlag('sandwich_unlocked');
-        toast('Tito ya puede prepararte el bocadillo legendario...', PAL.gold);
+        toast('Josebo ya puede prepararte el bocadillo legendario...', PAL.gold);
       }
     }
     const name = winner === 'player' ? 'JUGADOR' : winner === 'banker' ? 'BANCA' : 'EMPATE';

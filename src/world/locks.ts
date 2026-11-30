@@ -20,11 +20,11 @@ export function isUnlocked(lock: Lock | undefined, d: SaveData): boolean {
 export function lockMessage(lock: Lock): string {
   switch (lock) {
     case 'tables':
-      return 'Cerrado. Don Ramiro tiene la llave de las mesas.';
+      return 'Cerrado. Don Pollo tiene la llave de las mesas.';
     case 'bar':
       return 'Cerrado. La crupier del blackjack sabe cómo abrirlo.';
     case 'basement':
-      return 'Una cadena cierra la escalera. Tito, el camarero, guarda la llave.';
+      return 'Una cadena cierra la escalera. Josebo, el camarero, guarda la llave.';
     case 'vip':
       return 'Ascensor VIP. El portero cobra 100.000 fichas... cuando llegue el momento.';
   }

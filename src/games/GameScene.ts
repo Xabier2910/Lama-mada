@@ -230,7 +230,7 @@ export abstract class CasinoScene extends Phaser.Scene {
     });
   }
 
-  /** Bancarrota en modo historia: préstamo de Tito o reinicio del capítulo. */
+  /** Bancarrota en modo historia: préstamo de Josebo o reinicio del capítulo. */
   protected bankruptcyCheck(): void {
     if (this.practice || this.inRound) return;
     const out = checkBankruptcy(store.d);

@@ -1,5 +1,5 @@
 {
-  "_info": "Dónde aparece cada NPC. Se usa el primer 'spot' cuyo 'when' se cumple. x/y en tiles. behavior: static | wander | doorwalk. area: [x1,y1,x2,y2] para wander. hop: va de punto en punto ('points') y se queda mirando la máquina. 'sprite' en un spot sustituye al sprite por defecto.",
+  "_info": "Dónde aparece cada NPC. Se usa el primer 'spot' cuyo 'when' se cumple. x/y en tiles. behavior: static | wander | doorwalk. area: [x1,y1,x2,y2] para wander. hop: va de punto en punto ('points') y se queda mirando la máquina. 'sprite' en un spot sustituye al sprite por defecto. 'label': nombre que aparece sobre la cabeza al tocarlo (los de relleno no tienen).",
   "npcs": [
     {
       "id": "cashier",
@@ -11,7 +11,8 @@
           "y": 2,
           "facing": "down"
         }
-      ]
+      ],
+      "label": "Graciela"
     },
     {
       "id": "doorman",
@@ -23,7 +24,8 @@
           "y": 2,
           "facing": "down"
         }
-      ]
+      ],
+      "label": "Iván"
     },
     {
       "id": "oldman",
@@ -35,7 +37,8 @@
           "y": 7,
           "facing": "up"
         }
-      ]
+      ],
+      "label": "Don Pollo"
     },
     {
       "id": "daniel",
@@ -58,7 +61,8 @@
           "y": 4,
           "facing": "right"
         }
-      ]
+      ],
+      "label": "Daniel"
     },
     {
       "id": "ibonardo",
@@ -153,7 +157,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "label": "Ibonardo"
     },
     {
       "id": "crupier",
@@ -165,7 +170,8 @@
           "y": 5,
           "facing": "down"
         }
-      ]
+      ],
+      "label": "Amaia"
     },
     {
       "id": "croupier2",
@@ -177,7 +183,8 @@
           "y": 5,
           "facing": "down"
         }
-      ]
+      ],
+      "label": "Julio"
     },
     {
       "id": "lefty",
@@ -198,7 +205,8 @@
             10
           ]
         }
-      ]
+      ],
+      "label": "Zurdo"
     },
     {
       "id": "barman",
@@ -217,7 +225,8 @@
             2
           ]
         }
-      ]
+      ],
+      "label": "Josebo"
     },
     {
       "id": "lukeng",
@@ -245,7 +254,8 @@
             10.6
           ]
         }
-      ]
+      ],
+      "label": "Lukeng"
     },
     {
       "id": "oier",
@@ -268,7 +278,8 @@
           "y": 6.2,
           "facing": "up"
         }
-      ]
+      ],
+      "label": "Oier"
     },
     {
       "id": "detective",
@@ -320,7 +331,8 @@
             7
           ]
         }
-      ]
+      ],
+      "label": "Cristina"
     },
     {
       "id": "txomin",
@@ -336,7 +348,8 @@
           "y": 6.6,
           "facing": "up"
         }
-      ]
+      ],
+      "label": "Txomin"
     },
     {
       "id": "patron0",
@@ -420,7 +433,8 @@
           "y": 9,
           "facing": "down"
         }
-      ]
+      ],
+      "label": "Beto"
     },
     {
       "id": "beto_guard",

@@ -24,6 +24,8 @@ export interface NpcSpot {
 export interface NpcDef {
   id: string;
   sprite: string;
+  /** Nombre que se muestra sobre la cabeza al tocarlo. */
+  label?: string;
   spots: NpcSpot[];
 }
 
@@ -51,6 +53,8 @@ export class Npc {
   private nextShout = 0;
   private hopIdx = 0;
   private aura?: Phaser.Time.TimerEvent;
+  private nameTag?: Phaser.GameObjects.Container;
+  private nameUntil = 0;
 
   constructor(
     private scene: Phaser.Scene,
@@ -119,6 +123,17 @@ export class Npc {
     else this.face(dy > 0 ? 'down' : 'up');
   }
 
+  /** Etiqueta con su nombre sobre la cabeza (al tocarlo o al tenerlo delante). */
+  showName(ms = 2500): void {
+    if (!this.def.label) return;
+    if (!this.nameTag) {
+      const t = mini(this.scene, 0, 0, this.def.label.toUpperCase(), 'gold').setOrigin(0.5, 1);
+      const bg = this.scene.add.rectangle(0, 1, t.width + 6, 9, 0x0b0618, 0.85).setOrigin(0.5, 1).setStrokeStyle(1, 0xc8901e);
+      this.nameTag = this.scene.add.container(0, 0, [bg, t]).setDepth(9500);
+    }
+    this.nameUntil = Math.max(this.nameUntil, this.scene.time.now + ms);
+  }
+
   /** Animación al hablar (a Ibonardo se le mueven las orejas). */
   talkAnim(): void {
     const who = this.def.sprite;
@@ -184,6 +199,10 @@ export class Npc {
     this.shadow.setPosition(s.x, s.y - 1).setVisible(!this.hidden);
     this.bubble.x = s.x;
     this.bubble.y = s.y - s.height - 6 + Math.round(Math.sin(time / 180));
+    if (this.nameTag) {
+      const on = time < this.nameUntil && !this.hidden;
+      this.nameTag.setVisible(on).setPosition(Math.round(s.x), Math.round(s.y - s.height - (this.bubble.visible ? 15 : 3)));
+    }
     this.bubble.setDepth(s.y + 1);
     s.setDepth(s.y);
     if (this.talking) {
@@ -314,6 +333,7 @@ export class Npc {
 
   destroy(): void {
     this.aura?.remove();
+    this.nameTag?.destroy();
     this.sprite.destroy();
     this.shadow.destroy();
     this.bubble.destroy();

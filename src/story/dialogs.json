@@ -6,19 +6,19 @@
    "portrait": ""
   },
   "cashier": {
-   "name": "Paqui (caja)",
+   "name": "Graciela (caja)",
    "portrait": "cashier"
   },
   "doorman": {
-   "name": "Bruno (portero)",
+   "name": "Iván (portero)",
    "portrait": "doorman"
   },
   "oldman": {
-   "name": "Don Ramiro",
+   "name": "Don Pollo",
    "portrait": "oldman"
   },
   "crupier": {
-   "name": "Mari (crupier)",
+   "name": "Amaia (crupier)",
    "portrait": "crupier"
   },
   "croupier2": {
@@ -30,15 +30,15 @@
    "portrait": "lefty"
   },
   "barman": {
-   "name": "Tito (camarero)",
+   "name": "Josebo (camarero)",
    "portrait": "barman"
   },
   "tourist": {
-   "name": "Turista",
+   "name": "Cristina (turista)",
    "portrait": "detective"
   },
   "detective": {
-   "name": "Inspectora Cruz",
+   "name": "Inspectora Cristina",
    "portrait": "detective"
   },
   "txomin": {
@@ -501,7 +501,7 @@
     },
     {
      "s": "narrator",
-     "t": "Don Ramiro abre la puerta del salón de las mesas. Huele a tapete nuevo y a secretos viejos."
+     "t": "Don Pollo abre la puerta del salón de las mesas. Huele a tapete nuevo y a secretos viejos."
     }
    ],
    "important": true
@@ -514,11 +514,11 @@
     },
     {
      "s": "crupier",
-     "t": "El bar está arriba. Tito, el camarero, lo sabe todo... pero cobra por saberlo."
+     "t": "El bar está arriba. Josebo, el camarero, lo sabe todo... pero cobra por saberlo."
     },
     {
      "s": "narrator",
-     "t": "Mari gira una llave dorada. La puerta del bar se abre con un suspiro de jazz."
+     "t": "Amaia gira una llave dorada. La puerta del bar se abre con un suspiro de jazz."
     }
    ],
    "important": true
@@ -539,7 +539,7 @@
     },
     {
      "s": "narrator",
-     "t": "Tito descorre la cadena de la escalera. Del sótano sube un aire frío con olor a monedas."
+     "t": "Josebo descorre la cadena de la escalera. Del sótano sube un aire frío con olor a monedas."
     }
    ],
    "important": true
@@ -590,7 +590,7 @@
    "lines": [
     {
      "s": "cashier",
-     "t": "¡Bienvenido a Lama Mada! Soy Paqui, de la caja. Aquí cambias fichas por fichas, que dinero de verdad no aceptamos."
+     "t": "¡Bienvenido a Lama Mada! Soy Graciela, de la caja. Aquí cambias fichas por fichas, que dinero de verdad no aceptamos."
     },
     {
      "s": "cashier",
@@ -710,6 +710,10 @@
      "t": "Shhh. No me la despistes. Esta máquina y yo llevamos treinta años de noviazgo."
     },
     {
+     "s": "oldman",
+     "t": "Me llaman Don Pollo. Treinta años picoteando en la misma máquina, como un pollo en su corral. Y a mucha honra."
+    },
+    {
      "s": "player",
      "t": "¿Treinta años jugando a la misma tragaperras?"
     },
@@ -738,7 +742,7 @@
    "lines": [
     {
      "s": "oldman",
-     "t": "Dos mil quinientas fichas y un recorte del periódico. Entonces te abriré las mesas. Palabra de Ramiro."
+     "t": "Dos mil quinientas fichas y un recorte del periódico. Entonces te abriré las mesas. Palabra de Don Pollo. Pío."
     }
    ],
    "repeat": true
@@ -747,7 +751,7 @@
    "lines": [
     {
      "s": "oldman",
-     "t": "Mari, la del blackjack, es buena chica. Dice que alguien marca las cartas. Échale una mano... o cinco."
+     "t": "Amaia, la del blackjack, es buena chica. Dice que alguien marca las cartas. Échale una mano... o cinco."
     }
    ],
    "repeat": true
@@ -756,7 +760,7 @@
    "lines": [
     {
      "s": "oldman",
-     "t": "Tito vende pistas. Unas valen oro y otras son humo. Como todo en este casino."
+     "t": "Josebo vende pistas. Unas valen oro y otras son humo. Como todo en este casino."
     }
    ],
    "repeat": true
@@ -802,7 +806,7 @@
     },
     {
      "s": "oldman",
-     "t": "Gracias, chaval. Ahora gánale a Txomin. Hazlo por Lucía."
+     "t": "Gracias, chaval. Ahora gánale a Txomin. Hazlo por Lucía. Y por este pollo viejo."
     }
    ],
    "important": true
@@ -820,7 +824,7 @@
    "lines": [
     {
      "s": "oldman",
-     "t": "Treinta años con Lucy y aún me sorprende. Siéntate en otra, que esta es mía."
+     "t": "Treinta años con Lucy y aún me sorprende. Siéntate en otra, que esta es mía. Este pollo no se mueve del corral."
     }
    ],
    "repeat": true
@@ -829,7 +833,7 @@
    "lines": [
     {
      "s": "narrator",
-     "t": "Lucky Lucy, la máquina de Don Ramiro. Tiene el asiento con su forma exacta. Mejor no tocarla."
+     "t": "Lucky Lucy, la máquina de Don Pollo. Tiene el asiento con su forma exacta. Mejor no tocarla."
     }
    ],
    "repeat": true
@@ -969,7 +973,7 @@
      "goto": "mari_right"
     },
     {
-     "t": "Don Ramiro.",
+     "t": "Don Pollo.",
      "goto": "mari_wrong_ramiro"
     },
     {
@@ -991,7 +995,7 @@
    "lines": [
     {
      "s": "crupier",
-     "t": "¿Ramiro? Si ese hombre solo tiene ojos para su Lucy. No, mira bien la inclinación."
+     "t": "¿Don Pollo? Si ese hombre solo tiene ojos para su Lucy. No, mira bien la inclinación."
     }
    ],
    "repeat": true
@@ -1008,7 +1012,7 @@
     },
     {
      "s": "narrator",
-     "t": "Mari te da una foto antigua: Txomin y Zurdo con unos hombres trajeados frente al casino."
+     "t": "Amaia te da una foto antigua: Txomin y Zurdo con unos hombres trajeados frente al casino."
     }
    ],
    "actions": [
@@ -1290,7 +1294,7 @@
    "lines": [
     {
      "s": "tourist",
-     "t": "¡Hola! Soy turista. De turismo. Mira qué camisa de flores tan turística llevo."
+     "t": "¡Hola! Soy Cristina. Turista. De turismo. Mira qué camisa de flores tan turística llevo."
     },
     {
      "s": "player",
@@ -1333,7 +1337,7 @@
      "goto": "tourist_console_no"
     },
     {
-     "t": "Don Ramiro estuvo aquí la noche del apagón.",
+     "t": "Don Pollo estuvo aquí la noche del apagón.",
      "goto": "tourist_console_yes",
      "when": {
       "any": [
@@ -1431,7 +1435,7 @@
     },
     {
      "s": "detective",
-     "t": "Inspectora Elena Cruz, homicidios. Bueno, ahora desaparecidos. Llevo cinco años con el caso Txomin."
+     "t": "Inspectora Cristina Cruz, homicidios. Bueno, ahora desaparecidos. Llevo cinco años con el caso Txomin."
     },
     {
      "s": "detective",
@@ -1574,7 +1578,7 @@
     },
     {
      "s": "txomin",
-     "t": "Lo sé, inspectora. Yo no robé el bote. Era de Ramiro. Los Coral me iban a matar si lo pagaba... así que apagué la luz y amañé la Viuda para que nadie volviera a ganar."
+     "t": "Lo sé, inspectora. Yo no robé el bote. Era de Don Pollo. Los Coral me iban a matar si lo pagaba... así que apagué la luz y amañé la Viuda para que nadie volviera a ganar."
     },
     {
      "s": "txomin",
@@ -1586,7 +1590,7 @@
     },
     {
      "s": "narrator",
-     "t": "Don Ramiro cobra por fin su bote. Mari vuelve a repartir cartas limpias. Tito invita a la casa. Lukeng se pone su chaqueta nueva, Oier comparte el bocadillo y Daniel bate su récord."
+     "t": "Don Pollo cobra por fin su bote. Amaia vuelve a repartir cartas limpias. Josebo invita a la casa. Lukeng se pone su chaqueta nueva, Oier comparte el bocadillo y Daniel bate su récord."
     },
     {
      "s": "narrator",
@@ -1713,7 +1717,7 @@
    "lines": [
     {
      "s": "narrator",
-     "t": "Tienes la ficha de servicio, pero Don Ramiro dijo que antes probaras la Viuda unas cuantas veces (10 tiradas)."
+     "t": "Tienes la ficha de servicio, pero Don Pollo dijo que antes probaras la Viuda unas cuantas veces (10 tiradas)."
     }
    ],
    "repeat": true
@@ -1730,11 +1734,11 @@
     },
     {
      "s": "narrator",
-     "t": "\"BOTE PROGRESIVO: 1.000.000. Ganador: Ramiro Soto. 13-08-1982.\" Firmado: Txomin."
+     "t": "\"BOTE PROGRESIVO: 1.000.000. Ganador: Don Pollo. 13-08-1982.\" Firmado: Txomin."
     },
     {
      "s": "player",
-     "t": "El bote era de Don Ramiro. Txomin lo escondió aquí."
+     "t": "El bote era de Don Pollo. Txomin lo escondió aquí."
     },
     {
      "s": "narrator",
@@ -2169,7 +2173,7 @@
     },
     {
      "s": "oier",
-     "t": "Y si me consigues el bocadillo legendario de Tito, te debo una para siempre. Dicen que solo se lo hace a los campeones del baccarat."
+     "t": "Y si me consigues el bocadillo legendario de Josebo, te debo una para siempre. Dicen que solo se lo hace a los campeones del baccarat."
     }
    ],
    "actions": [
@@ -2267,7 +2271,7 @@
    "lines": [
     {
      "s": "oier",
-     "t": "¿Es... es EL legendario? ¿Pan de cristal? ¿Tortilla de la abuela de Tito?"
+     "t": "¿Es... es EL legendario? ¿Pan de cristal? ¿Tortilla de la abuela de Josebo?"
     },
     {
      "s": "oier",
@@ -2756,7 +2760,7 @@
     },
     {
      "s": "ibonardo",
-     "t": "Y tengo dieciocho, ¿eh? Recién cumplidos. Díselo a Bruno, el portero, que me pide el DNI hasta para ir al baño."
+     "t": "Y tengo dieciocho, ¿eh? Recién cumplidos. Díselo a Iván, el portero, que me pide el DNI hasta para ir al baño."
     },
     {
      "s": "narrator",
@@ -3098,7 +3102,7 @@
     },
     {
      "s": "ibonardo",
-     "t": "Le debo una fortuna a Beto, el del reservado del bar. Y a ti. Y a Tito. Y a mi abuela, que no juega pero me presta."
+     "t": "Le debo una fortuna a Beto, el del reservado del bar. Y a ti. Y a Josebo. Y a mi abuela, que no juega pero me presta."
     },
     {
      "s": "ibonardo",
@@ -3188,7 +3192,7 @@
     },
     {
      "s": "oier",
-     "t": "Le daré medio bocata y le diré que el mejor premio del casino es la tortilla de Tito. ¡Y es verdad!"
+     "t": "Le daré medio bocata y le diré que el mejor premio del casino es la tortilla de Josebo. ¡Y es verdad!"
     }
    ],
    "actions": [
@@ -3240,7 +3244,7 @@
     },
     {
      "s": "ibonardo",
-     "t": "Toma todo lo que te debía. Lo he sacado vendiéndole mi cadena de oro a Tito. Era de plástico. Tito no lo sabe todavía."
+     "t": "Toma todo lo que te debía. Lo he sacado vendiéndole mi cadena de oro a Josebo. Era de plástico. Josebo no lo sabe todavía."
     },
     {
      "s": "ibonardo",
@@ -3332,7 +3336,7 @@
     },
     {
      "s": "narrator",
-     "t": "Ibonardo se levanta muy digno. Se le caen del bolsillo tres fichas de plástico y un chicle. En la puerta, Bruno le pide el DNI."
+     "t": "Ibonardo se levanta muy digno. Se le caen del bolsillo tres fichas de plástico y un chicle. En la puerta, Iván le pide el DNI."
     }
    ],
    "important": true

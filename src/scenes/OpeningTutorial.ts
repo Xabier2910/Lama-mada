@@ -49,7 +49,7 @@ export function tutorialPending(): boolean {
 }
 
 /**
- * Tutorial inicial guiado por Bruno, el portero: moverse, hablar, la carta, la caja,
+ * Tutorial inicial guiado por Iván, el portero: moverse, hablar, la carta, la caja,
  * los botones de la pantalla, el autoguardado y la primera tirada en la tragaperras.
  * El paso actual se guarda en la partida, así que sobrevive a cambios de escena.
  */

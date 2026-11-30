@@ -9,7 +9,7 @@ function story() {
 }
 
 describe('progresión de capítulos', () => {
-  it('capítulo 1: fichas + hablar con Ramiro + 1 recorte', () => {
+  it('capítulo 1: fichas + hablar con Don Pollo + 1 recorte', () => {
     const d = story();
     expect(canAdvance(d)).toBe(false);
     d.chips = 2500;

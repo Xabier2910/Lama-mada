@@ -18,7 +18,7 @@ const MAX_BET = 5000;
 
 type Phase = 'bet' | 'busy' | 'insurance' | 'player' | 'result';
 
-/** Mesa de blackjack con Mari: zapato de 6 barajas, doblar, dividir y seguro. */
+/** Mesa de blackjack con Amaia: zapato de 6 barajas, doblar, dividir y seguro. */
 export class BlackjackScene extends CasinoScene {
   readonly gameId = 'blackjack' as const;
   private shoe = new Shoe(6);
@@ -220,7 +220,7 @@ export class BlackjackScene extends CasinoScene {
       });
     };
     if (this.shoe.needsShuffle) {
-      this.setMsg('Mari baraja el zapato...', PAL.cyan, 140);
+      this.setMsg('Amaia baraja el zapato...', PAL.cyan, 140);
       sfx('shuffle');
       this.shoe.shuffle();
       this.time.delayedCall(900, start);

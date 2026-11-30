@@ -85,6 +85,13 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 - Botón "?" / tecla H en cada mesa: ventana de ayuda (Cómo jugar, Apuestas con dibujo, Pagos, Consejos de Daniel).
 - Pistas contextuales opcionales (Ajustes) y tutoriales re-visitables desde el diario.
 
+## Nombres de los NPCs (v0.6)
+
+Graciela (caja), Iván (portero, tutorial inicial), Don Pollo (el viejo de Lucky Lucy), Amaia (crupier del blackjack),
+Julio (ruleta), Zurdo (encargado de sala), Josebo (camarero), Cristina (detective encubierta), Txomin (dueño),
+Lukeng, Oier, Daniel, Ibonardo y Beto. Los clientes que pasean no tienen nombre.
+Pendiente de nombre: el guardaespaldas de Beto. Pendiente de crear: el NPC de apoyo de la Fiebre (la Fiebre no existe aún).
+
 ## Beto, el prestamista (v0.5)
 
 - Muy gordo y muy rico (sprite de 32 px de ancho, el doble que el jugador), traje de seda blanco, anillos, cadenas,
@@ -100,7 +107,7 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 - Creador de personaje por capas (src/core/appearance.ts + src/data/cosmetics.json): el mismo catálogo servirá a la
   futura Boutique. Se ve en el sprite del vestíbulo y en el retrato de los diálogos. Espejo en la entrada (ropa gratis,
   peluquería por fichas). Migración v2 -> v3 con personaje por defecto.
-- Tutorial inicial con Bruno el portero (pasos en tutorials.json > opening), saltable y repetible desde Ajustes.
+- Tutorial inicial con Iván el portero (pasos en tutorials.json > opening), saltable y repetible desde Ajustes.
 - Movimiento: tocar para andar (búsqueda de camino), doble toque o joystick al máximo para correr,
   velocidades en src/data/movement.json y ajuste lenta/normal/rápida.
 - Pendiente: las "peleas" (no existen todavía) y la Boutique de cosméticos.

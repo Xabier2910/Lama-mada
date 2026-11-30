@@ -1,3 +1,4 @@
+import type { PixelText } from '../../gfx/pixelFont';
 import Phaser from 'phaser';
 import { CasinoScene } from '../GameScene';
 import { duelWinner } from '../craps/logic';
@@ -25,7 +26,7 @@ export class OierScene extends CasinoScene {
   private rows!: Phaser.GameObjects.Container;
   private rollBtn!: Btn;
   private startBtn!: Btn;
-  private say!: Phaser.GameObjects.Text;
+  private say!: PixelText;
   private dice: Phaser.GameObjects.Image[] = [];
 
   constructor() {

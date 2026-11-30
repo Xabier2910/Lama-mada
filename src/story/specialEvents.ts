@@ -31,10 +31,10 @@ export function resolveEvent(name: string): EventResult {
       store.inc('clues_bought');
       return { dialog: id };
     }
-    case 'lukeng_velvet': {
+    case 'lukeng_txomin': {
       const n = store.counter('lukeng_hints') + 1;
-      const id = `lukeng_velvet_${n}`;
-      if (!DIALOGS.dialogs[id]) return { dialog: 'lukeng_velvet_none' };
+      const id = `lukeng_txomin_${n}`;
+      if (!DIALOGS.dialogs[id]) return { dialog: 'lukeng_txomin_none' };
       store.inc('lukeng_hints');
       return { dialog: id };
     }

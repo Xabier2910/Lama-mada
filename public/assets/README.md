@@ -20,7 +20,7 @@ Respeta el tamaño original para que encaje (el juego dibuja a 320x180).
 |---|---|---|
 | `title-bg` | 320x180 | Fondo de la pantalla de título |
 | `tiles` | 352x16 (22 tiles de 16x16) | Suelos, muros y puertas (orden en `src/gfx/tiles.ts`) |
-| `char-<id>` | 11 frames de 16xH | Personajes: player, oldman, crupier, barman, detective, velvet, lefty, cashier, doorman, patron0-3, croupier2, lukeng (H=31), oier (H=23), daniel (H=14). Frames: 0-2 abajo, 3-5 arriba, 6-8 lado, 9 idle, 10 especial |
+| `char-<id>` | 11 frames de 16xH | Personajes: player, oldman, crupier, barman, detective, txomin, lefty, cashier, doorman, patron0-3, croupier2, lukeng (H=31), oier (H=23), daniel (H=14). Frames: 0-2 abajo, 3-5 arriba, 6-8 lado, 9 idle, 10 especial |
 | `portrait-<id>` | 32x32 | Retratos del cuadro de diálogo (mismos ids + `shadow`) |
 | `cards` | 53 frames de 20x28 | Baraja (palo*13 + rango-2) y dorso (52) |
 | `chip-<n>` / `chipS-<n>` | 16x16 / 12x4 | Fichas de 1, 5, 25, 100, 500, 1000, 5000 |

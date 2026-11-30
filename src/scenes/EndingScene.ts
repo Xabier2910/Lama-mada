@@ -46,7 +46,7 @@ export class EndingScene extends Phaser.Scene {
       ['', PAL.white],
       ['REPARTO', PAL.gold],
       ['Don Ramiro · Mari · Tito', PAL.white],
-      ['Inspectora Cruz · Sr. Velvet', PAL.white],
+      ['Inspectora Cruz · Txomin', PAL.white],
       ['Lukeng · Oier · Daniel', PAL.white],
       ['Paqui · Bruno · Zurdo · Julio', PAL.white],
       ['', PAL.white],
@@ -55,7 +55,7 @@ export class EndingScene extends Phaser.Scene {
     ];
     const c = this.add.container(0, 190);
     lines.forEach(([s, col], i) => c.add(txt(this, 160, i * 13, s, { origin: [0.5, 0], color: col })));
-    ['oldman', 'crupier', 'barman', 'detective', 'velvet', 'lukeng', 'oier', 'daniel'].forEach((p, i) =>
+    ['oldman', 'crupier', 'barman', 'detective', 'txomin', 'lukeng', 'oier', 'daniel'].forEach((p, i) =>
       c.add(this.add.image(28 + i * 38, lines.length * 13 + 20, `portrait-${p}`)),
     );
     const h = lines.length * 13 + 60;

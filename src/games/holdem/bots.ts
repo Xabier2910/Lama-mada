@@ -9,10 +9,10 @@ import type { Action, HoldemHand } from './engine';
  *  - calm (Lukeng): tranquilo y calculador, juega por probabilidades del bote, apenas farolea.
  *  - aggressive (Oier): agresivo y farolero, sube a menudo y paga con poco.
  *  - math (Daniel): matemático y conservador, solo entra con ventaja clara.
- *  - velvet (Sr. Velvet): el más difícil; más simulaciones, apuestas por valor y faroles en el river.
+ *  - txomin (Txomin): el más difícil; más simulaciones, apuestas por valor y faroles en el river.
  *  - allin (Ibonardo): all-in con cualquier cosa. "Esta es la buena".
  */
-export type Personality = 'calm' | 'aggressive' | 'math' | 'velvet' | 'allin';
+export type Personality = 'calm' | 'aggressive' | 'math' | 'txomin' | 'allin';
 
 interface Profile {
   sims: number;
@@ -27,7 +27,7 @@ export const PROFILES: Record<Personality, Profile> = {
   calm: { sims: 220, margin: 0.02, raiseAt: 0.66, bluff: 0.05, sizing: 0.6, looseness: 0 },
   aggressive: { sims: 140, margin: -0.08, raiseAt: 0.5, bluff: 0.3, sizing: 0.9, looseness: 0.08 },
   math: { sims: 260, margin: 0.07, raiseAt: 0.74, bluff: 0, sizing: 0.5, looseness: -0.04 },
-  velvet: { sims: 400, margin: 0.0, raiseAt: 0.6, bluff: 0.16, sizing: 0.75, looseness: 0 },
+  txomin: { sims: 400, margin: 0.0, raiseAt: 0.6, bluff: 0.16, sizing: 0.75, looseness: 0 },
   allin: { sims: 0, margin: -1, raiseAt: 0, bluff: 1, sizing: 9, looseness: 1 },
 };
 
@@ -90,7 +90,7 @@ export function decide(hand: HoldemHand, seat: number, p: Personality, rng: Rng,
   let eq = estimateEquity(s.hole, hand.board, Math.max(1, opponents), prof.sims, rng);
   if (hand.street === 'preflop') eq = eq * 0.6 + preflopStrength(s.hole) * 0.4 * (opponents > 1 ? 0.8 : 1);
   eq += prof.looseness;
-  if (p === 'velvet' && mem && L.callAmount > 0) eq += Math.min(0.1, mem.humanAggression * 0.05);
+  if (p === 'txomin' && mem && L.callAmount > 0) eq += Math.min(0.1, mem.humanAggression * 0.05);
   const pot = hand.pot;
   const potOdds = L.callAmount / (pot + L.callAmount || 1);
   const sizeTo = (frac: number) => Math.round(hand.currentBet + Math.max(hand.minRaise, (pot + L.callAmount) * frac));
@@ -99,7 +99,7 @@ export function decide(hand: HoldemHand, seat: number, p: Personality, rng: Rng,
     const to = Math.min(L.maxRaiseTo, Math.max(L.minRaiseTo, sizeTo(frac)));
     return to >= L.maxRaiseTo ? { type: 'allin' } : { type: 'raise', to };
   };
-  const bluffing = rng.chance(prof.bluff * (hand.street === 'river' && p === 'velvet' ? 1.8 : 1));
+  const bluffing = rng.chance(prof.bluff * (hand.street === 'river' && p === 'txomin' ? 1.8 : 1));
 
   if (L.canCheck) {
     if (eq > prof.raiseAt + 0.15 && rng.chance(0.8)) return raise(prof.sizing * 1.2);

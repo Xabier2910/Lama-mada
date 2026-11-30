@@ -1,3 +1,4 @@
+import type { PixelText } from '../../gfx/pixelFont';
 import Phaser from 'phaser';
 import { CasinoScene } from '../GameScene';
 import { makeBet, settle, spinWheel, betKey, isRed, PAYOUT, KIND_NAME, WHEEL_ORDER, type RBet, type BetKind } from './logic';
@@ -32,7 +33,7 @@ export class RouletteScene extends CasinoScene {
   private hover!: Phaser.GameObjects.Graphics;
   private hoverText!: Phaser.GameObjects.BitmapText;
   private spinning = false;
-  private totalText!: Phaser.GameObjects.Text;
+  private totalText!: PixelText;
   private history: number[] = [];
   private historyLayer!: Phaser.GameObjects.Container;
   private btns: Record<string, Btn> = {};

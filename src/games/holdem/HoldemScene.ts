@@ -24,7 +24,7 @@ const FRIENDS: BotDef[] = [
   { id: 'oier', name: 'OIER', p: 'aggressive' },
   { id: 'daniel', name: 'DANIEL', p: 'math' },
 ];
-const VELVET: BotDef = { id: 'velvet', name: 'SR. VELVET', p: 'velvet' };
+const TXOMIN: BotDef = { id: 'txomin', name: 'TXOMIN', p: 'txomin' };
 const IBONARDO: BotDef = { id: 'ibonardo', name: 'IBONARDO', p: 'allin' };
 
 /** Posición de cada asiento en pantalla (0 = jugador). */
@@ -41,11 +41,11 @@ const LINES: Record<string, Record<string, string[]>> = {
   lukeng: { win: ['TRANQUILO...', 'LO CALCULE'], fold: ['PASO, PEQUE'], raise: ['SUBO'] },
   oier: { win: ['¡¡TOMAAA!!', '¡¡SOY EL REY!!'], fold: ['BAH, VALE'], raise: ['¡SUBO! ¡¿QUE PASA?!', '¡ALL-IN MENTAL!'] },
   daniel: { win: ['ESPERABLE', 'P=0,73'], fold: ['NO SALEN LAS CUENTAS'], raise: ['VALOR ESPERADO+'] },
-  velvet: { win: ['LA CASA GANA', 'PREVISIBLE'], fold: ['TE LO REGALO'], raise: ['VEAMOS ESO'] },
+  txomin: { win: ['LA CASA GANA', 'PREVISIBLE'], fold: ['TE LO REGALO'], raise: ['VEAMOS ESO'] },
   ibonardo: { win: ['¡¡SISTEMA INFALIBLE!!', '¡TOMAAA, SOCIO!'], fold: ['...'], raise: ['¡ALL-IN! ESTA ES LA BUENA', '¡HOY LA REVIENTO!'] },
 };
 
-/** Texas Hold'em: mesa de cash (modo libre) o torneo de la historia (fase 1: 3 amigos; fase 2: Velvet). */
+/** Texas Hold'em: mesa de cash (modo libre) o torneo de la historia (fase 1: 3 amigos; fase 2: Txomin). */
 export class HoldemScene extends CasinoScene {
   readonly gameId = 'holdem' as const;
   private mode: HoldemMode = 'cash';
@@ -81,7 +81,7 @@ export class HoldemScene extends CasinoScene {
 
   create(): void {
     const tour = this.mode === 'tournament';
-    this.createBase(tour ? (this.stage === 1 ? 'TORNEO VIP · RONDA 1' : 'FINAL · SR. VELVET') : "TEXAS HOLD'EM", 'bg-felt-red');
+    this.createBase(tour ? (this.stage === 1 ? 'TORNEO VIP · RONDA 1' : 'FINAL · TXOMIN') : "TEXAS HOLD'EM", 'bg-felt-red');
     playMusic(tour ? (this.stage === 2 ? 'tension' : 'vip') : 'vip');
     this.over = false;
     this.handNo = 0;
@@ -105,8 +105,8 @@ export class HoldemScene extends CasinoScene {
         this.sb = 50;
         this.bb = 100;
       } else {
-        this.bots = [null, VELVET];
-        this.seats = [newSeat('me', me, 10000, true), newSeat('velvet', VELVET.name, 10000)];
+        this.bots = [null, TXOMIN];
+        this.seats = [newSeat('me', me, 10000, true), newSeat('txomin', TXOMIN.name, 10000)];
         this.sb = 100;
         this.bb = 200;
       }
@@ -128,15 +128,15 @@ export class HoldemScene extends CasinoScene {
     this.maybeTutorial();
     if (!tour) {
       if (this.buyIn < this.bb * 10) {
-        this.setMsg('Necesitas al menos 500 fichas para sentarte.', PAL.red, 107);
+        this.setMsg('Necesitas al menos 500 fichas para sentarte.', PAL.red, 101);
         this.time.delayedCall(1800, () => this.leave());
         return;
       }
       this.wager(this.buyIn);
       this.seats[0].stack = this.buyIn;
-      this.setMsg(`Te sientas con ${this.buyIn} fichas.`, PAL.gold, 107);
-    } else if (this.stage === 1) this.setMsg('Gana a Lukeng, Oier, Daniel e Ibonardo.', PAL.gold, 107);
-    else this.setMsg('Mano a mano contra el Sr. Velvet.', PAL.pink, 107);
+      this.setMsg(`Te sientas con ${this.buyIn} fichas.`, PAL.gold, 101);
+    } else if (this.stage === 1) this.setMsg('Gana a Lukeng, Oier, Daniel e Ibonardo.', PAL.gold, 101);
+    else this.setMsg('Mano a mano contra Txomin.', PAL.pink, 101);
     this.time.delayedCall(1200, () => this.startHand());
   }
 
@@ -145,13 +145,13 @@ export class HoldemScene extends CasinoScene {
   }
 
   private buildButtons(): void {
-    const y = 164;
-    this.btns.fold = new Btn(this, 4, y, 'RETIRARSE', () => this.human({ type: 'fold' }), { w: 74, h: 14 });
-    this.btns.call = new Btn(this, 80, y, 'PASAR', () => this.callOrCheck(), { w: 84, h: 14 });
-    this.btns.minus = new Btn(this, 166, y, '-', () => this.adjustRaise(-1), { w: 14, h: 14 });
-    this.btns.raise = new Btn(this, 182, y, 'SUBIR', () => this.doRaise(), { w: 76, h: 14, style: 'neon' });
-    this.btns.plus = new Btn(this, 260, y, '+', () => this.adjustRaise(1), { w: 14, h: 14 });
-    this.btns.allin = new Btn(this, 276, y, 'ALL-IN', () => this.human({ type: 'allin' }), { w: 42, h: 14 });
+    // dos columnas a los lados del asiento del jugador
+    this.btns.fold = new Btn(this, 4, 146, 'RETIRARSE', () => this.human({ type: 'fold' }), { w: 112, h: 14 });
+    this.btns.call = new Btn(this, 4, 162, 'PASAR', () => this.callOrCheck(), { w: 112, h: 14 });
+    this.btns.allin = new Btn(this, 204, 146, 'ALL-IN', () => this.human({ type: 'allin' }), { w: 112, h: 14 });
+    this.btns.minus = new Btn(this, 204, 162, '-', () => this.adjustRaise(-1), { w: 14, h: 14 });
+    this.btns.raise = new Btn(this, 219, 162, 'SUBE', () => this.doRaise(), { w: 82, h: 14, style: 'neon' });
+    this.btns.plus = new Btn(this, 302, 162, '+', () => this.adjustRaise(1), { w: 14, h: 14 });
     this.showButtons(false);
   }
 
@@ -171,7 +171,7 @@ export class HoldemScene extends CasinoScene {
   private updateRaiseLabel(): void {
     if (!this.hand) return;
     const L = this.hand.legal(0);
-    this.btns.raise.setText(this.raiseTo >= L.maxRaiseTo ? 'ALL-IN' : `SUBIR ${this.raiseTo}`);
+    this.btns.raise.setText(this.raiseTo >= L.maxRaiseTo ? 'ALL-IN' : `SUBE ${this.raiseTo}`);
   }
 
   private adjustRaise(d: number): void {
@@ -211,7 +211,7 @@ export class HoldemScene extends CasinoScene {
       // los bots arruinados recompran
       this.seats.forEach((s, i) => i > 0 && s.stack <= 0 && (s.stack = 5000));
       if (this.seats[0].stack <= 0) {
-        this.setMsg('Te has quedado sin fichas en la mesa.', PAL.red, 107);
+        this.setMsg('Te has quedado sin fichas en la mesa.', PAL.red, 101);
         this.time.delayedCall(1500, () => this.cashOutAndLeave());
         return;
       }
@@ -235,7 +235,7 @@ export class HoldemScene extends CasinoScene {
     this.boardLayer.removeAll(true);
     this.inRound = true;
     sfx('shuffle');
-    this.setMsg('', PAL.white, 107);
+    this.setMsg('', PAL.white, 101);
     this.render();
     this.time.delayedCall(500, () => this.step());
   }
@@ -249,7 +249,7 @@ export class HoldemScene extends CasinoScene {
     if (i === 0) {
       this.waiting = true;
       this.showButtons(true);
-      this.setMsg('Tu turno.', PAL.white, 107);
+      this.setMsg('Tu turno.', PAL.white, 101);
       return;
     }
     this.waiting = false;
@@ -340,7 +340,7 @@ export class HoldemScene extends CasinoScene {
       // apuesta en la calle
       if (s.bet > 0) {
         const bx = p.x + (160 - p.x) * 0.45;
-        const by = p.y + (82 - p.y) * 0.5;
+        const by = i === 0 ? p.y - 24 : p.y + (82 - p.y) * 0.5;
         this.layer.add(this.add.image(bx, by, 'chip-100').setScale(0.6));
         this.layer.add(mini(this, bx + 6, by - 2, String(s.bet), 'gold'));
       }
@@ -350,7 +350,7 @@ export class HoldemScene extends CasinoScene {
         this.layer.add(mini(this, dx - 1, p.y + 4, 'D', 'dark'));
       }
     });
-    if (h) this.layer.add(txt(this, 160, 96, `BOTE ${h.pot}`, { origin: [0.5, 0], color: PAL.gold }));
+    if (h) this.layer.add(txt(this, 160, 90, `BOTE ${h.pot}`, { origin: [0.5, 0], color: PAL.gold }));
   }
 
   private bubble(i: number, text: string): void {
@@ -377,7 +377,7 @@ export class HoldemScene extends CasinoScene {
     this.render(showdown);
     this.inRound = this.mode === 'tournament';
     const parts = h.awards.map((a) => `${this.seats[a.seat].name} +${a.amount}${a.hand ? ` (${a.hand.name})` : ''}`);
-    this.setMsg(parts.join(' · ').slice(0, 44), PAL.gold, 107);
+    this.setMsg(parts.join(' · ').slice(0, 44), PAL.gold, 101);
     const heroWon = h.awards.some((a) => a.seat === 0);
     if (heroWon) sfx('win');
     h.awards.forEach((a) => a.seat !== 0 && this.say(a.seat, 'win'));
@@ -409,7 +409,7 @@ export class HoldemScene extends CasinoScene {
       store.inc(this.stage === 1 ? 'tournament_stage1' : 'tournament_won_count');
     } else {
       sfx('lose');
-      this.setMsg('Te has quedado sin fichas...', PAL.red, 107);
+      this.setMsg('Te has quedado sin fichas...', PAL.red, 101);
     }
     const ending = tournamentResult(store.d, this.stage, won);
     void store.flushSave();
@@ -442,7 +442,7 @@ export class HoldemScene extends CasinoScene {
     }
     if (this.hand && this.hand.street !== 'done') {
       sfx('error');
-      this.setMsg('Termina la mano antes de levantarte.', PAL.orange, 107);
+      this.setMsg('Termina la mano antes de levantarte.', PAL.orange, 101);
       return;
     }
     this.cashOutAndLeave();

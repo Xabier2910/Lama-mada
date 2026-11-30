@@ -1,3 +1,4 @@
+import type { PixelText } from '../gfx/pixelFont';
 import Phaser from 'phaser';
 import { t } from '../core/i18n';
 import { store } from '../core/store';
@@ -10,15 +11,15 @@ import { playMusic } from '../audio/music';
 
 /** Pantalla de título con el letrero de neón de "Lama Mada" parpadeando. */
 export class TitleScene extends Phaser.Scene {
-  private letters: Phaser.GameObjects.Text[] = [];
-  private glows: Phaser.GameObjects.Text[] = [];
+  private letters: PixelText[] = [];
+  private glows: PixelText[] = [];
   private bulbs: Phaser.GameObjects.Rectangle[] = [];
-  private press?: Phaser.GameObjects.Text;
+  private press?: PixelText;
   private menuObjs: Phaser.GameObjects.GameObject[] = [];
   private menu?: Menu;
   private chase = 0;
   private accent?: Phaser.GameObjects.Graphics;
-  private disclaimer?: Phaser.GameObjects.Text;
+  private disclaimer?: PixelText;
 
   constructor() {
     super('Title');
@@ -138,7 +139,7 @@ export class TitleScene extends Phaser.Scene {
     this.disclaimer?.setVisible(false);
     const sums = await store.saves.summaries();
     const hasSave = sums.some((s) => s);
-    const W = 128;
+    const W = 152;
     const items: [string, () => void, boolean?][] = [
       [t('title.continue'), () => this.go('continue'), !hasSave],
       [t('title.new'), () => this.go('new-story')],

@@ -1,3 +1,4 @@
+import type { PixelText } from '../gfx/pixelFont';
 import Phaser from 'phaser';
 import { settings, updateSettings, type Settings } from '../core/settings';
 import { txt, Btn, Menu, drawPanel, blocker } from '../ui/widgets';
@@ -43,7 +44,7 @@ const ROWS: Row[] = [
 /** Ajustes: volumen, texto, CRT, pistas, idioma y juego responsable. */
 export class SettingsScene extends Phaser.Scene {
   private from = 'Title';
-  private valueTexts: Phaser.GameObjects.Text[] = [];
+  private valueTexts: PixelText[] = [];
 
   constructor() {
     super('Settings');

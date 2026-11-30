@@ -44,9 +44,9 @@ export class VideoPokerScene extends CasinoScene {
       this.onKey(['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'][i], () => this.toggle(i));
     }
     this.btns.coin = new Btn(this, 4, 162, '', () => this.cycleValue(), { w: 70, h: 14 });
-    this.btns.one = new Btn(this, 78, 162, 'APOSTAR 1', () => this.betOne(), { w: 72, h: 14 });
-    this.btns.max = new Btn(this, 152, 162, 'MAX', () => this.betMax(), { w: 34, h: 14 });
-    this.btns.deal = new Btn(this, 190, 162, 'REPARTIR', () => this.dealOrDraw(), { w: 90, h: 14, style: 'neon' });
+    this.btns.one = new Btn(this, 76, 162, 'APOSTAR 1', () => this.betOne(), { w: 78, h: 14 });
+    this.btns.max = new Btn(this, 156, 162, 'MAX', () => this.betMax(), { w: 32, h: 14 });
+    this.btns.deal = new Btn(this, 190, 162, 'REPARTIR', () => this.dealOrDraw(), { w: 92, h: 14, style: 'neon' });
     this.onKey('SPACE', () => this.dealOrDraw());
     this.onKey('ENTER', () => this.dealOrDraw());
     this.drawTable(null);

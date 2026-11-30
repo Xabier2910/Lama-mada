@@ -19,7 +19,7 @@ export class DebugScene extends Phaser.Scene {
     this.from = data.from;
     blocker(this, 0.6);
     const g = this.add.graphics();
-    drawPanel(g, 60, 10, 200, 160, 'neon');
+    drawPanel(g, 46, 10, 228, 160, 'neon');
     txt(this, 160, 16, 'DEBUG (F9)', { origin: [0.5, 0], color: PAL.pink });
     const d = store.d;
     const items: [string, () => void][] = [
@@ -32,7 +32,7 @@ export class DebugScene extends Phaser.Scene {
       ['OLVIDAR TUTORIALES', () => Object.keys(d.flags).filter((k) => k.startsWith('tut:')).forEach((k) => delete d.flags[k])],
       ['CERRAR', () => this.close()],
     ];
-    const btns = items.map(([l, fn], i) => new Btn(this, 76, 30 + i * 17, l, () => (fn(), store.requestSave('debug'), i < 7 && toast(l)), { w: 168, h: 15 }));
+    const btns = items.map(([l, fn], i) => new Btn(this, 54, 30 + i * 17, l, () => (fn(), store.requestSave('debug'), i < 7 && toast(l)), { w: 212, h: 15 }));
     new Menu(this, btns, () => this.close());
     this.input.keyboard?.on('keydown-F9', () => this.close());
   }

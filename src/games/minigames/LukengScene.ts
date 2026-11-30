@@ -1,3 +1,4 @@
+import type { PixelText } from '../../gfx/pixelFont';
 import Phaser from 'phaser';
 import { CasinoScene } from '../GameScene';
 import { coinFlip, hiLoResult, withBonus } from './logic';
@@ -19,13 +20,13 @@ export class LukengScene extends CasinoScene {
   private stack!: ChipStack;
   private busy = false;
   private coin!: Phaser.GameObjects.Container;
-  private coinFace!: Phaser.GameObjects.Text;
+  private coinFace!: PixelText;
   private shoe = new Shoe(1);
   private current!: Card;
   private cardImg!: Phaser.GameObjects.Image;
   private nextImg!: Phaser.GameObjects.Image;
   private btns: Btn[] = [];
-  private say!: Phaser.GameObjects.Text;
+  private say!: PixelText;
 
   constructor() {
     super('LukengGame');

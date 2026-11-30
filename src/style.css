@@ -20,10 +20,43 @@ html, body {
 }
 #app { position: fixed; inset: 0; }
 #game { position: absolute; inset: 0; }
+/* Píxeles nítidos al escalar (el último valor soportado gana; Safari usa "pixelated"). */
 #game canvas {
-  image-rendering: pixelated;
+  image-rendering: -webkit-optimize-contrast;
   image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  -ms-interpolation-mode: nearest-neighbor;
 }
+
+/* Pantalla de carga (hasta que la fuente y las texturas están listas) */
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #05030a;
+  color: var(--pink);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 16px;
+  letter-spacing: 2px;
+  -webkit-font-smoothing: none;
+}
+#loading span { animation: loading-blink 0.8s steps(2) infinite; }
+#loading i {
+  display: block;
+  width: 160px;
+  height: 8px;
+  border: 2px solid var(--gold);
+  background: repeating-linear-gradient(90deg, var(--cyan) 0 8px, transparent 8px 16px);
+  background-size: 32px 8px;
+  animation: loading-bar 0.6s linear infinite;
+}
+@keyframes loading-blink { 50% { opacity: 0.2; } }
+@keyframes loading-bar { to { background-position: 32px 0; } }
 .hidden { display: none !important; }
 
 /* ---------- Filtro CRT (superpuesto en CSS: scanlines, viñeta y parpadeo) ---------- */

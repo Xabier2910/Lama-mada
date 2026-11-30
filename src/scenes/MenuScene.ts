@@ -34,8 +34,8 @@ const GAME_NAMES: Record<GameId, string> = {
   videopoker: 'Video póker',
   craps: 'Dados',
   baccarat: 'Baccarat',
-  lukeng: 'Reto de Lukeng',
-  oier: 'Duelo con Oier',
+  lukeng: 'Reto Lukeng',
+  oier: 'Duelo Oier',
   arcade: 'Arcade',
   ibonardo: 'Doble o nada',
 };

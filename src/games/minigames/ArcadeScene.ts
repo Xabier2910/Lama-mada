@@ -1,3 +1,4 @@
+import type { PixelText } from '../../gfx/pixelFont';
 import Phaser from 'phaser';
 import { CasinoScene } from '../GameScene';
 import { Snake, ARCADE_COST, arcadePrize, withBonus } from './logic';
@@ -22,7 +23,7 @@ export class ArcadeScene extends CasinoScene {
   private g!: Phaser.GameObjects.Graphics;
   private acc = 0;
   private speed = 150;
-  private scoreText!: Phaser.GameObjects.Text;
+  private scoreText!: PixelText;
   private startBtn!: Btn;
   private swipe?: { x: number; y: number };
 

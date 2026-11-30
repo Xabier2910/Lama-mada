@@ -86,7 +86,7 @@ describe('Texas Hold\'em', () => {
   it('los bots siempre eligen acciones legales', () => {
     const rng = createRng(5);
     for (let k = 0; k < 15; k++) {
-      const seats = ['calm', 'aggressive', 'math', 'velvet', 'allin'].map((p) => newSeat(p, p, 2000));
+      const seats = ['calm', 'aggressive', 'math', 'txomin', 'allin'].map((p) => newSeat(p, p, 2000));
       const h = new HoldemHand(seats, k % 4, 25, 50, new Shoe(1, rng));
       h.start();
       let guard = 0;

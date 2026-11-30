@@ -211,14 +211,14 @@
     {
       "id": "end_normal",
       "name": "El casino es tuyo",
-      "desc": "Gana al Sr. Velvet.",
+      "desc": "Gana a Txomin.",
       "special": "ending",
       "ending": "normal"
     },
     {
       "id": "end_bad",
       "name": "La casa siempre gana",
-      "desc": "Pierde contra el Sr. Velvet.",
+      "desc": "Pierde contra Txomin.",
       "special": "ending",
       "ending": "bad"
     }

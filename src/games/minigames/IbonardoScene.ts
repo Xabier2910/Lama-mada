@@ -1,3 +1,4 @@
+import type { PixelText } from '../../gfx/pixelFont';
 import Phaser from 'phaser';
 import { CasinoScene } from '../GameScene';
 import { DoubleOrNothing, duelDraw, PIQUE_MULT } from './ibonardoLogic';
@@ -30,8 +31,8 @@ export class IbonardoScene extends CasinoScene {
   private shoe = new Shoe(1);
   private myCard!: Phaser.GameObjects.Image;
   private hisCard!: Phaser.GameObjects.Image;
-  private say!: Phaser.GameObjects.Text;
-  private potText!: Phaser.GameObjects.Text;
+  private say!: PixelText;
+  private potText!: PixelText;
   private ibo!: Phaser.GameObjects.Sprite;
   private btns: Record<string, Btn> = {};
   private busy = false;
@@ -63,11 +64,11 @@ export class IbonardoScene extends CasinoScene {
     this.potText = txt(this, 105, 104, '', { origin: [0.5, 0], color: PAL.gold });
     this.stack = new ChipStack(this, 30, 140);
     const tray = new ChipTray(this, 4, 160, (v) => this.addChip(v));
-    const bx = Math.max(tray.trayWidth + 8, 92);
+    const bx = Math.max(tray.trayWidth + 6, 84);
     this.btns.start = new Btn(this, bx, 162, 'JUGAR', () => this.start(), { w: 50, h: 14, style: 'neon' });
-    this.btns.double = new Btn(this, bx + 52, 162, 'DOBLE O NADA', () => this.double(), { w: 98, h: 14, style: 'gold' });
-    this.btns.cash = new Btn(this, bx + 152, 162, 'PLANTARSE', () => this.cashOut(), { w: 74, h: 14 });
-    this.btns.rematch = new Btn(this, bx + 52, 146, '¡REVANCHA!', () => this.rematch(), { w: 98, h: 14, style: 'neon' });
+    this.btns.double = new Btn(this, bx + 52, 162, 'DOBLE O NADA', () => this.double(), { w: 102, h: 14, style: 'gold' });
+    this.btns.cash = new Btn(this, bx + 156, 162, 'PLANTARSE', () => this.cashOut(), { w: 76, h: 14 });
+    this.btns.rematch = new Btn(this, bx + 52, 146, '¡REVANCHA!', () => this.rematch(), { w: 102, h: 14, style: 'neon' });
     this.btns.rematch.setVisible(false);
     this.onKey('SPACE', () => (this.don?.canDouble ? this.double() : this.start()));
     this.onKey('ENTER', () => this.cashOut());

@@ -59,7 +59,7 @@ En las mesas: blackjack (P pedir, S plantarse, D doblar, V dividir), Hold'em (F 
   ruleta europea con todas las apuestas; blackjack (6 barajas, doblar, dividir, seguro, crupier se planta en 17);
   Texas Hold'em contra bots con personalidad; video póker Jacks or Better; dados (Pass, Don't Pass, Come, Field); baccarat.
 - **Modo historia**: 5 capítulos con requisitos, misiones, 10 coleccionables con diario, préstamo por bancarrota,
-  torneo final contra el Sr. Velvet y 3 finales.
+  torneo final contra Txomin y 3 finales.
 - **NPCs especiales**: Lukeng (informante, cara o cruz / mayor-menor), Oier (duelo de dados), Daniel (tutoriales y arcade),
   con medidor de amistad y bonus del 10 % al máximo. E **Ibonardo**, el autoproclamado rey del casino: préstamos que
   nunca vuelven, un "sistema infalible", el minijuego "Doble o nada" y la misión "Rescatar a Ibonardo".

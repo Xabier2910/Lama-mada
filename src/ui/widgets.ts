@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
 import { COL, PAL } from '../gfx/palette';
 import { sfx } from '../audio/sfx';
+import { PixelText } from '../gfx/pixelFont';
+export { PixelText };
 
 export const FONT = '"Press Start 2P", monospace';
 
@@ -21,17 +23,15 @@ export function fixCaps(s: string): string {
   return s.replace(/[ÁÉÍÓÚ]/g, (c) => ({ Á: 'A', É: 'E', Í: 'I', Ó: 'O', Ú: 'U' })[c]!);
 }
 
-/** Texto con la fuente pixel (8 px por defecto). */
-export function txt(scene: Phaser.Scene, x: number, y: number, s: string, o: TextOpts = {}): Phaser.GameObjects.Text {
-  const t = scene.add.text(Math.round(x), Math.round(y), fixCaps(s), {
-    fontFamily: FONT,
-    fontSize: `${o.size ?? 8}px`,
+/** Texto con la fuente pixel (8 px por defecto), como BitmapText nítido. */
+export function txt(scene: Phaser.Scene, x: number, y: number, s: string, o: TextOpts = {}): PixelText {
+  const t = new PixelText(scene, Math.round(x), Math.round(y), fixCaps(s), {
+    size: o.size ?? 8,
     color: o.color ?? PAL.white,
     align: o.align ?? 'left',
+    wrap: o.wrap,
     lineSpacing: o.lineSpacing ?? 3,
-    wordWrap: o.wrap ? { width: o.wrap, useAdvancedWrap: true } : undefined,
   });
-  t.setResolution(1);
   if (o.origin) t.setOrigin(o.origin[0], o.origin[1]);
   return t;
 }
@@ -96,7 +96,7 @@ export interface BtnOpts {
 
 /** Botón pixel art clicable/tocable. */
 export class Btn extends Phaser.GameObjects.Container {
-  label: Phaser.GameObjects.Text;
+  label: PixelText;
   private bg: Phaser.GameObjects.Graphics;
   private _disabled = false;
   private _selected = false;
@@ -125,6 +125,7 @@ export class Btn extends Phaser.GameObjects.Container {
     this.bg = scene.add.graphics();
     this.add([this.bg, this.label]);
     this.setSize(this.bw, this.bh);
+    this.checkFit();
     this.setInteractive(new Phaser.Geom.Rectangle(this.bw / 2, this.bh / 2, this.bw, this.bh), Phaser.Geom.Rectangle.Contains);
     this.on('pointerover', () => this.setSelected(true));
     this.on('pointerout', () => this.setSelected(false));
@@ -136,6 +137,14 @@ export class Btn extends Phaser.GameObjects.Container {
     scene.add.existing(this);
   }
 
+  /** En desarrollo, registra los botones cuyo texto no cabe (se revisan con tests de pantalla). */
+  private checkFit(): void {
+    if (this.label.width > this.bw - 4 && typeof window !== 'undefined') {
+      const w = window as unknown as { __overflows?: string[] };
+      (w.__overflows ??= []).push(`${this.scene.scene.key}: "${this.label.text}" (${this.label.width} > ${this.bw - 4})`);
+    }
+  }
+
   activate(sound = true): void {
     if (this._disabled || !this.visible) return;
     if (sound) sfx('select');
@@ -144,6 +153,7 @@ export class Btn extends Phaser.GameObjects.Container {
 
   setText(s: string): this {
     this.label.setText(fixCaps(s));
+    this.checkFit();
     this.label.setPosition(Math.round((this.bw - this.label.width) / 2), Math.round((this.bh - this.label.height) / 2) + 1);
     return this;
   }

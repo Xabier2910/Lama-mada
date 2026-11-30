@@ -1,3 +1,4 @@
+import type { PixelText } from '../gfx/pixelFont';
 import Phaser from 'phaser';
 import type { GameId, RoomId } from '../config';
 import { store } from '../core/store';
@@ -25,8 +26,8 @@ export abstract class CasinoScene extends Phaser.Scene {
   protected variant?: string;
   /** Mientras es true no se puede salir de la mesa. */
   protected inRound = false;
-  protected chipsText!: Phaser.GameObjects.Text;
-  protected msgText!: Phaser.GameObjects.Text;
+  protected chipsText!: PixelText;
+  protected msgText!: PixelText;
   protected exitBtn!: Btn;
   private offs: (() => void)[] = [];
   private displayedChips = 0;
@@ -39,7 +40,7 @@ export abstract class CasinoScene extends Phaser.Scene {
   private practiceIdx = 0;
   private tutObjs: Phaser.GameObjects.GameObject[] = [];
   private tutArrow?: Phaser.GameObjects.Image;
-  private practiceTag?: Phaser.GameObjects.Text;
+  private practiceTag?: PixelText;
   /** Posiciones a las que puede señalar la flecha de Daniel (las registra cada juego). */
   protected tutTargets: Record<string, () => { x: number; y: number }> = {};
   private lastHint = 0;
@@ -70,13 +71,13 @@ export abstract class CasinoScene extends Phaser.Scene {
     const g = this.add.graphics().setDepth(500);
     drawPanel(g, 0, 0, 320, 15, 'dark');
     txt(this, 5, 4, title, { color: PAL.pink }).setDepth(501);
-    this.add.image(200, 7, 'icon-chip').setDepth(501);
+    this.add.image(184, 7, 'icon-chip').setDepth(501);
     this.displayedChips = store.chips;
-    this.chipsText = txt(this, 208, 4, formatChips(store.chips), { color: PAL.gold }).setDepth(501);
-    this.exitBtn = new Btn(this, 284, 1, 'SALIR', () => this.leave(), { w: 35, h: 13, size: 8 });
+    this.chipsText = txt(this, 192, 4, formatChips(store.chips), { color: PAL.gold }).setDepth(501);
+    this.exitBtn = new Btn(this, 272, 1, 'SALIR', () => this.leave(), { w: 46, h: 13, size: 8 });
     this.exitBtn.setDepth(502);
     if (tutorial(this.tutorialId())?.help) {
-      new Btn(this, 266, 1, '?', () => this.openHelp(), { w: 16, h: 13, style: 'gold' }).setDepth(502);
+      new Btn(this, 254, 1, '?', () => this.openHelp(), { w: 16, h: 13, style: 'gold' }).setDepth(502);
       this.onKey('H', () => this.openHelp());
     }
     this.msgText = txt(this, 160, 0, '', { origin: [0.5, 0], color: PAL.white }).setDepth(400);
@@ -154,7 +155,7 @@ export abstract class CasinoScene extends Phaser.Scene {
     this.practiceChips = PRACTICE_CHIPS;
     this.practiceSteps = tut.practice;
     this.practiceIdx = 0;
-    this.practiceTag = txt(this, 200, 16, 'PRÁCTICA', { color: PAL.cyan }).setDepth(501);
+    this.practiceTag = txt(this, 184, 16, 'PRÁCTICA', { color: PAL.cyan }).setDepth(501);
     this.chipsText.setText(formatChips(this.practiceChips)).setColor(PAL.cyan);
     this.showPracticeStep();
   }

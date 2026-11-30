@@ -41,9 +41,9 @@
    "name": "Inspectora Cruz",
    "portrait": "detective"
   },
-  "velvet": {
-   "name": "Sr. Velvet",
-   "portrait": "velvet"
+  "txomin": {
+   "name": "Txomin",
+   "portrait": "txomin"
   },
   "shadow": {
    "name": "???",
@@ -328,21 +328,21 @@
     "dialog": "cruz_bar"
    }
   ],
-  "velvet": [
+  "txomin": [
    {
     "when": {
      "flag": "tournament_won"
     },
-    "dialog": "velvet_after"
+    "dialog": "txomin_after"
    },
    {
     "when": {
-     "notSeen": "velvet_intro"
+     "notSeen": "txomin_intro"
     },
-    "dialog": "velvet_intro"
+    "dialog": "txomin_intro"
    },
    {
-    "dialog": "velvet_ready"
+    "dialog": "txomin_ready"
    }
   ],
   "lukeng": [
@@ -471,7 +471,7 @@
     },
     {
      "s": "narrator",
-     "t": "Su dueño, el Sr. Velvet, desapareció la noche del último gran bote, en 1982. Nadie volvió a verle."
+     "t": "Su dueño, Txomin, desapareció la noche del último gran bote, en 1982. Nadie volvió a verle."
     },
     {
      "s": "narrator",
@@ -496,7 +496,7 @@
     },
     {
      "s": "oldman",
-     "t": "Toma. La llave de las mesas. Me la dio Velvet hace mil años, cuando aún éramos amigos."
+     "t": "Toma. La llave de las mesas. Me la dio Txomin hace mil años, cuando aún éramos amigos."
     },
     {
      "s": "narrator",
@@ -551,7 +551,7 @@
     },
     {
      "s": "doorman",
-     "t": "Cien mil fichas en la puerta. Ni una menos. El Sr. Velvet te espera."
+     "t": "Cien mil fichas en la puerta. Ni una menos. Txomin te espera."
     },
     {
      "s": "narrator",
@@ -688,7 +688,7 @@
    "lines": [
     {
      "s": "doorman",
-     "t": "El Sr. Velvet no espera a nadie. Bueno, a ti sí."
+     "t": "Txomin no espera a nadie. Bueno, a ti sí."
     }
    ],
    "repeat": true
@@ -718,7 +718,7 @@
     },
     {
      "s": "oldman",
-     "t": "La noche del último gran bote, en el 82, se fue la luz. Cuando volvió, Velvet se había esfumado. Y el bote también."
+     "t": "La noche del último gran bote, en el 82, se fue la luz. Cuando volvió, Txomin se había esfumado. Y el bote también."
     },
     {
      "s": "oldman",
@@ -801,7 +801,7 @@
     },
     {
      "s": "oldman",
-     "t": "Gracias, chaval. Ahora gánale a Velvet. Hazlo por Lucía."
+     "t": "Gracias, chaval. Ahora gánale a Txomin. Hazlo por Lucía."
     }
    ],
    "important": true
@@ -810,7 +810,7 @@
    "lines": [
     {
      "s": "oldman",
-     "t": "Arriba te espera Velvet. Juega tranquilo: el póker no es suerte, es paciencia."
+     "t": "Arriba te espera Txomin. Juega tranquilo: el póker no es suerte, es paciencia."
     }
    ],
    "repeat": true
@@ -999,7 +999,7 @@
    "lines": [
     {
      "s": "crupier",
-     "t": "Zurdo. Claro. Escribe con la izquierda y era la sombra de Velvet en el 82."
+     "t": "Zurdo. Claro. Escribe con la izquierda y era la sombra de Txomin en el 82."
     },
     {
      "s": "crupier",
@@ -1007,7 +1007,7 @@
     },
     {
      "s": "narrator",
-     "t": "Mari te da una foto antigua: Velvet y Zurdo con unos hombres trajeados frente al casino."
+     "t": "Mari te da una foto antigua: Txomin y Zurdo con unos hombres trajeados frente al casino."
     }
    ],
    "actions": [
@@ -1211,7 +1211,7 @@
    "lines": [
     {
      "s": "barman",
-     "t": "Pista 1: Zurdo, el encargado, era la mano derecha de Velvet. Bueno... la izquierda. Nunca hace nada con la derecha."
+     "t": "Pista 1: Zurdo, el encargado, era la mano derecha de Txomin. Bueno... la izquierda. Nunca hace nada con la derecha."
     }
    ],
    "important": true
@@ -1229,7 +1229,7 @@
    "lines": [
     {
      "s": "barman",
-     "t": "Pista 3: Velvet debía mucho dinero a los Coral, los prestamistas del puerto. Busca el recorte de la investigación en lo alto de mi estantería... si alcanzas."
+     "t": "Pista 3: Txomin debía mucho dinero a los Coral, los prestamistas del puerto. Busca el recorte de la investigación en lo alto de mi estantería... si alcanzas."
     }
    ],
    "important": true
@@ -1328,7 +1328,7 @@
    ],
    "choices": [
     {
-     "t": "Velvet desapareció en 1982.",
+     "t": "Txomin desapareció en 1982.",
      "goto": "tourist_console_no"
     },
     {
@@ -1430,7 +1430,7 @@
     },
     {
      "s": "detective",
-     "t": "Inspectora Elena Cruz, homicidios. Bueno, ahora desaparecidos. Llevo cinco años con el caso Velvet."
+     "t": "Inspectora Elena Cruz, homicidios. Bueno, ahora desaparecidos. Llevo cinco años con el caso Txomin."
     },
     {
      "s": "detective",
@@ -1467,7 +1467,7 @@
    "lines": [
     {
      "s": "detective",
-     "t": "Velvet está arriba. Si ganas, tendré a mi hombre. Si además tienes todas las pruebas, tendré la verdad."
+     "t": "Txomin está arriba. Si ganas, tendré a mi hombre. Si además tienes todas las pruebas, tendré la verdad."
     }
    ],
    "repeat": true
@@ -1481,18 +1481,18 @@
    ],
    "repeat": true
   },
-  "velvet_intro": {
+  "txomin_intro": {
    "lines": [
     {
-     "s": "velvet",
+     "s": "txomin",
      "t": "Vaya, vaya. El forastero de la carta. ¿Sabes quién te la mandó?"
     },
     {
-     "s": "velvet",
+     "s": "txomin",
      "t": "Yo. Llevo cinco años escondido aquí arriba, esperando a alguien capaz de ganarme."
     },
     {
-     "s": "velvet",
+     "s": "txomin",
      "t": "Torneo de Texas Hold'em. Primero contra tus amigos Lukeng, Oier, Daniel... y ese chaval de las orejas. Si sobrevives, tú y yo, mano a mano."
     }
    ],
@@ -1512,10 +1512,10 @@
    ],
    "important": true
   },
-  "velvet_ready": {
+  "txomin_ready": {
    "lines": [
     {
-     "s": "velvet",
+     "s": "txomin",
      "t": "La mesa está servida."
     }
    ],
@@ -1535,10 +1535,10 @@
    ],
    "repeat": true
   },
-  "velvet_after": {
+  "txomin_after": {
    "lines": [
     {
-     "s": "velvet",
+     "s": "txomin",
      "t": "Me has ganado. El casino es tuyo... la noche ha terminado."
     }
    ],
@@ -1547,7 +1547,7 @@
   "tournament_semis_won": {
    "lines": [
     {
-     "s": "velvet",
+     "s": "txomin",
      "t": "Impresionante. Has dejado a tus amigos sin fichas... y sin bocadillo."
     },
     {
@@ -1555,7 +1555,7 @@
      "t": "¡EH! ¡Con el bocadillo no se juega!"
     },
     {
-     "s": "velvet",
+     "s": "txomin",
      "t": "Ahora tú y yo. Mano a mano. Como en los viejos tiempos que no viviste."
     }
    ],
@@ -1564,19 +1564,19 @@
   "ending_good": {
    "lines": [
     {
-     "s": "velvet",
+     "s": "txomin",
      "t": "...Escalera. Me has ganado."
     },
     {
      "s": "detective",
-     "t": "Victor Velvet, queda detenido. Y con estas diez pruebas, el caso del 82 queda cerrado."
+     "t": "Txomin, queda detenido. Y con estas diez pruebas, el caso del 82 queda cerrado."
     },
     {
-     "s": "velvet",
+     "s": "txomin",
      "t": "Lo sé, inspectora. Yo no robé el bote. Era de Ramiro. Los Coral me iban a matar si lo pagaba... así que apagué la luz y amañé la Viuda para que nadie volviera a ganar."
     },
     {
-     "s": "velvet",
+     "s": "txomin",
      "t": "Escribí la carta porque necesitaba que alguien me ganara. Cinco años sin dormir pesan más que cualquier deuda."
     },
     {
@@ -1597,7 +1597,7 @@
   "ending_normal": {
    "lines": [
     {
-     "s": "velvet",
+     "s": "txomin",
      "t": "...Me has ganado. El casino es tuyo, forastero. Las escrituras, las fichas, las deudas. Todo."
     },
     {
@@ -1605,12 +1605,12 @@
      "t": "¿Y el bote del 82? ¿Qué pasó aquella noche?"
     },
     {
-     "s": "velvet",
+     "s": "txomin",
      "t": "Eso, amigo, no estaba en juego."
     },
     {
      "s": "narrator",
-     "t": "Velvet sale por la puerta de atrás y se pierde entre la niebla del puerto. Te quedas con el casino, pero no con la verdad."
+     "t": "Txomin sale por la puerta de atrás y se pierde entre la niebla del puerto. Te quedas con el casino, pero no con la verdad."
     },
     {
      "s": "narrator",
@@ -1622,7 +1622,7 @@
   "ending_bad": {
    "lines": [
     {
-     "s": "velvet",
+     "s": "txomin",
      "t": "La casa siempre gana, forastero. Siempre."
     },
     {
@@ -1729,11 +1729,11 @@
     },
     {
      "s": "narrator",
-     "t": "\"BOTE PROGRESIVO: 1.000.000. Ganador: Ramiro Soto. 13-08-1982.\" Firmado: V. Velvet."
+     "t": "\"BOTE PROGRESIVO: 1.000.000. Ganador: Ramiro Soto. 13-08-1982.\" Firmado: Txomin."
     },
     {
      "s": "player",
-     "t": "El bote era de Don Ramiro. Velvet lo escondió aquí."
+     "t": "El bote era de Don Ramiro. Txomin lo escondió aquí."
     },
     {
      "s": "narrator",
@@ -1791,7 +1791,7 @@
     },
     {
      "s": "lukeng",
-     "t": "Vendo información: sobre Velvet y sobre cosas brillantes que la gente pierde en sitios altos. Y juego a cara o cruz con quien se deje."
+     "t": "Vendo información: sobre Txomin y sobre cosas brillantes que la gente pierde en sitios altos. Y juego a cara o cruz con quien se deje."
     },
     {
      "s": "lukeng",
@@ -1821,7 +1821,7 @@
    ],
    "choices": [
     {
-     "t": "Cuéntame algo de Velvet (300)",
+     "t": "Cuéntame algo de Txomin (300)",
      "actions": [
       {
        "do": "chips",
@@ -1829,7 +1829,7 @@
       },
       {
        "do": "event",
-       "name": "lukeng_velvet"
+       "name": "lukeng_txomin"
       }
      ],
      "cost": 300
@@ -2031,43 +2031,43 @@
    ],
    "important": true
   },
-  "lukeng_velvet_1": {
+  "lukeng_txomin_1": {
    "lines": [
     {
      "s": "lukeng",
-     "t": "Velvet nunca jugaba sin su anillo de oro. Decía que era de la suerte. Yo creo que era para rayar cartas."
+     "t": "Txomin nunca jugaba sin su anillo de oro. Decía que era de la suerte. Yo creo que era para rayar cartas."
     }
    ],
    "important": true
   },
-  "lukeng_velvet_2": {
+  "lukeng_txomin_2": {
    "lines": [
     {
      "s": "lukeng",
-     "t": "En el 82 Velvet pidió dinero a los Coral. Los Coral no prestan: alquilan tu vida a plazos."
+     "t": "En el 82 Txomin pidió dinero a los Coral. Los Coral no prestan: alquilan tu vida a plazos."
     }
    ],
    "important": true
   },
-  "lukeng_velvet_3": {
+  "lukeng_txomin_3": {
    "lines": [
     {
      "s": "lukeng",
-     "t": "Velvet sigue en el edificio. Lo sé porque alguien se come los cacahuetes del bar a las cuatro de la mañana."
+     "t": "Txomin sigue en el edificio. Lo sé porque alguien se come los cacahuetes del bar a las cuatro de la mañana."
     }
    ],
    "important": true
   },
-  "lukeng_velvet_4": {
+  "lukeng_txomin_4": {
    "lines": [
     {
      "s": "lukeng",
-     "t": "Al póker, Velvet farolea cuando se toca el bigote... que no tiene. O sea, cuando no lo esperas."
+     "t": "Al póker, Txomin farolea cuando se toca el bigote... que no tiene. O sea, cuando no lo esperas."
     }
    ],
    "important": true
   },
-  "lukeng_velvet_5": {
+  "lukeng_txomin_5": {
    "lines": [
     {
      "s": "lukeng",
@@ -2076,11 +2076,11 @@
    ],
    "important": true
   },
-  "lukeng_velvet_none": {
+  "lukeng_txomin_none": {
    "lines": [
     {
      "s": "lukeng",
-     "t": "Ya no sé más de Velvet. Te devuelvo lo tuyo, que soy alto pero honrado."
+     "t": "Ya no sé más de Txomin. Te devuelvo lo tuyo, que soy alto pero honrado."
     }
    ],
    "actions": [
@@ -2626,7 +2626,7 @@
     },
     {
      "s": "daniel",
-     "t": "Lukeng es paciente y calcula. Oier sube con cualquier cosa. Yo solo juego cuando las cuentas salen. Y Velvet... Velvet es Velvet."
+     "t": "Lukeng es paciente y calcula. Oier sube con cualquier cosa. Yo solo juego cuando las cuentas salen. Y Txomin... Txomin es Txomin."
     }
    ],
    "actions": [

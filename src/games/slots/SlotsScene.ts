@@ -1,3 +1,4 @@
+import type { PixelText } from '../../gfx/pixelFont';
 import Phaser from 'phaser';
 import { CasinoScene } from '../GameScene';
 import { STRIPS, CURSED_STRIPS, LINES, PAYLINES, JACKPOT_CONTRIBUTION, PAYTABLE, SCATTER_PAY, evaluate, spinGrid, type Grid, type Sym, type SpinResult } from './logic';
@@ -28,10 +29,10 @@ export class SlotsScene extends CasinoScene {
   private reelOffset: number[] = [];
   private reelSpinning: boolean[] = [];
   private lineGfx!: Phaser.GameObjects.Graphics;
-  private jackpotText!: Phaser.GameObjects.Text;
-  private betText!: Phaser.GameObjects.Text;
-  private winText!: Phaser.GameObjects.Text;
-  private freeText!: Phaser.GameObjects.Text;
+  private jackpotText!: PixelText;
+  private betText!: PixelText;
+  private winText!: PixelText;
+  private freeText!: PixelText;
   private spinBtn!: Btn;
   private betBtns: Btn[] = [];
 

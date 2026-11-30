@@ -1,7 +1,5 @@
 import Phaser from 'phaser';
 import { generateAll } from '../gfx';
-import { txt } from '../ui/widgets';
-import { PAL } from '../gfx/palette';
 
 interface Manifest {
   images?: Record<string, string>;
@@ -22,18 +20,10 @@ export class BootScene extends Phaser.Scene {
   }
 
   async create(): Promise<void> {
-    try {
-      await Promise.race([
-        Promise.all([document.fonts.load('8px "Press Start 2P"'), document.fonts.load('16px "Press Start 2P"')]),
-        new Promise((r) => setTimeout(r, 2500)),
-      ]);
-    } catch {
-      /* se usará monospace */
-    }
-    const loading = txt(this, 160, 90, 'CARGANDO...', { origin: [0.5, 0.5], color: PAL.pink });
+    // La fuente ya está cargada (main.ts espera a document.fonts antes de crear el juego).
     generateAll(this);
     await this.applyOverrides();
-    loading.destroy();
+    document.getElementById('loading')?.remove();
     this.scene.launch('UI');
     this.scene.start('Title');
   }

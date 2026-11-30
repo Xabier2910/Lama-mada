@@ -2,7 +2,7 @@
  * Checksum simple (FNV-1a 32 bits) con sal. No es seguridad real: solo sirve para
  * detectar que alguien ha editado el guardado a mano (p. ej. las fichas).
  */
-const SALT = 'lama-mada/1987/velvet';
+const SALT = 'lama-mada/1987/txomin';
 
 export function fnv1a(str: string): number {
   let h = 0x811c9dc5;

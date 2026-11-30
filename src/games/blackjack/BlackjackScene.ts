@@ -63,17 +63,17 @@ export class BlackjackScene extends CasinoScene {
       this.btns[key] = new Btn(this, x, 163, label, fn, { w, h: 14 });
     };
     // botones de apuesta
-    const bx = Math.max(this.tray.trayWidth + 10, 136);
-    B('deal', 'REPARTIR', bx, () => this.deal(), 62);
-    B('clear', 'BORRAR', bx + 64, () => this.clearBet(), 50);
-    B('rebet', 'REPETIR', bx + 116, () => this.rebet(), 60);
+    const bx = Math.max(this.tray.trayWidth + 8, 132);
+    B('deal', 'REPARTIR', bx, () => this.deal(), 68);
+    B('clear', 'BORRAR', bx + 70, () => this.clearBet(), 52);
+    B('rebet', 'REPETIR', bx + 124, () => this.rebet(), 60);
     // botones de juego
-    B('hit', 'PEDIR', 4, () => this.act('hit'), 54);
-    B('stand', 'PLANTARSE', 60, () => this.act('stand'), 78);
-    B('double', 'DOBLAR', 140, () => this.act('double'), 56);
-    B('split', 'DIVIDIR', 198, () => this.act('split'), 60);
-    B('insYes', 'SEGURO', 90, () => this.insurance(true), 64);
-    B('insNo', 'SIN SEGURO', 158, () => this.insurance(false), 80);
+    B('hit', 'PEDIR', 4, () => this.act('hit'), 48);
+    B('stand', 'PLANTARSE', 54, () => this.act('stand'), 78);
+    B('double', 'DOBLAR', 134, () => this.act('double'), 54);
+    B('split', 'DIVIDIR', 190, () => this.act('split'), 62);
+    B('insYes', 'SEGURO', 76, () => this.insurance(true), 58);
+    B('insNo', 'SIN SEGURO', 136, () => this.insurance(false), 86);
 
     const kb = { on: (ev: string, fn: () => void) => this.onKey(ev.replace('keydown-', ''), fn) };
     kb.on('keydown-SPACE', () => (this.phase === 'bet' || this.phase === 'result' ? this.deal() : this.act('stand')));

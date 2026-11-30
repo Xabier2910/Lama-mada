@@ -1,3 +1,4 @@
+import type { PixelText } from '../gfx/pixelFont';
 import Phaser from 'phaser';
 import { store } from '../core/store';
 import { lt } from '../core/i18n';
@@ -29,8 +30,8 @@ export class DialogScene extends Phaser.Scene {
   private queue: { s: string; page: string }[] = [];
   private current?: DialogDef;
   private currentId?: string;
-  private body!: Phaser.GameObjects.Text;
-  private nameText!: Phaser.GameObjects.Text;
+  private body!: PixelText;
+  private nameText!: PixelText;
   private nameBg!: Phaser.GameObjects.Graphics;
   private portrait!: Phaser.GameObjects.Image;
   private arrow!: Phaser.GameObjects.Image;
@@ -41,7 +42,7 @@ export class DialogScene extends Phaser.Scene {
   private choiceObjs: Phaser.GameObjects.GameObject[] = [];
   private choiceMenu?: Menu;
   private keyHandler!: (e: KeyboardEvent) => void;
-  private measure!: Phaser.GameObjects.Text;
+  private measure!: PixelText;
   private chain = 0;
 
   constructor() {

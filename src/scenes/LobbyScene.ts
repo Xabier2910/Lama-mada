@@ -1,3 +1,4 @@
+import type { PixelText } from '../gfx/pixelFont';
 import Phaser from 'phaser';
 import { store } from '../core/store';
 import { bus } from '../core/events';
@@ -51,7 +52,7 @@ export class LobbyScene extends Phaser.Scene {
   visLayer!: Phaser.Tilemaps.TilemapLayer;
   private prompt!: Phaser.GameObjects.Image;
   private busy = false;
-  private chipsText!: Phaser.GameObjects.Text;
+  private chipsText!: PixelText;
   private dark?: Phaser.GameObjects.RenderTexture;
   private lastPosSave = 0;
   private lastNews = 0;
@@ -512,7 +513,7 @@ export class LobbyScene extends Phaser.Scene {
     switch (it.type) {
       case 'game':
         if (it.game === 'holdem' && store.d.mode === 'story' && store.d.chapter <= 5) {
-          this.talkTo('velvet');
+          this.talkTo('txomin');
           break;
         }
         this.openGame(it.game, it.variant);
@@ -633,7 +634,7 @@ export class LobbyScene extends Phaser.Scene {
     looking: boolean;
     lookUntil: number;
     nextLook: number;
-    hud: Phaser.GameObjects.Text;
+    hud: PixelText;
     eye: Phaser.GameObjects.Image;
   };
 

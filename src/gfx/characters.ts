@@ -41,7 +41,7 @@ export const CHARS: CharSpec[] = [
   { key: 'crupier', ...base, hair: 'long', skin: 'skin1', hairC: 'darkBrown', hairHi: 'brown', shirt: 'redDark', accent: 'white', pants: 'night0', shoes: 'night0', extras: ['vest', 'bowtie'] },
   { key: 'barman', ...base, hair: 'slick', skin: 'skin3', hairC: 'night0', hairHi: 'night3', shirt: 'white', accent: 'red', pants: 'night0', shoes: 'night0', extras: ['bowtie'] },
   { key: 'detective', ...base, hair: 'hat', hat: 'cream', skin: 'skin2', hairC: 'darkBrown', shirt: 'orange', accent: 'cyan', pants: 'white', shoes: 'brown', extras: ['shades'] },
-  { key: 'velvet', ...base, hair: 'slick', skin: 'skin1', hairC: 'grey1', hairHi: 'white', shirt: 'purple', accent: 'gold', pants: 'purple', shoes: 'night0', extras: ['tie'] },
+  { key: 'txomin', ...base, hair: 'slick', skin: 'skin1', hairC: 'grey1', hairHi: 'white', shirt: 'purple', accent: 'gold', pants: 'purple', shoes: 'night0', extras: ['tie'] },
   { key: 'lefty', ...base, hair: 'short', skin: 'skin1', hairC: 'red', hairHi: 'orange', shirt: 'grey2', accent: 'white', pants: 'grey3', shoes: 'night0', extras: ['tie'] },
   { key: 'cashier', ...base, hair: 'bun', skin: 'skin2', hairC: 'gold', hairHi: 'cream', shirt: 'teal', accent: 'white', pants: 'night1', shoes: 'night0' },
   { key: 'doorman', ...base, hair: 'cap', hat: 'night0', skin: 'skin3', hairC: 'night0', shirt: 'night1', accent: 'gold', pants: 'night0', shoes: 'night0', extras: ['shades'] },
@@ -589,13 +589,13 @@ function drawPortrait(ctx: CanvasRenderingContext2D, s: CharSpec, ox: number): v
     rect(ctx, cx - 1, ey + 6, 3, 1, 'skin3');
     dot(ctx, cx + 2, ey + 5, 'skin3');
   } else {
-    rect(ctx, cx - 2, ey + 5, 4, 1, s.key === 'velvet' ? 'redDark' : 'skin3');
+    rect(ctx, cx - 2, ey + 5, 4, 1, s.key === 'txomin' ? 'redDark' : 'skin3');
   }
   if (ex.includes('beard')) {
     ellipse(ctx, cx, cy + ry - 2, rx - 1, 4, s.hairC);
     rect(ctx, cx - 2, ey + 4, 4, 1, 'night0');
   }
-  if (s.key === 'velvet') {
+  if (s.key === 'txomin') {
     rect(ctx, cx - 4, ey + 4, 3, 1, s.hairC);
     rect(ctx, cx + 1, ey + 4, 3, 1, s.hairC);
   }
@@ -617,7 +617,7 @@ export function generatePortraits(scene: Phaser.Scene): void {
   for (const s of CHARS) {
     makeTexture(scene, `portrait-${s.key}`, 32, 32, (ctx) => drawPortrait(ctx, s, 0));
   }
-  // "Sr. Velvet" en sombra (antes de revelarse)
+  // "Txomin" en sombra (antes de revelarse)
   makeTexture(scene, 'portrait-shadow', 32, 32, (ctx) => {
     dither(ctx, 0, 0, 32, 32, 'night0', 'night1', 0.4);
     ellipse(ctx, 16, 15, 7, 8, 'black');

@@ -57,9 +57,9 @@ export class BaccaratScene extends CasinoScene {
     }
     const tray = new ChipTray(this, 4, 160, (v) => (this.chip = v));
     const bx = Math.max(tray.trayWidth + 8, 132);
-    this.btns.deal = new Btn(this, bx, 162, 'REPARTIR', () => this.deal(), { w: 66, h: 14, style: 'neon' });
-    this.btns.clear = new Btn(this, bx + 68, 162, 'BORRAR', () => this.clear(), { w: 52, h: 14 });
-    this.btns.rebet = new Btn(this, bx + 122, 162, 'REPETIR', () => this.rebet(), { w: 60, h: 14 });
+    this.btns.deal = new Btn(this, bx, 162, 'REPARTIR', () => this.deal(), { w: 68, h: 14, style: 'neon' });
+    this.btns.clear = new Btn(this, bx + 70, 162, 'BORRAR', () => this.clear(), { w: 52, h: 14 });
+    this.btns.rebet = new Btn(this, bx + 124, 162, 'REPETIR', () => this.rebet(), { w: 60, h: 14 });
     this.onKey('SPACE', () => this.deal());
     this.onKey('ENTER', () => this.deal());
     this.onKey('R', () => this.rebet());
@@ -67,7 +67,7 @@ export class BaccaratScene extends CasinoScene {
     this.setMsg('Apuesta a Jugador, Banca o Empate.', PAL.white, 138);
     this.tutTargets = {
       banker: () => ({ x: 256, y: 92 }),
-      deal: () => ({ x: bx + 33, y: 162 }),
+      deal: () => ({ x: bx + 34, y: 162 }),
     };
     this.maybeTutorial();
   }

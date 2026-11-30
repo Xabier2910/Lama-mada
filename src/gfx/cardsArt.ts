@@ -107,6 +107,48 @@ export function generateCardsArt(scene: Phaser.Scene): void {
     });
   }
 
+  // ---------- símbolos de tragaperras (16x16) ----------
+  const SYM: Record<string, { rows: string[]; map: Record<string, PalName> }> = {
+    C: {
+      rows: ['.......gg.......', '......gg........', '.....g..g.......', '....g....g......', '...g......g.....', '..rrr....rrr....', '.rrrrr..rrrrr...', '.rwrrr..rwrrr...', '.rrrrr..rrrrr...', '..rrr....rrr....'],
+      map: { g: 'felt', r: 'red', w: 'white' },
+    },
+    L: {
+      rows: ['......yy........', '...yyyyyyyy.....', '..yyyyyyyyyy....', '.ywyyyyyyyyyy...', 'yyyyyyyyyyyyyy..', 'yyyyyyyyyyyyyy..', '.yyyyyyyyyyyy...', '..yyyyyyyyyy....', '...yyyyyyyy.....', '......yy........'],
+      map: { y: 'gold', w: 'cream' },
+    },
+    B: {
+      rows: ['.......gg.......', '......gyyg......', '.....gyyyyg.....', '....gywyyyyg....', '....gywyyyyg....', '...gyyyyyyyyg...', '...gyyyyyyyyg...', '..gyyyyyyyyyyg..', '..gggggggggggg..', '.......gg.......'],
+      map: { g: 'goldDark', y: 'gold', w: 'cream' },
+    },
+    R: {
+      rows: ['kkkkkkkkkkkkkkkk', 'kwwwwwwwwwwwwwwk', 'kwkkwkwwkwkkwwwk', 'kwkwkwkkwkwkwkwk', 'kwkkwkkkkwkkwwwk', 'kwkwkwkkwkwkwkwk', 'kwkkwkwwkwkwkwwk', 'kwwwwwwwwwwwwwwk', 'kkkkkkkkkkkkkkkk'],
+      map: { k: 'night0', w: 'red' },
+    },
+    D: {
+      rows: ['...cccccccc.....', '..cwcccccccc....', '.cwccccccccc....', 'ccccccccccccc...', '.ccccccccccc....', '..ccccccccc.....', '...ccccccc......', '....ccccc.......', '.....ccc........', '......c.........'],
+      map: { c: 'cyan', w: 'white' },
+    },
+    '7': {
+      rows: ['.rrrrrrrrrrr....', '.rrrrrrrrrrr....', '.........rrr....', '........rrr.....', '.......rrr......', '......rrr.......', '.....rrr........', '.....rrr........', '....rrr.........', '....rrr.........'],
+      map: { r: 'red' },
+    },
+    W: {
+      rows: ['.......p........', '......ppp.......', '......pwp.......', 'ppppppppppppp...', '.ppppwpppppp....', '..ppppppppp.....', '...ppppppp......', '..ppp...ppp.....', '.pp.......pp....', 'p...........p...'],
+      map: { p: 'pink', w: 'white' },
+    },
+    $: {
+      rows: ['....yyyyy.......', '..yyyyyyyyy.....', '.yyykkkkkyyy....', '.yykyyyyyyyy....', 'yyykkkkkyyyyy...', 'yyyyyyyykyyyy...', '.yykkkkkyyyy....', '.yyyyyyyyyyy....', '..yyyyyyyyy.....', '....yyyyy.......'],
+      map: { y: 'gold', k: 'goldDark' },
+    },
+  };
+  for (const [k, v] of Object.entries(SYM)) {
+    makeTexture(scene, `sym-${k}`, 16, 16, (ctx) => {
+      const w = Math.max(...v.rows.map((r) => r.replace(/\.+$/, '').length));
+      pix(ctx, v.rows, v.map, Math.floor((16 - w) / 2), Math.floor((16 - v.rows.length) / 2));
+    });
+  }
+
   // ---------- fondos de mesa ----------
   const bg = (key: string, a: PalName, b: PalName, rim: PalName) =>
     makeTexture(scene, key, 320, 180, (ctx) => {

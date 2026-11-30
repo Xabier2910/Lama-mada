@@ -42,6 +42,16 @@ const ROWS: Row[] = [
   },
   { label: 'Joystick táctil', key: 'joystick', values: [{ v: false, label: 'NO' }, { v: true, label: 'SÍ' }] },
   {
+    label: 'Velocidad del tiempo',
+    key: 'timeSpeed',
+    values: [
+      { v: 'slow', label: 'LENTA' },
+      { v: 'normal', label: 'NORMAL' },
+      { v: 'fast', label: 'RÁPIDA' },
+    ],
+  },
+  { label: 'Modo relajado (4:00)', key: 'relaxed', values: [{ v: false, label: 'NO' }, { v: true, label: 'SÍ' }] },
+  {
     label: 'Límite de pérdidas',
     key: 'lossLimit',
     values: [0, 1000, 5000, 10000, 25000, 50000].map((v) => ({ v, label: v ? String(v) : 'SIN' })),
@@ -53,7 +63,7 @@ const ROWS: Row[] = [
   },
 ];
 
-/** Ajustes: volumen, texto, CRT, pistas, idioma y juego responsable. */
+/** Ajustes: volumen, texto, CRT, pistas, idioma, movimiento, reloj del juego y juego responsable. */
 export class SettingsScene extends Phaser.Scene {
   private from = 'Title';
   private valueTexts: PixelText[] = [];
@@ -71,11 +81,11 @@ export class SettingsScene extends Phaser.Scene {
     txt(this, 160, 10, 'AJUSTES', { origin: [0.5, 0], color: PAL.pink });
     const btns: Btn[] = [];
     ROWS.forEach((r, i) => {
-      const y = 22 + i * 13;
+      const y = 20 + i * 11;
       txt(this, 14, y + 2, r.label, { color: PAL.white });
-      const left = new Btn(this, 196, y, '<', () => this.cycle(i, -1), { w: 14, h: 12 });
+      const left = new Btn(this, 196, y, '<', () => this.cycle(i, -1), { w: 14, h: 11 });
       const vt = txt(this, 252, y + 2, '', { origin: [0.5, 0], color: PAL.gold });
-      const right = new Btn(this, 294, y, '>', () => this.cycle(i, 1), { w: 14, h: 12 });
+      const right = new Btn(this, 294, y, '>', () => this.cycle(i, 1), { w: 14, h: 11 });
       this.valueTexts.push(vt);
       btns.push(right);
       void left;

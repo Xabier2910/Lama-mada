@@ -1,3 +1,4 @@
+import { inWindow } from '../core/time';
 import type { SaveData } from '../core/state';
 import type { LText } from '../core/i18n';
 
@@ -20,6 +21,8 @@ export interface Cond {
   seen?: string;
   notSeen?: string;
   any?: Cond[];
+  /** Franja horaria del reloj del juego ["HH:MM", "HH:MM"]. */
+  hours?: [string, string];
 }
 
 export type Action =
@@ -103,6 +106,7 @@ export function checkCond(c: Cond | undefined, d: SaveData): boolean {
   if (c.notCollectible && d.collectibles.includes(c.notCollectible)) return false;
   if (c.seen && !d.flags[seenFlag(c.seen)]) return false;
   if (c.notSeen && d.flags[seenFlag(c.notSeen)]) return false;
+  if (c.hours && d.time && !inWindow(d.time.minute, c.hours[0], c.hours[1])) return false;
   return true;
 }
 

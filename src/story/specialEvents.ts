@@ -9,6 +9,8 @@ import { BETO, borrow, pay, debt, dueDay, gameDay, minutesLeft, overdue, accrue,
 import { duelDraw } from '../games/minigames/ibonardoLogic';
 import { Shoe, rankLabel } from '../games/cards';
 import { formatChips } from '../core/state';
+import { formatSpan } from '../core/time';
+import { pickFrom, lineOf, yamuTic, heardYamu, yamuContext } from './regulars';
 
 /** Líneas de un diálogo de dialogs.json con {tokens} rellenados (los textos siguen en el JSON). */
 export function tpl(id: string, tokens: Record<string, string | number>): DialogLine[] {
@@ -23,7 +25,7 @@ export function tpl(id: string, tokens: Record<string, string | number>): Dialog
 
 function betoTokens(): Record<string, string | number> {
   const d = store.d;
-  return { debt: formatChips(debt(d)), due: dueDay(d), day: gameDay(d), mins: minutesLeft(d) };
+  return { debt: formatChips(debt(d)), due: dueDay(d), day: gameDay(d), left: formatSpan(minutesLeft(d)) };
 }
 
 const ROOM_NAMES: Record<string, string> = {
@@ -173,6 +175,26 @@ export function resolveEvent(name: string): EventResult {
       bus.emit('sfx', 'lose');
       store.requestSave('beto');
       return { lines: tpl('beto_cards_lose', tk) };
+    }
+    case 'gilli_chat':
+      return { dialog: pickFrom('gilli_chat') };
+    case 'gilli_why':
+      // nunca lo explica
+      return { dialog: pickFrom('gilli_why') };
+    case 'yamu_cal':
+    case 'yamu_talk': {
+      const lines: DialogLine[] = [];
+      if (name === 'yamu_talk') lines.push(lineOf(pickFrom('yamu_chat')));
+      // tic 1 (a menudo): calorías de cualquier cosa; tic 2 (raro): la policía en su casa
+      const often = name === 'yamu_cal' || rng.next() < 0.6;
+      if (often || rng.next() < 0.1) {
+        const tic = yamuTic(() => rng.next(), name === 'yamu_cal' ? 0.05 : 0.1);
+        heardYamu(tic);
+        lines.push(lineOf(tic.id));
+        if (tic.kind === 'police' && yamuContext.cristinaNear) lines.push(lineOf('yamu_cristina_look'));
+        if (tic.kind === 'police') lines.push({ s: 'yamu', t: name === 'yamu_cal' ? 'Bueno. ¿De qué querías saber las calorías?' : 'En fin. ¿Qué tal tú?' });
+      }
+      return { lines };
     }
     case 'lukeng_reach': {
       const got = ['c03', 'c07'].filter((id) => d.flags[`high_seen:${id}`] && !d.collectibles.includes(id));

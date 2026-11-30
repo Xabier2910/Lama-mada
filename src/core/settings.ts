@@ -19,6 +19,10 @@ export interface Settings {
   moveSpeed: 'slow' | 'normal' | 'fast';
   /** Joystick virtual en pantallas táctiles (si no, se toca el suelo para andar). */
   joystick: boolean;
+  /** Velocidad del reloj del juego. */
+  timeSpeed: 'slow' | 'normal' | 'fast';
+  /** Modo relajado: a las 4:00 empieza otro día sin desmayo ni penalización. */
+  relaxed: boolean;
 }
 
 const KEY = 'lama-mada:settings';
@@ -34,6 +38,8 @@ export const DEFAULT_SETTINGS: Settings = {
   hints: true,
   moveSpeed: 'normal',
   joystick: false,
+  timeSpeed: 'normal',
+  relaxed: false,
 };
 
 function load(): Settings {

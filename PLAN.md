@@ -85,6 +85,22 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 - Botón "?" / tecla H en cada mesa: ventana de ayuda (Cómo jugar, Apuestas con dibujo, Pagos, Consejos de Daniel).
 - Pistas contextuales opcionales (Ajustes) y tutoriales re-visitables desde el diario.
 
+## Horario y días, Gilliguayo y Yamu (v0.7)
+
+- Reloj del juego (lógica pura en src/core/time.ts, en marcha en src/core/clock.ts, config en src/data/time.json):
+  días de 7:00 a 4:00, 1 min de juego = 1 s real, minutos por ronda en las mesas. El reloj se para en menús, diálogos
+  importantes, tutoriales y escenas. Guardado v4 (`time`), con migración desde v3 que conserva los días de Beto.
+- src/scenes/lobby/DayCycle.ts: luz y neones según la hora, música por franja, NPCs que entran y salen según
+  src/data/schedules.json, salas con horario, aviso a las 3:30, desmayo a las 4:00 (−5 %), dormir en la salida y
+  resumen del día (DaySummaryScene). En las mesas lo gestiona UIScene (reloj en la cabecera, 19:00 y 4:00).
+- Gilliguayo: va de mesa en mesa hasta las 19:00; a esa hora, primer plano dramático, retrato serio, música baja, frase
+  cortante (gilli_leave_N) y se va. Si hablas con él, corta la conversación. Nunca explica por qué.
+- Yamu: tics al azar en bocadillo (yamu_cal_N, a menudo) y la policía en su casa (yamu_police_N, raro); Cristina le mira
+  de reojo si está cerca. Logros: Son las siete, Puntual como un reloj, Contador oficial, Todo bien en casa.
+- Pendiente: aspecto definitivo de Gilliguayo y Yamu (ahora llevan uno ochentero neutro provisional), la Fiebre (el
+  resumen del día muestra "—"), la tienda (sus ofertas diarias usarán los días de juego) y una suite donde dormir
+  (de momento se duerme saliendo por la puerta de la entrada).
+
 ## Nombres de los NPCs (v0.6)
 
 Graciela (caja), Iván (portero, tutorial inicial), Don Pollo (el viejo de Lucky Lucy), Amaia (crupier del blackjack),

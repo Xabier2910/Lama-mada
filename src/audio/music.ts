@@ -1,11 +1,12 @@
 import { audio, noteFreq } from './engine';
+import { settings } from '../core/settings';
 
 /**
  * Música chiptune generada con Web Audio: un secuenciador de 16 pasos por compás con
  * bajo (triangular), arpegio (cuadrada), melodía (cuadrada) y batería de ruido.
  * Todas las piezas se construyen a partir de progresiones de acordes (sin archivos ni samples).
  */
-export type TrackName = 'title' | 'lobby' | 'tables' | 'bar' | 'basement' | 'vip' | 'tension' | 'ending' | 'sad';
+export type TrackName = 'title' | 'lobby' | 'tables' | 'bar' | 'basement' | 'vip' | 'tension' | 'ending' | 'sad' | 'day' | 'latenight';
 
 interface Track {
   bpm: number;
@@ -119,6 +120,25 @@ const TRACKS: Record<TrackName, Track> = {
     STYLES.synth,
     'E5 . . . D5 . C5 . G4 . . . C5 . . . D5 . . . B4 . . . G4 . . . - . . . C5 . . . E5 . . . A5 . . . G5 . E5 . F5 . . . E5 . . . C5 . . . - . . .',
   ),
+  // De día (7:00-18:00): lounge suave y luminoso.
+  day: build(
+    88,
+    [C('F2 A3 C4 E4'), C('D2 F3 A3 C4'), C('G2 B3 D4 F4'), C('C2 E3 G3 B3')],
+    STYLES.walk,
+    'A4 . . . C5 . . . E5 . . . C5 . . . F4 . . . A4 . . . C5 . . . A4 . . . B4 . . . D5 . . . F5 . . . D5 . . . E5 . . . C5 . . . G4 . . . - . . .',
+    0.025,
+    0.035,
+    0.1,
+  ),
+  // De madrugada (2:00-4:00): lento, con eco de neón cansado.
+  latenight: build(
+    64,
+    [C('D2 F3 A3 C4'), C('Bb1 F3 A3 D4'), C('G1 F3 Bb3 D4'), C('A1 E3 G3 C#4')],
+    STYLES.slow,
+    'A4 . . . . . . . F4 . . . D4 . . . D5 . . . . . . . C5 . . . A4 . . . Bb4 . . . . . . . A4 . . . F4 . . . E4 . . . . . . . - . . . . . . .',
+    0.025,
+    0.035,
+  ),
   sad: build(
     70,
     [C('A1 E3 A3 C4'), C('F1 F3 A3 C4'), C('D2 F3 A3 D4'), C('E2 E3 G#3 B3')],
@@ -176,6 +196,21 @@ export function playMusic(name: TrackName | null): void {
   step = 0;
   nextTime = 0;
   if (!timer && typeof window !== 'undefined') timer = setInterval(tick, 30);
+}
+
+/** Baja la música un rato (momentos dramáticos). */
+export function duckMusic(on: boolean): void {
+  const ctx = audio.ctx;
+  if (!ctx || !audio.ready) return;
+  const g = audio.music.gain;
+  const base = g.value > 0 ? g.value : 0;
+  g.cancelScheduledValues(ctx.currentTime);
+  g.setValueAtTime(base, ctx.currentTime);
+  g.linearRampToValueAtTime(on ? base * 0.15 : musicBase(), ctx.currentTime + (on ? 0.4 : 1.2));
+}
+
+function musicBase(): number {
+  return settings.musicVolume * 0.5;
 }
 
 export function currentTrack(): TrackName | null {

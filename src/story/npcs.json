@@ -1,5 +1,5 @@
 {
-  "_info": "Dónde aparece cada NPC. Se usa el primer 'spot' cuyo 'when' se cumple. x/y en tiles. behavior: static | wander | doorwalk. area: [x1,y1,x2,y2] para wander. hop: va de punto en punto ('points') y se queda mirando la máquina. 'sprite' en un spot sustituye al sprite por defecto. 'label': nombre que aparece sobre la cabeza al tocarlo (los de relleno no tienen).",
+  "_info": "Dónde aparece cada NPC. Se usa el primer 'spot' cuyo 'when' se cumple. x/y en tiles. behavior: static | wander | doorwalk. area: [x1,y1,x2,y2] para wander. hop: va de punto en punto ('points') y se queda mirando la máquina. 'sprite' en un spot sustituye al sprite por defecto. 'label': nombre que aparece sobre la cabeza al tocarlo (los de relleno no tienen). Los horarios (a qué hora está cada uno y en qué sala) están en src/data/schedules.json.",
   "npcs": [
     {
       "id": "cashier",
@@ -445,6 +445,164 @@
           "x": 26,
           "y": 10,
           "facing": "left"
+        }
+      ]
+    },
+    {
+      "id": "gilliguayo",
+      "sprite": "gilliguayo",
+      "label": "Gilliguayo",
+      "spots": [
+        {
+          "room": "bar",
+          "x": 12,
+          "y": 5,
+          "behavior": "hop",
+          "points": [
+            [
+              12,
+              5
+            ],
+            [
+              18,
+              5
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              10,
+              8
+            ]
+          ]
+        },
+        {
+          "room": "tables",
+          "x": 8,
+          "y": 7,
+          "behavior": "hop",
+          "points": [
+            [
+              8,
+              7
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              14,
+              7
+            ],
+            [
+              21,
+              7
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              13,
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yamu",
+      "sprite": "yamu",
+      "label": "Yamu",
+      "spots": [
+        {
+          "room": "slots",
+          "x": 22,
+          "y": 4,
+          "facing": "down"
+        },
+        {
+          "room": "bar",
+          "x": 12,
+          "y": 8,
+          "facing": "down"
+        }
+      ]
+    },
+    {
+      "id": "patron4",
+      "sprite": "patron4",
+      "spots": [
+        {
+          "room": "slots",
+          "x": 5,
+          "y": 8,
+          "behavior": "wander",
+          "area": [
+            2,
+            8,
+            20,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patron5",
+      "sprite": "patron5",
+      "spots": [
+        {
+          "room": "tables",
+          "x": 10,
+          "y": 3,
+          "behavior": "wander",
+          "area": [
+            8,
+            2,
+            20,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patron6",
+      "sprite": "patron6",
+      "spots": [
+        {
+          "room": "bar",
+          "x": 16,
+          "y": 8,
+          "behavior": "wander",
+          "area": [
+            12,
+            7,
+            20,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patron7",
+      "sprite": "patron7",
+      "spots": [
+        {
+          "room": "entrance",
+          "x": 14,
+          "y": 6,
+          "behavior": "wander",
+          "area": [
+            12,
+            3,
+            18,
+            9
+          ]
         }
       ]
     }

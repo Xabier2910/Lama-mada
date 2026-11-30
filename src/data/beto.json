@@ -1,6 +1,5 @@
 {
-  "_info": "Préstamos de Beto. Un día de juego dura 'dayMinutes' minutos de partida. La deuda crece 'dailyInterest' cada día (interés compuesto) y vence 'termDays' días después del primer préstamo. Si vence, su guardaespaldas te visita una vez por día: se queda un objeto del inventario o, si no llevas nada, te cierra una sala hasta que pagues.",
-  "dayMinutes": 10,
+  "_info": "Préstamos de Beto. Los días son los del reloj del juego (src/data/time.json: de 7:00 a 4:00). La deuda crece 'dailyInterest' cada día (interés compuesto) y vence 'termDays' días después del primer préstamo. Si vence, su guardaespaldas te visita una vez por día: se queda un objeto del inventario o, si no llevas nada, te cierra una sala hasta que pagues.",
   "dailyInterest": 0.15,
   "termDays": 3,
   "loanOptions": [500, 2000, 10000],

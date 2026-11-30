@@ -1,0 +1,60 @@
+{
+  "_info": "Rutinas de los NPCs. Para cada NPC, sus turnos: 'from'/'to' en HH:MM (las horas de madrugada, antes de las 7:00, son del mismo día de juego) y, opcionalmente, 'room' (solo vale el sitio de npcs.json de esa sala). Si no hay ningún turno que cuadre con la hora, el NPC no está. Cuando empieza o acaba un turno con el jugador en la sala, el NPC entra o sale andando por la puerta. 'rooms': horario de apertura de salas (fuera de horario la puerta está cerrada). 'notes': explicación para quien edite el archivo.",
+  "npcs": {
+    "cashier": [{ "from": "07:00", "to": "04:00" }],
+    "doorman": [{ "from": "07:00", "to": "04:00" }],
+    "oldman": [{ "from": "08:00", "to": "02:00" }],
+    "daniel": [
+      { "from": "07:00", "to": "04:00", "room": "vip" },
+      { "from": "10:00", "to": "23:00", "room": "slots" }
+    ],
+    "ibonardo": [
+      { "from": "07:00", "to": "04:00", "room": "vip" },
+      { "from": "09:00", "to": "04:00" }
+    ],
+    "crupier": [{ "from": "12:00", "to": "04:00" }],
+    "croupier2": [{ "from": "12:00", "to": "04:00" }],
+    "lefty": [{ "from": "18:00", "to": "04:00" }],
+    "barman": [{ "from": "07:00", "to": "04:00" }],
+    "lukeng": [
+      { "from": "07:00", "to": "04:00", "room": "vip" },
+      { "from": "16:00", "to": "04:00", "room": "bar" }
+    ],
+    "oier": [
+      { "from": "07:00", "to": "04:00", "room": "vip" },
+      { "from": "13:00", "to": "02:00", "room": "bar" }
+    ],
+    "detective": [
+      { "from": "10:00", "to": "22:00", "room": "entrance" },
+      { "from": "18:00", "to": "04:00", "room": "bar" },
+      { "from": "21:00", "to": "04:00", "room": "basement" }
+    ],
+    "txomin": [{ "from": "07:00", "to": "04:00" }],
+    "beto": [{ "from": "22:00", "to": "04:00" }],
+    "beto_guard": [{ "from": "22:00", "to": "04:00" }],
+    "gilliguayo": [
+      { "from": "12:00", "to": "15:00", "room": "bar" },
+      { "from": "15:00", "to": "19:00", "room": "tables" }
+    ],
+    "yamu": [
+      { "from": "11:00", "to": "17:00", "room": "slots" },
+      { "from": "17:00", "to": "03:00", "room": "bar" }
+    ],
+    "patron0": [{ "from": "09:00", "to": "04:00" }],
+    "patron1": [{ "from": "14:00", "to": "04:00" }],
+    "patron2": [{ "from": "12:00", "to": "03:00" }],
+    "patron3": [{ "from": "07:00", "to": "23:00" }],
+    "patron4": [{ "from": "21:00", "to": "04:00" }],
+    "patron5": [{ "from": "21:00", "to": "04:00" }],
+    "patron6": [{ "from": "22:00", "to": "04:00" }],
+    "patron7": [{ "from": "20:00", "to": "03:00" }]
+  },
+  "rooms": {
+    "basement": { "from": "20:00", "to": "04:00", "msg": "El sótano solo abre de noche: de 20:00 a 4:00." }
+  },
+  "notes": {
+    "beto": "El reservado de Beto (y su guardaespaldas) solo funciona de 22:00 a 4:00.",
+    "gilliguayo": "A las 19:00 en punto se pone serio y se marcha, esté donde esté. No vuelve hasta el día siguiente.",
+    "patron4-7": "Clientes extra de noche: el casino se llena a partir de las 20:00-22:00."
+  }
+}

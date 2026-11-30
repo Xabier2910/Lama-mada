@@ -71,8 +71,23 @@ En las mesas: blackjack (P pedir, S plantarse, D doblar, V dividir), Hold'em (F 
 - **NPCs especiales**: Lukeng (informante, cara o cruz / mayor-menor), Oier (duelo de dados), Daniel (tutoriales y arcade),
   con medidor de amistad y bonus del 10 % al máximo. E **Ibonardo**, el autoproclamado rey del casino: préstamos que
   nunca vuelven, un "sistema infalible", el minijuego "Doble o nada" y la misión "Rescatar a Ibonardo".
+- **Gilliguayo** (charlatán que va de mesa en mesa) y **Yamu** (siempre tranquilo, cuenta las calorías de cualquier cosa
+  y, muy de vez en cuando, comenta que la policía está en su casa). Gilliguayo se marcha todos los días a las 19:00 en punto.
 - **Tutoriales**: la primera vez en cada juego Daniel lo explica y ofrece una ronda de práctica con fichas de mentira.
 - **Modo libre**: todas las salas abiertas, sin historia, con recarga diaria gratuita en la caja.
+
+## Horario y días
+
+- Reloj siempre visible (`LUN · DÍA 3 · 21:45`). Cada día va de 7:00 a 4:00; 1 minuto de juego = 1 segundo real
+  (un día dura unos 21 minutos). En las mesas el tiempo avanza por ronda (+1 a +4 min según el juego).
+- El reloj se para en menús, diálogos importantes, tutoriales y pantallas de ayuda.
+- De día hay más luz; al atardecer se encienden los neones y de madrugada todo se oscurece. La música cambia según la franja
+  y por la noche hay más clientes. Cada NPC tiene su rutina (llega y se va andando por la puerta). El reservado de Beto
+  abre de 22:00 a 4:00 y el sótano de 20:00 a 4:00.
+- A las 3:30 se te cierran los ojos; si a las 4:00 no te has ido a dormir (por la salida de la entrada), te desmayas y
+  despiertas a las 7:00 en la entrada con un 5 % menos de fichas. Al dormir sale el resumen del día y se guarda la partida.
+- Los días de juego sustituyen a los reales: recarga gratis del modo libre e intereses y plazos de Beto.
+- Ajustes: velocidad del tiempo (lenta, normal, rápida) y "Modo relajado" (a las 4:00 empieza otro día sin desmayo).
 
 ## Autoguardado
 
@@ -89,6 +104,8 @@ Todo el contenido editable está en `src/story/`:
 | `chapters.json` | Requisitos de cada capítulo y reglas (préstamo, entrada VIP, final malo) |
 | `dialogs.json` | Diálogos, opciones de respuesta y qué dice cada NPC según el estado |
 | `npcs.json` | Dónde aparece cada NPC y cómo se mueve |
+| `../data/schedules.json` | Horarios de cada NPC (a qué hora está y en qué sala) y de las salas |
+| `../data/time.json` | Reloj: inicio y fin del día, velocidad, minutos por ronda en cada juego, penalización |
 | `collectibles.json` | Coleccionables y entradas del diario |
 | `quests.json` | Misiones secundarias y sus pasos |
 | `tutorials.json` | Tutoriales de Daniel, práctica guiada, ayuda en 4 pestañas y pistas |

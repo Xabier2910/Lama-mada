@@ -239,6 +239,46 @@
       "desc": "Pierde contra Txomin.",
       "special": "ending",
       "ending": "bad"
+    },
+    {
+      "id": "gilli_seven",
+      "name": "Son las siete",
+      "desc": "Ve a Gilliguayo marcharse a las 19:00 por primera vez.",
+      "when": {
+        "counterMin": {
+          "gilli_seen": 1
+        }
+      }
+    },
+    {
+      "id": "gilli_clock",
+      "name": "Puntual como un reloj",
+      "desc": "Ve a Gilliguayo marcharse 7 días seguidos.",
+      "when": {
+        "counterMin": {
+          "gilli_streak_max": 7
+        }
+      }
+    },
+    {
+      "id": "yamu_counter",
+      "name": "Contador oficial",
+      "desc": "Oye a Yamu contar las calorías de 20 cosas distintas.",
+      "when": {
+        "counterMin": {
+          "yamu_cal_distinct": 20
+        }
+      }
+    },
+    {
+      "id": "yamu_home",
+      "name": "Todo bien en casa",
+      "desc": "Oye a Yamu decir que la policía está en su casa 3 veces.",
+      "when": {
+        "counterMin": {
+          "yamu_police": 3
+        }
+      }
     }
   ]
 }

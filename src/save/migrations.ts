@@ -1,4 +1,5 @@
-import { SAVE_VERSION, JACKPOT_SEED } from '../core/state';
+import { SAVE_VERSION, JACKPOT_SEED, dayTotals, type SaveData } from '../core/state';
+import { newClock } from '../core/time';
 import { defaultAppearance } from '../core/appearance';
 
 /**
@@ -33,6 +34,14 @@ MIGRATIONS[2] = (d) => ({
   flags: { ...(d.flags ?? {}), creator_done: true, tutorial_done: true },
   version: 3,
 });
+
+// v3 -> v4: aparece el reloj del juego (días de 7:00 a 4:00). Antes, los "días" de Beto se contaban
+// por tiempo jugado (10 min = 1 día): se conserva ese número de día para que sus plazos sigan cuadrando.
+MIGRATIONS[3] = (d) => {
+  const oldDay = Math.floor((d.playTimeMs ?? 0) / 600_000) + 1;
+  const totals = dayTotals({ chips: d.chips ?? 0, stats: d.stats ?? {}, quests: d.quests ?? {} } as Pick<SaveData, 'chips' | 'stats' | 'quests'>);
+  return { ...d, time: d.time ?? newClock(totals, oldDay), version: 4 };
+};
 
 export function migrate(raw: Raw): Raw {
   let d = { ...raw };

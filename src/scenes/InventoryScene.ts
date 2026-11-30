@@ -5,6 +5,7 @@ import { txt, mini, Btn, Menu, drawPanel, blocker } from '../ui/widgets';
 import { PAL } from '../gfx/palette';
 import { sfx } from '../audio/sfx';
 import { debt, dueDay, gameDay, minutesLeft, overdue, accrue } from '../story/beto';
+import { formatSpan } from '../core/time';
 
 interface Item {
   icon: string;
@@ -60,7 +61,7 @@ export class InventoryScene extends Phaser.Scene {
         135,
         late
           ? `VENCIO EL DIA ${dueDay(store.d)} (HOY ES EL DIA ${gameDay(store.d)}). SU GUARDAESPALDAS TE BUSCA.`
-          : `VENCE EL DIA ${dueDay(store.d)} · HOY ES EL DIA ${gameDay(store.d)} · QUEDAN ${minutesLeft(store.d)} MIN DE JUEGO`,
+          : `VENCE EL DIA ${dueDay(store.d)} · HOY ES EL DIA ${gameDay(store.d)} · QUEDAN ${formatSpan(minutesLeft(store.d)).toUpperCase()}`,
         late ? 'red' : 'gold',
       );
       if (seized) mini(this, 40, 143, `${seized} OBJETO(S) EN DEPOSITO CON BETO`, 'pink');

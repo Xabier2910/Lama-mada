@@ -9,8 +9,9 @@ import { sfx } from '../audio/sfx';
 import { setTouchMode } from '../ui/touch';
 import { toast } from './UIScene';
 
-export function todayKey(d = new Date()): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+/** La recarga gratis del modo libre va por días de juego (del reloj), no por días reales. */
+export function todayKey(): string {
+  return `day:${store.d.time.day}`;
 }
 
 /** Caja: ver tu "rack" de fichas, elegir con qué fichas apostar y recarga diaria (modo libre). */
@@ -99,7 +100,7 @@ export class CashierScene extends Phaser.Scene {
     d.lastDailyRefill = todayKey();
     store.addChips(DAILY_REFILL, 'refill');
     sfx('coin');
-    toast(`+${formatChips(DAILY_REFILL)} fichas. ¡Vuelve mañana!`, PAL.gold);
+    toast(`+${formatChips(DAILY_REFILL)} fichas. Mañana (día de juego) hay otra.`, PAL.gold);
     store.requestSave('refill');
     b.setDisabled(true);
     this.scene.restart({ room: this.room });

@@ -1,13 +1,13 @@
 import type { SaveData } from '../core/state';
 import cfg from '../data/beto.json';
+import { minutesUntilEndOf } from '../core/time';
 
 /**
  * Beto, el prestamista del reservado del bar. Lógica pura sobre la partida:
- * préstamos con interés compuesto por día de juego, fecha límite, y la "visita"
+ * préstamos con interés compuesto por día de juego (del reloj del juego), fecha límite, y la "visita"
  * de su guardaespaldas si no pagas (embargo de un objeto o una sala cerrada).
  */
 export const BETO = cfg;
-const DAY_MS = cfg.dayMinutes * 60_000;
 
 const C = {
   debt: 'beto_debt',
@@ -17,16 +17,15 @@ const C = {
   borrowed: 'beto_total_borrowed',
 };
 
+/** Día de juego actual (el del reloj: cada día va de 7:00 a 4:00). */
 export function gameDay(d: SaveData): number {
-  return Math.floor(d.playTimeMs / DAY_MS) + 1;
+  return d.time.day;
 }
 
-/** Minutos de partida que quedan hasta que acabe el día límite (0 si ya ha vencido). */
+/** Minutos de juego que quedan hasta que acabe el día límite (a las 4:00). 0 si ya ha vencido. */
 export function minutesLeft(d: SaveData): number {
-  const due = d.counters[C.due] ?? 0;
   if (!debt(d)) return 0;
-  const endMs = due * DAY_MS;
-  return Math.max(0, Math.ceil((endMs - d.playTimeMs) / 60_000));
+  return minutesUntilEndOf(d.time, d.counters[C.due] ?? 0);
 }
 
 export function debt(d: SaveData): number {

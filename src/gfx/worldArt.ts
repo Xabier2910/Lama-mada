@@ -497,6 +497,29 @@ export function generateWorldArt(scene: Phaser.Scene): void {
         if (step > 0 && (bayer[y & 3][x & 3] + 0.5) / 16 < step) rect(ctx, x, y, 1, 1, '#ffffff');
       }
   });
+  // Brillo de neón (se tiñe y se suma de noche) y viñeta de sueño (3:30-4:00)
+  const bayer4 = [
+    [0, 8, 2, 10],
+    [12, 4, 14, 6],
+    [3, 11, 1, 9],
+    [15, 7, 13, 5],
+  ];
+  makeTexture(scene, 'glow', 28, 28, (ctx) => {
+    for (let y = 0; y < 28; y++)
+      for (let x = 0; x < 28; x++) {
+        const v = Math.max(0, 1 - Math.hypot(x - 14, y - 14) / 14);
+        if ((bayer4[y & 3][x & 3] + 0.5) / 16 < v * v * 1.4) rect(ctx, x, y, 1, 1, '#ffffff');
+      }
+  });
+  makeTexture(scene, 'vignette', 320, 180, (ctx) => {
+    for (let y = 0; y < 180; y++)
+      for (let x = 0; x < 320; x++) {
+        const dx = (x - 160) / 160;
+        const dy = (y - 90) / 90;
+        const v = Math.max(0, Math.hypot(dx * 0.95, dy * 0.9) - 0.55) / 0.55;
+        if ((bayer4[y & 3][x & 3] + 0.5) / 16 < Math.min(1, v * 1.3)) rect(ctx, x, y, 1, 1, '#000000');
+      }
+  });
   // Sombra bajo los personajes
   makeTexture(scene, 'shadow', 12, 4, (ctx) => {
     rect(ctx, 2, 0, 8, 4, 'black');

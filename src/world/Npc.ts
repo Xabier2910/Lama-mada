@@ -55,6 +55,14 @@ export class Npc {
   private aura?: Phaser.Time.TimerEvent;
   private nameTag?: Phaser.GameObjects.Container;
   private nameUntil = 0;
+  private speech?: Phaser.GameObjects.Container;
+  private speechUntil = 0;
+  /** Paseo guiado (llegar o irse por una puerta): mientras dura, no hace su rutina. */
+  private script?: { pts: { x: number; y: number }[]; speed: number; done?: () => void; since: number };
+  /** Se está yendo (fin de su turno o Gilliguayo a las 19:00). */
+  leaving = false;
+  /** Colisiones del vestíbulo (se quitan al destruirlo). */
+  colliders: Phaser.Physics.Arcade.Collider[] = [];
 
   constructor(
     private scene: Phaser.Scene,
@@ -134,6 +142,76 @@ export class Npc {
     this.nameUntil = Math.max(this.nameUntil, this.scene.time.now + ms);
   }
 
+  /** Bocadillo con texto encima de la cabeza (Yamu y sus calorías). */
+  say(text: string, ms = 4500): void {
+    this.speech?.destroy();
+    const words = text.toUpperCase().split(/\s+/);
+    const lines: string[] = [];
+    let cur = '';
+    for (const w of words) {
+      if (cur && (cur + ' ' + w).length > 24) {
+        lines.push(cur);
+        cur = w;
+      } else cur = cur ? `${cur} ${w}` : w;
+    }
+    if (cur) lines.push(cur);
+    const t = mini(this.scene, 0, 0, lines.join('\n'), 'dark').setOrigin(0.5, 1);
+    (t as Phaser.GameObjects.BitmapText).setLineSpacing?.(1);
+    const w = t.width + 6;
+    const h = t.height + 5;
+    const bg = this.scene.add.rectangle(0, 2, w, h, 0xf4ecd8, 1).setOrigin(0.5, 1).setStrokeStyle(1, 0x0b0618);
+    const tail = this.scene.add.triangle(0, 5, -2, 0, 2, 0, 0, 3, 0xf4ecd8).setOrigin(0.5, 0);
+    t.setY(-1);
+    this.speech = this.scene.add.container(0, 0, [bg, tail, t]).setDepth(9600);
+    this.speechUntil = this.scene.time.now + ms;
+    this.positionSpeech();
+  }
+
+  private positionSpeech(): void {
+    if (!this.speech) return;
+    const s = this.sprite;
+    this.speech.setPosition(Math.round(s.x), Math.round(s.y - s.height - 8));
+  }
+
+  /** Mira a alguien de reojo (Cristina cuando Yamu habla de la policía). */
+  glance(x: number, y: number, ms = 2200): void {
+    this.faceTowards(x, y);
+    this.talking = true;
+    this.shout('...');
+    this.scene.time.delayedCall(ms, () => {
+      if (!this.sprite.active) return;
+      this.talking = false;
+      this.idleAnim();
+    });
+  }
+
+  /** Anda por una lista de puntos (en píxeles) y avisa al llegar. */
+  walkPath(pts: { x: number; y: number }[], speed: number, done?: () => void): void {
+    this.script = { pts: [...pts], speed, done, since: this.scene.time.now };
+  }
+
+  get scripted(): boolean {
+    return !!this.script;
+  }
+
+  private updateScript(time: number): void {
+    const sc = this.script!;
+    const t = sc.pts[0];
+    if (!t) {
+      this.script = undefined;
+      this.sprite.setVelocity(0, 0);
+      this.stop();
+      sc.done?.();
+      return;
+    }
+    if (this.walkTo(t.x, t.y, sc.speed) || time - sc.since > 2500) {
+      // llegado (o atascado mucho rato: se recoloca en el punto)
+      if (time - sc.since > 2500) this.sprite.setPosition(t.x, t.y);
+      sc.pts.shift();
+      sc.since = time;
+    }
+  }
+
   /** Animación al hablar (a Ibonardo se le mueven las orejas). */
   talkAnim(): void {
     const who = this.def.sprite;
@@ -205,6 +283,16 @@ export class Npc {
     }
     this.bubble.setDepth(s.y + 1);
     s.setDepth(s.y);
+    if (this.speech) {
+      if (time > this.speechUntil || this.hidden) {
+        this.speech.destroy();
+        this.speech = undefined;
+      } else this.positionSpeech();
+    }
+    if (this.script && !this.talking) {
+      this.updateScript(time);
+      return;
+    }
     if (this.talking) {
       s.setVelocity(0, 0);
       return;
@@ -332,6 +420,9 @@ export class Npc {
   }
 
   destroy(): void {
+    this.colliders.forEach((c) => c.destroy());
+    this.colliders = [];
+    this.speech?.destroy();
     this.aura?.remove();
     this.nameTag?.destroy();
     this.sprite.destroy();

@@ -16,6 +16,8 @@ export interface DialogData {
   onEnd?: (out: ActionOutcome) => void;
   /** Muestra un botón SALTAR que termina el diálogo de golpe. */
   skippable?: boolean;
+  /** Para el reloj del juego mientras dura (además de los diálogos "important"). */
+  pauseClock?: boolean;
 }
 
 const LINES_PER_PAGE = 4;
@@ -44,6 +46,7 @@ export class DialogScene extends Phaser.Scene {
   private keyHandler!: (e: KeyboardEvent) => void;
   private measure!: PixelText;
   private chain = 0;
+  private holdClock = false;
 
   constructor() {
     super('Dialog');
@@ -52,6 +55,7 @@ export class DialogScene extends Phaser.Scene {
   create(data: DialogData): void {
     this.out = { opens: [], events: [] };
     this.onEnd = data.onEnd;
+    this.holdClock = !!(data.pauseClock || data.skippable);
     this.queue = [];
     this.choiceObjs = [];
     this.choiceMenu = undefined;
@@ -289,6 +293,17 @@ export class DialogScene extends Phaser.Scene {
   }
 
   private finished = false;
+
+  /** ¿Para el reloj? Los diálogos importantes, los tutoriales y las escenas lo paran. */
+  blocksClock(): boolean {
+    return this.holdClock || !!this.current?.important;
+  }
+
+  /** Corta la conversación a medias (Gilliguayo a las 19:00, desmayo a las 4:00). */
+  cut(): void {
+    this.clearChoices();
+    this.finish();
+  }
 
   private finish(): void {
     if (this.finished) return;

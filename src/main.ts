@@ -10,6 +10,8 @@ import { audio } from './audio/engine';
 import { SCENES } from './scenes';
 import { initTouch } from './ui/touch';
 import { installStoryController } from './story/controller';
+import { installClock, addMinutes } from './core/clock';
+import { parseHM } from './core/time';
 
 /**
  * Escala entera en píxeles reales de la pantalla: el juego (320x180) se amplía x2, x3, x4...
@@ -89,12 +91,15 @@ game.events.once(Phaser.Core.Events.READY, () => setTimeout(layoutCrt, 50));
 store.installAutosave();
 initTouch();
 installStoryController();
+installClock();
 
 if (import.meta.env.DEV) {
   // Ayudas para pruebas automáticas en desarrollo.
   (window as any).__game = game;
   (window as any).__dev = {
     store,
+    addMinutes,
+    parseHM,
     async quick(mode: 'story' | 'free' = 'free', scene = 'Lobby', data: object = {}, skipTut = true) {
       await store.newGame(0, mode, 'Test');
       if (skipTut) ['blackjack', 'roulette', 'slots', 'cursed', 'videopoker', 'craps', 'baccarat', 'holdem', 'lukeng', 'oier', 'arcade', 'ibonardo'].forEach((g) => store.setFlag(`tut:${g}`));

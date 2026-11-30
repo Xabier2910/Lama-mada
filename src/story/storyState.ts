@@ -27,11 +27,11 @@ export interface QuestDef {
 }
 export const QUESTS = questsJson.quests as Record<string, QuestDef>;
 
-export const FRIENDS = ['lukeng', 'oier', 'daniel', 'ibonardo'] as const;
+export const FRIENDS = ['lukeng', 'oier', 'daniel', 'ibonardo', 'gilliguayo', 'yamu'] as const;
 export type FriendId = (typeof FRIENDS)[number];
 export const FRIEND_MAX = 100;
 
-const FRIEND_NAMES: Record<string, string> = { lukeng: 'Lukeng', oier: 'Oier', daniel: 'Daniel', ibonardo: 'Ibonardo' };
+const FRIEND_NAMES: Record<string, string> = { lukeng: 'Lukeng', oier: 'Oier', daniel: 'Daniel', ibonardo: 'Ibonardo', gilliguayo: 'Gilliguayo', yamu: 'Yamu' };
 
 export function hasCollectible(id: string): boolean {
   return !!store.data?.collectibles.includes(id);
@@ -82,8 +82,10 @@ export function addFriendship(who: string, by: number): void {
   d.friendship[who] = after;
   bus.emit('friend', who, after);
   bus.emit('toast', { text: `Amistad con ${FRIEND_NAMES[who] ?? who}: ${after}/${FRIEND_MAX}`, color: '#ff9bd2' });
-  if (after >= FRIEND_MAX && before < FRIEND_MAX)
+  if (after >= FRIEND_MAX && before < FRIEND_MAX && !['gilliguayo', 'yamu'].includes(who))
     bus.emit('toast', { text: `¡${FRIEND_NAMES[who]} es tu mejor amigo! +10 % de fichas en su juego.`, color: '#ffd24a', icon: 'icon-star' });
+  else if (after >= FRIEND_MAX && before < FRIEND_MAX)
+    bus.emit('toast', { text: `¡${FRIEND_NAMES[who]} es tu mejor amigo!`, color: '#ffd24a', icon: 'icon-star' });
 }
 
 /** +5 de amistad al hablar, una vez por capítulo. */

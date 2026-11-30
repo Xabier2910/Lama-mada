@@ -161,7 +161,7 @@
       "giver": "ibonardo",
       "steps": [
         {
-          "text": "Salda la deuda de Ibonardo con Beto (reservado del bar): pagarle, ganarle a las cartas o llevarle algo que le interese.",
+          "text": "Salda la deuda de Ibonardo con Beto (reservado del bar, de 22:00 a 4:00): pagarle, ganarle a las cartas o llevarle algo que le interese.",
           "done": {
             "any": [
               {

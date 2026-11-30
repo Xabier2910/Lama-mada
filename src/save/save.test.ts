@@ -71,6 +71,20 @@ describe('migraciones', () => {
     if (r.ok) expect(r.migrated).toBe(true);
   });
 
+  it('v3 -> v4: aparece el reloj y los días de Beto siguen cuadrando', () => {
+    const v3: any = createNewSave(0, 'story');
+    v3.version = 3;
+    delete v3.time;
+    v3.playTimeMs = 25 * 60_000; // antes: 10 min de partida = 1 día
+    v3.counters.beto_due_day = 5;
+    const m = migrate(v3);
+    expect(m.version).toBe(SAVE_VERSION);
+    expect(m.time.day).toBe(3);
+    expect(m.time.minute).toBe(7 * 60);
+    expect(m.time.startChips).toBe(v3.chips);
+    expect(m.counters.beto_due_day).toBe(5);
+  });
+
   it('falla con versiones futuras', () => {
     expect(() => migrate({ version: SAVE_VERSION + 1 })).toThrow();
   });

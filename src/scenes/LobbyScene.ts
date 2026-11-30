@@ -7,7 +7,7 @@ import { formatChips } from '../core/state';
 import { TILE, type RoomId, type GameId } from '../config';
 import { ROOMS, SOLID_CHARS, FACE_CHARS, type RoomDef, type DoorDef, type Interaction } from '../world/rooms';
 import { isUnlocked, lockMessage } from '../world/locks';
-import { Npc, type NpcDef, type Facing } from '../world/Npc';
+import { Npc, type NpcDef, type NpcSpot, type Facing } from '../world/Npc';
 import { Controls } from '../world/controls';
 import { T } from '../gfx/tiles';
 import { ensureCharAnims } from '../gfx/characters';
@@ -20,7 +20,6 @@ import { setTouchMode, touch } from '../ui/touch';
 import { DIALOGS, COLLECTIBLES, addCollectible, type ActionOutcome } from '../story/storyState';
 import { hasNews, pickDialog, type DialogLine } from '../story/dialogEngine';
 import npcsJson from '../story/npcs.json';
-import { checkCond, type Cond } from '../story/dialogEngine';
 import { toast } from './UIScene';
 import { checkBankruptcy } from '../story/progression';
 import { roomBlocked, visitDue, doVisit, debt as betoDebt } from '../story/beto';
@@ -32,6 +31,9 @@ import { findPath, nearestFreeAround, type Tile } from '../world/path';
 import { OpeningTutorial, tutorialPending } from './OpeningTutorial';
 import { Btn } from '../ui/widgets';
 import type { DialogData } from './DialogScene';
+import { DayCycle, trackFor } from './lobby/DayCycle';
+import { currentSpot, roomOpen, roomHoursMsg } from '../world/schedule';
+import { dayEnded } from '../core/clock';
 
 interface Inter {
   x: number;
@@ -56,25 +58,25 @@ function playerSpeed(run: boolean): number {
 
 /** Vestíbulo 2D visto desde arriba: salas, NPCs, puertas, objetos y coleccionables. */
 export class LobbyScene extends Phaser.Scene {
-  private room!: RoomDef;
-  private player!: Phaser.Physics.Arcade.Sprite;
+  room!: RoomDef;
+  player!: Phaser.Physics.Arcade.Sprite;
   private playerShadow!: Phaser.GameObjects.Image;
   private facing: Facing = 'down';
   private controls!: Controls;
-  private npcs: Npc[] = [];
+  npcs: Npc[] = [];
   private inters: Inter[] = [];
   private colLayer!: Phaser.Tilemaps.TilemapLayer;
   visLayer!: Phaser.Tilemaps.TilemapLayer;
   private prompt!: Phaser.GameObjects.Image;
-  private busy = false;
+  busy = false;
   private chipsText!: PixelText;
   private dark?: Phaser.GameObjects.RenderTexture;
   private lastPosSave = 0;
   private lastNews = 0;
-  private offs: (() => void)[] = [];
+  offs: (() => void)[] = [];
   private stepT = 0;
   /** Rejilla de tiles sólidos (para tocar y andar). */
-  private solid: boolean[][] = [];
+  solid: boolean[][] = [];
   private path?: { pts: Tile[]; run: boolean; then?: Inter; lastProgress: number; lastDist: number; goal: Tile; retries: number };
   private lastTap = { t: 0, x: 0, y: 0 };
   private destMark?: Phaser.GameObjects.Image;
@@ -82,12 +84,13 @@ export class LobbyScene extends Phaser.Scene {
   private hudBtns: Record<string, Btn> = {};
   private lastVisitCheck = 0;
   private rebuildAfterDialog = false;
+  private day!: DayCycle;
 
   constructor() {
     super('Lobby');
   }
 
-  create(data: { room?: RoomId; door?: string } = {}): void {
+  create(data: { room?: RoomId; door?: string; wake?: string; lost?: number; passout?: boolean } = {}): void {
     const d = store.d;
     this.npcs = [];
     this.inters = [];
@@ -96,7 +99,7 @@ export class LobbyScene extends Phaser.Scene {
     const roomId = data.room ?? d.room;
     this.room = ROOMS[roomId];
     d.room = roomId;
-    playMusic(this.room.music);
+    playMusic(trackFor(this.room, d.time.minute));
     setTouchMode('lobby');
     this.controls = new Controls(this);
     applyPlayerLook(this, d.appearance);
@@ -108,6 +111,7 @@ export class LobbyScene extends Phaser.Scene {
     this.spawnCollectibles();
     this.buildHud();
     if (this.room.dark) this.buildDarkness();
+    this.day = new DayCycle(this);
 
     const W = this.room.map[0].length * TILE;
     const H = this.room.map.length * TILE;
@@ -137,6 +141,7 @@ export class LobbyScene extends Phaser.Scene {
       this.refreshHud();
       setTouchMode('lobby');
       if (tutorialPending() && !this.tutorial?.active) this.maybeStartTutorial();
+      if (dayEnded()) this.time.delayedCall(300, () => this.day.passOut());
     });
 
     store.requestSave('room');
@@ -152,6 +157,17 @@ export class LobbyScene extends Phaser.Scene {
       const id = d.pendingCutscene;
       this.time.delayedCall(400, () => this.playCutscene(id, () => this.maybeStartTutorial()));
     } else this.time.delayedCall(450, () => this.maybeStartTutorial());
+    // días: al despertar, o desmayo pendiente (4:00 en una mesa o al recargar)
+    if (data.wake) this.day.wake(data.wake, data.lost ?? 0);
+    else if (data.passout || dayEnded()) this.time.delayedCall(600, () => this.day.passOut());
+  }
+
+  get following(): boolean {
+    return !!this.follow;
+  }
+
+  tutorialActive(): boolean {
+    return !!this.tutorial?.active;
   }
 
   // ------------------------------------------------------------------ mapa
@@ -179,7 +195,7 @@ export class LobbyScene extends Phaser.Scene {
         let solid = SOLID_CHARS.has(ch);
         if (door) {
           // las salas cerradas por el guardaespaldas de Beto también se bloquean
-          const open = isUnlocked(door.lock, store.d) && !roomBlocked(store.d, door.to);
+          const open = isUnlocked(door.lock, store.d) && !roomBlocked(store.d, door.to) && roomOpen(door.to, store.d.time.minute);
           solid = !open;
           if (!open) tile = ch === 'E' ? T.elevatorLocked : ch === 'v' ? T.stairsLocked : T.doorLocked;
         }
@@ -258,7 +274,8 @@ export class LobbyScene extends Phaser.Scene {
     // puertas cerradas (mensaje)
     for (const door of this.room.doors) {
       const blocked = roomBlocked(store.d, door.to);
-      if (isUnlocked(door.lock, store.d) && !blocked) continue;
+      const closed = !roomOpen(door.to, store.d.time.minute);
+      if (isUnlocked(door.lock, store.d) && !blocked && !closed) continue;
       if (blocked) {
         // el guardaespaldas vigila la puerta
         const top = door.y <= 1;
@@ -268,6 +285,7 @@ export class LobbyScene extends Phaser.Scene {
       this.addInter(door.x * TILE, door.y * TILE, TILE, TILE, () => {
         sfx('error');
         if (blocked) this.openDialog({ id: 'guard_block' });
+        else if (closed && isUnlocked(door.lock, store.d)) toast(roomHoursMsg(door.to), PAL.orange);
         else if (door.lock === 'vip' && store.d.chapter >= 5) this.talkTo('doorman');
         else toast(lockMessage(door.lock!), PAL.orange);
       });
@@ -319,12 +337,25 @@ export class LobbyScene extends Phaser.Scene {
   private spawnNpcs(): void {
     const defs = (npcsJson as { npcs: NpcDef[] }).npcs;
     for (const def of defs) {
-      const spot = def.spots.find((s) => checkCond(s.when as Cond | undefined, store.d));
+      // dónde está a esta hora (npcs.json + horarios de src/data/schedules.json)
+      const spot = currentSpot(def, store.d);
       if (!spot || spot.room !== this.room.id) continue;
+      this.spawnNpc(def, spot);
+    }
+  }
+
+  removeNpc(npc: Npc): void {
+    npc.hidden = true;
+    this.npcs = this.npcs.filter((n) => n !== npc);
+    this.inters = this.inters.filter((i) => i.npc !== npc);
+    npc.destroy();
+  }
+
+  spawnNpc(def: NpcDef, spot: NpcSpot): Npc {
+    {
       const npc = new Npc(this, def, spot);
       this.npcs.push(npc);
-      this.physics.add.collider(this.player, npc.sprite);
-      this.physics.add.collider(npc.sprite, this.colLayer);
+      npc.colliders.push(this.physics.add.collider(this.player, npc.sprite), this.physics.add.collider(npc.sprite, this.colLayer));
       const r = this.addInter(0, 0, 16, 16, () => this.talkTo(def.id, npc), { npc, hidden: () => npc.hidden });
       // la caja de interacción sigue al NPC
       const iw = Math.max(18, npc.sprite.width - 4);
@@ -332,6 +363,7 @@ export class LobbyScene extends Phaser.Scene {
       Object.defineProperty(r, 'y', { get: () => npc.sprite.y - Math.min(npc.sprite.height, 24) });
       Object.defineProperty(r, 'h', { get: () => Math.min(npc.sprite.height, 24) + 2 });
       r.w = iw;
+      return npc;
     }
   }
 
@@ -429,6 +461,7 @@ export class LobbyScene extends Phaser.Scene {
   update(time: number, delta: number): void {
     if (!this.player) return;
     this.npcs.forEach((n) => n.update(time));
+    this.day.update(time, delta);
     this.player.setDepth(this.player.y);
     this.playerShadow.setPosition(this.player.x, this.player.y - 1).setDepth(this.player.y - 1);
 
@@ -487,7 +520,7 @@ export class LobbyScene extends Phaser.Scene {
     const tx = Math.floor(this.player.x / TILE);
     const ty = Math.floor((this.player.y - 3) / TILE);
     const door = this.room.doors.find((dd) => dd.x === tx && dd.y === ty);
-    if (door && isUnlocked(door.lock, store.d) && !roomBlocked(store.d, door.to)) {
+    if (door && isUnlocked(door.lock, store.d) && !roomBlocked(store.d, door.to) && roomOpen(door.to, store.d.time.minute)) {
       this.changeRoom(door);
       return;
     }
@@ -580,7 +613,7 @@ export class LobbyScene extends Phaser.Scene {
     return findPath(grid, this.playerTile(), goal);
   }
 
-  private cancelPath(): void {
+  cancelPath(): void {
     this.path = undefined;
     this.destMark?.setVisible(false);
   }
@@ -688,6 +721,7 @@ export class LobbyScene extends Phaser.Scene {
           this.time.delayedCall(50, () => this.scene.restart({ room: this.room.id }));
         }
         this.npcs.forEach((n) => (n.talking = false));
+        this.day.talkingWith = undefined;
         this.refreshHud();
         this.handleOutcome(out);
         after?.(out);
@@ -704,6 +738,7 @@ export class LobbyScene extends Phaser.Scene {
     const n = npc ?? this.npc(id);
     const dialog = pickDialog(DIALOGS, id, store.d);
     if (!dialog) return;
+    this.day.prepareTalk(id);
     if (n) {
       n.talking = true;
       n.sprite.setVelocity(0, 0);
@@ -775,6 +810,11 @@ export class LobbyScene extends Phaser.Scene {
         store.requestSave('mirror');
         this.scene.start('Creator', { mode: 'mirror', room: this.room.id });
         return;
+      case 'reservado':
+        // el reservado de Beto solo funciona de 22:00 a 4:00
+        if (this.npc('beto')) return this.talkTo('beto');
+        dialog = 'beto_closed';
+        break;
       case 'exit':
         if (q('rescue') === 'active' && store.flag('ibo_debt_paid') && !store.flag('ibo_fresh_air')) dialog = 'ibo_fresh_air';
         break;
@@ -826,6 +866,9 @@ export class LobbyScene extends Phaser.Scene {
           break;
         case 'follow_start':
           this.startFollow();
+          break;
+        case 'sleep':
+          this.day.sleep();
           break;
       }
     }
@@ -945,7 +988,7 @@ export class LobbyScene extends Phaser.Scene {
     d.pendingCutscene = null;
     store.requestSave('cutscene');
     if (!DIALOGS.dialogs[id]) return then?.();
-    this.openDialog({ id }, () => {
+    this.openDialog({ id, pauseClock: true }, () => {
       then?.();
       if (!/^ch\d_end$/.test(id)) return;
       // efecto de puerta que se abre en la sala actual (si está aquí)
@@ -975,7 +1018,7 @@ export class LobbyScene extends Phaser.Scene {
   private startFollow(): void {
     const npc = this.npc('detective');
     if (this.room.id !== 'bar' || !npc) {
-      toast('La turista está en el bar.', PAL.cyan);
+      toast('La turista está en el bar (de 18:00 a 4:00).', PAL.cyan);
       return;
     }
     const P = (x: number, y: number) => ({ x: x * TILE + 8, y: (y + 1) * TILE - 2 });

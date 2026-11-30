@@ -1,0 +1,31 @@
+{
+  "_info": "Reloj del juego. Los minutos se cuentan desde las 0:00 del día de juego; las horas de madrugada (0:00-4:00) siguen siendo del mismo día (24:00-28:00). msPerMinute: milisegundos reales por minuto de juego (1000 = 1 min de juego por segundo, un día de 7:00 a 4:00 dura 21 min). speedSetting multiplica esa duración según Ajustes. perRound: minutos que pasan por ronda en cada mesa o máquina. penalty: parte de las fichas que pierdes si te desmayas a las 4:00.",
+  "dayStart": "07:00",
+  "dayEnd": "04:00",
+  "warnAt": "03:30",
+  "msPerMinute": 1000,
+  "speedSetting": { "slow": 2, "normal": 1, "fast": 0.5 },
+  "penalty": 0.05,
+  "weekdays": ["LUN", "MAR", "MIÉ", "JUE", "VIE", "SÁB", "DOM"],
+  "phases": [
+    { "id": "day", "from": "07:00", "to": "18:00" },
+    { "id": "dusk", "from": "18:00", "to": "21:00" },
+    { "id": "night", "from": "21:00", "to": "02:00" },
+    { "id": "late", "from": "02:00", "to": "04:00" }
+  ],
+  "perRound": {
+    "slots": 1,
+    "cursed": 1,
+    "videopoker": 1,
+    "roulette": 3,
+    "blackjack": 2,
+    "holdem": 4,
+    "craps": 2,
+    "baccarat": 2,
+    "lukeng": 1,
+    "oier": 3,
+    "arcade": 3,
+    "ibonardo": 1
+  },
+  "defaultPerRound": 2
+}

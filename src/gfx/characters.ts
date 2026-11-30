@@ -49,6 +49,15 @@ export const CHARS: CharSpec[] = [
   { key: 'patron1', ...base, hair: 'long', skin: 'skin2', hairC: 'gold', shirt: 'pinkDark', accent: 'pinkLight', pants: 'night0', shoes: 'red', extras: ['skirt'] },
   { key: 'patron2', ...base, hair: 'bald', skin: 'skin3', hairC: 'night0', shirt: 'felt', accent: 'feltLight', pants: 'brown', shoes: 'night0' },
   { key: 'patron3', ...base, hair: 'bun', skin: 'skin1', hairC: 'lilac', shirt: 'blue', accent: 'white', pants: 'night3', shoes: 'white' },
+  // Clientes que solo vienen de noche
+  { key: 'patron4', ...base, hair: 'long', skin: 'skin3', hairC: 'night0', hairHi: 'purple', shirt: 'gold', accent: 'goldDark', pants: 'night0', shoes: 'gold', extras: ['skirt'] },
+  { key: 'patron5', ...base, hair: 'slick', skin: 'skin1', hairC: 'brown', hairHi: 'orange', shirt: 'white', accent: 'pink', pants: 'white', shoes: 'night0' },
+  { key: 'patron6', ...base, hair: 'fluffy', skin: 'skin2', hairC: 'pink', hairHi: 'pinkLight', shirt: 'night3', accent: 'cyan', pants: 'night1', shoes: 'white' },
+  { key: 'patron7', ...base, hair: 'short', skin: 'skin2', hairC: 'grey1', shirt: 'redDark', accent: 'gold', pants: 'night0', shoes: 'night0', extras: ['tie'] },
+  // Gilliguayo y Yamu: aspecto ochentero neutro PROVISIONAL (pendiente de que se decida su aspecto).
+  { key: 'gilliguayo', ...base, hair: 'mop', skin: 'skin1', hairC: 'darkBrown', hairHi: 'brown', shirt: 'blue', accent: 'white', pants: 'night3', shoes: 'white' },
+  { key: 'gilliguayo_serio', ...base, hair: 'mop', skin: 'skin1', hairC: 'darkBrown', hairHi: 'brown', shirt: 'blue', accent: 'white', pants: 'night3', shoes: 'white' },
+  { key: 'yamu', ...base, hair: 'short', skin: 'skin2', hairC: 'night0', hairHi: 'night3', shirt: 'felt', accent: 'cream', pants: 'grey3', shoes: 'brown' },
   { key: 'croupier2', ...base, hair: 'short', skin: 'skin2', hairC: 'darkBrown', shirt: 'white', accent: 'redDark', pants: 'night0', shoes: 'night0', extras: ['vest', 'bowtie'] },
   // --- NPCs especiales ---
   // Lukeng: casi el doble de alto que el jugador, flaquísimo, brazos y piernas largos.
@@ -436,6 +445,9 @@ const PORTRAIT_SHAPES: Record<string, PortraitSpec> = {
   daniel: { bg: ['feltDark', 'teal'], faceW: 19, faceH: 16 },
   ibonardo: { bg: ['purple', 'pinkDark'], faceW: 12, faceH: 15 },
   ibonardo_ok: { bg: ['teal', 'cyanDark'], faceW: 12, faceH: 15 },
+  gilliguayo: { bg: ['blue', 'cyanDark'], faceW: 15, faceH: 17 },
+  gilliguayo_serio: { bg: ['night0', 'redDark'], faceW: 15, faceH: 17 },
+  yamu: { bg: ['feltDark', 'teal'], faceW: 15, faceH: 17 },
 };
 
 export function ellipse(ctx: CanvasRenderingContext2D, cx: number, cy: number, rx: number, ry: number, c: PalName | string): void {
@@ -563,6 +575,24 @@ function drawPortrait(ctx: CanvasRenderingContext2D, s: CharSpec, ox: number): v
   } else if (ex.includes('shades')) {
     rect(ctx, e1 - 2, ey - 1, e2 - e1 + 5, 3, 'night0');
     dot(ctx, e1 - 1, ey - 1, 'pink');
+  } else if (s.key === 'yamu') {
+    // ojos entornados: siempre tranquilo
+    rect(ctx, e1, ey, 2, 2, 'white');
+    rect(ctx, e2, ey, 2, 2, 'white');
+    rect(ctx, e1 + 1, ey + 1, 1, 1, 'night0');
+    rect(ctx, e2 + 1, ey + 1, 1, 1, 'night0');
+    rect(ctx, e1 - 1, ey - 1, 4, 1, s.skin === 'skin1' ? 'skin2' : 'skin3');
+    rect(ctx, e2 - 1, ey - 1, 4, 1, s.skin === 'skin1' ? 'skin2' : 'skin3');
+  } else if (s.key === 'gilliguayo_serio') {
+    // cejas fruncidas y mirada fija
+    rect(ctx, e1, ey - 1, 2, 3, 'white');
+    rect(ctx, e2, ey - 1, 2, 3, 'white');
+    rect(ctx, e1 + 1, ey, 1, 2, 'night0');
+    rect(ctx, e2, ey, 1, 2, 'night0');
+    rect(ctx, e1 - 1, ey - 3, 2, 1, s.hairC);
+    rect(ctx, e1 + 1, ey - 2, 2, 1, s.hairC);
+    rect(ctx, e2 - 1, ey - 2, 2, 1, s.hairC);
+    rect(ctx, e2 + 1, ey - 3, 2, 1, s.hairC);
   } else {
     rect(ctx, e1, ey - 1, 2, 3, 'white');
     rect(ctx, e2, ey - 1, 2, 3, 'white');
@@ -585,6 +615,16 @@ function drawPortrait(ctx: CanvasRenderingContext2D, s: CharSpec, ox: number): v
   } else if (s.key === 'ibonardo_ok') {
     rect(ctx, cx - 3, ey + 4, 6, 2, 'redDark');
     rect(ctx, cx - 2, ey + 4, 4, 1, 'white');
+  } else if (s.key === 'gilliguayo') {
+    // sonrisa de charlatán
+    rect(ctx, cx - 3, ey + 4, 6, 2, 'redDark');
+    rect(ctx, cx - 2, ey + 4, 4, 1, 'white');
+  } else if (s.key === 'gilliguayo_serio') {
+    rect(ctx, cx - 3, ey + 5, 6, 1, 'night0');
+  } else if (s.key === 'yamu') {
+    // media sonrisa tranquila
+    rect(ctx, cx - 2, ey + 5, 4, 1, 'skin3');
+    dot(ctx, cx + 2, ey + 4, 'skin3');
   } else if (s.key === 'lukeng') {
     rect(ctx, cx - 1, ey + 6, 3, 1, 'skin3');
     dot(ctx, cx + 2, ey + 5, 'skin3');

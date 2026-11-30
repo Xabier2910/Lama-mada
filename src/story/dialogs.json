@@ -92,6 +92,34 @@
   "guard": {
    "name": "Guardaespaldas",
    "portrait": "guard"
+  },
+  "gilliguayo": {
+   "name": "Gilliguayo",
+   "portrait": "gilliguayo"
+  },
+  "gilliguayo_serio": {
+   "name": "Gilliguayo",
+   "portrait": "gilliguayo_serio"
+  },
+  "yamu": {
+   "name": "Yamu",
+   "portrait": "yamu"
+  },
+  "patron4": {
+   "name": "Señora de dorado",
+   "portrait": "patron4"
+  },
+  "patron5": {
+   "name": "Chico de blanco",
+   "portrait": "patron5"
+  },
+  "patron6": {
+   "name": "Chica de pelo rosa",
+   "portrait": "patron6"
+  },
+  "patron7": {
+   "name": "Viajante",
+   "portrait": "patron7"
   }
  },
  "npcs": {
@@ -464,6 +492,48 @@
   "beto_guard": [
    {
     "dialog": "guard_line"
+   }
+  ],
+  "gilliguayo": [
+   {
+    "when": {
+     "notSeen": "gilli_intro"
+    },
+    "dialog": "gilli_intro"
+   },
+   {
+    "dialog": "gilli_menu"
+   }
+  ],
+  "yamu": [
+   {
+    "when": {
+     "notSeen": "yamu_intro"
+    },
+    "dialog": "yamu_intro"
+   },
+   {
+    "dialog": "yamu_menu"
+   }
+  ],
+  "patron4": [
+   {
+    "dialog": "patron4"
+   }
+  ],
+  "patron5": [
+   {
+    "dialog": "patron5"
+   }
+  ],
+  "patron6": [
+   {
+    "dialog": "patron6"
+   }
+  ],
+  "patron7": [
+   {
+    "dialog": "patron7"
    }
   ]
  },
@@ -1645,7 +1715,21 @@
    "lines": [
     {
      "s": "narrator",
-     "t": "La salida. Fuera llueve neón. No, esta noche no te vas a ir con las manos vacías."
+     "t": "La salida. Fuera llueve neón. Desde aquí puedes volver a la pensión y dormir hasta las 7:00 de mañana."
+    }
+   ],
+   "choices": [
+    {
+     "t": "Irme a dormir (hasta las 7:00).",
+     "actions": [
+      {
+       "do": "event",
+       "name": "sleep"
+      }
+     ]
+    },
+    {
+     "t": "Todavía no."
     }
    ],
    "repeat": true
@@ -3623,7 +3707,7 @@
    "lines": [
     {
      "s": "beto",
-     "t": "Me debes {debt} fichas, amigo. Vence el día {due}. Hoy es el día {day}: te quedan {mins} minutos de juego. Jo, jo, jo."
+     "t": "Me debes {debt} fichas, amigo. Vence el día {due}. Hoy es el día {day}: te quedan {left}, hasta las cuatro de la madrugada. Jo, jo, jo."
     }
    ],
    "repeat": true
@@ -3807,6 +3891,988 @@
     {
      "s": "ibonardo",
      "t": "Beto está en el reservado del bar, el del sofá rojo. Si negocias con él... te lo devuelvo. Algún día. Con intereses de rey."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_intro": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "¡Eh, eh, eh! Cara nueva. Me encantan las caras nuevas. Soy Gilliguayo. Gi-lli-gua-yo. Como suena."
+    },
+    {
+     "s": "gilliguayo",
+     "t": "Yo voy de mesa en mesa. Conozco a todo el mundo: a Amaia, a Julio, a Josebo, a Don Pollo... a Don Pollo le conozco desde antes de que fuera Don Pollo."
+    },
+    {
+     "s": "gilliguayo",
+     "t": "Si quieres saber algo de este casino, pregúntame. Si no quieres saber nada, también te lo cuento. Me sale solo."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "gilliguayo"
+    }
+   ],
+   "next": "gilli_menu"
+  },
+  "gilli_menu": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "¿Qué pasa, artista? Pregunta, pregunta, que hoy estoy que me salgo."
+    }
+   ],
+   "choices": [
+    {
+     "t": "Cuéntame algo.",
+     "actions": [
+      {
+       "do": "friendTalk",
+       "who": "gilliguayo"
+      },
+      {
+       "do": "event",
+       "name": "gilli_chat"
+      }
+     ]
+    },
+    {
+     "t": "¿Por qué te vas siempre a las siete?",
+     "actions": [
+      {
+       "do": "event",
+       "name": "gilli_why"
+      }
+     ],
+     "when": {
+      "counterMin": {
+       "gilli_seen": 1
+      }
+     }
+    },
+    {
+     "t": "¿A qué hora te vas hoy?",
+     "actions": [
+      {
+       "do": "event",
+       "name": "gilli_why"
+      }
+     ],
+     "when": {
+      "counterMax": {
+       "gilli_seen": 0
+      }
+     }
+    },
+    {
+     "t": "Nada, luego hablamos."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_1": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Amaia reparte las cartas tan rápido que una vez se repartió a sí misma una mano sin darse cuenta. Ganó. La banca siempre gana, hasta contra la banca."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_2": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "¿Sabes que Josebo tiene un cuaderno con lo que le debe cada cliente? Yo salgo en la página 3. Desde 1984."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_3": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Don Pollo dice que la Lucky Lucy le habla. Yo creo que no. Bueno, una vez me guiñó una luz. Pero eso no cuenta."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_4": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Julio, el de la ruleta, cuenta las vueltas de la bola en voz baja. Me lo dijo él. O lo soñé. No, me lo dijo."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_5": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Ibonardo me pidió cinco fichas hace un rato. Luego cinco más. Ahora le debo yo a él, no sé muy bien cómo."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_6": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Iván, el portero, le pide el DNI hasta a su madre. Y su madre viene todos los jueves."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_7": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Txomin no baja nunca de la planta VIP. Dicen que tiene una moqueta que cuesta más que este edificio."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_8": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Lukeng se dio con la puerta del bar tres veces el martes. Y el martes no abrimos. Bueno, sí abrimos, pero tú me entiendes."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_9": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Oier se comió un bocadillo de un metro en la barra. Josebo le aplaudió. Luego le cobró el metro."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_10": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Graciela, la de la caja, cuenta billetes más rápido que tú parpadeas. Prueba a parpadear. ¿Ves? Ya ha contado dos fajos."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_11": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Por la noche esto se llena. A partir de las diez no cabe un alma. Bueno, yo a esa hora ya no estoy. Pero me lo han contado."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_12": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Yamu dice que esta mesa tiene no sé cuántas calorías. Yo no me la pienso comer, pero me quedo más tranquilo sabiéndolo."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_13": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Daniel me explicó la probabilidad de ganar en los dados. Me quedé dormido en la parte de los treinta y seises."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_14": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Una vez gané diez mil fichas en el blackjack. O las perdí. Era una cifra muy grande, eso seguro."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_why_1": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Tengo cosas."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_why_2": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "¿Qué siete? No sé de qué siete me hablas. ¿Te he contado lo del crupier de Benidorm?"
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_why_3": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Pregúntame otra cosa. Lo que quieras. Eso no."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_why_4": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Hay cosas que uno no explica. Y a las siete, menos."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_why_5": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Las siete son las siete. Y punto."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_why_6": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Mira, ¡una ficha en el suelo! ...No, no hay ninguna ficha. Pero ya hemos cambiado de tema."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_why_7": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Algún día te lo cuento. Hoy no. Mañana tampoco."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_why_8": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Si te lo dijera, mañana también tendrías que irte tú a las siete. Y no te gustaría."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_why_9": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Eso no se pregunta. Igual que no se pregunta qué hay en el sótano. Bueno, eso sí se pregunta. Esto no."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_leave_1": {
+   "lines": [
+    {
+     "s": "gilliguayo_serio",
+     "t": "Me tengo que ir."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_leave_2": {
+   "lines": [
+    {
+     "s": "gilliguayo_serio",
+     "t": "Son las siete. Me marcho."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_leave_3": {
+   "lines": [
+    {
+     "s": "gilliguayo_serio",
+     "t": "No preguntéis."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_leave_4": {
+   "lines": [
+    {
+     "s": "gilliguayo_serio",
+     "t": "Ya es la hora."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_leave_5": {
+   "lines": [
+    {
+     "s": "gilliguayo_serio",
+     "t": "Hasta mañana."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_leave_6": {
+   "lines": [
+    {
+     "s": "gilliguayo_serio",
+     "t": "No me sigáis."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_leave_7": {
+   "lines": [
+    {
+     "s": "gilliguayo_serio",
+     "t": "Las siete. Lo siento."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_leave_8": {
+   "lines": [
+    {
+     "s": "gilliguayo_serio",
+     "t": "Me voy. No es asunto vuestro."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_leave_9": {
+   "lines": [
+    {
+     "s": "gilliguayo_serio",
+     "t": "Que nadie toque mi silla."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_leave_10": {
+   "lines": [
+    {
+     "s": "gilliguayo_serio",
+     "t": "Ahora no. Me tengo que ir."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_leave_11": {
+   "lines": [
+    {
+     "s": "gilliguayo_serio",
+     "t": "Es la hora. Adiós."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_leave_12": {
+   "lines": [
+    {
+     "s": "gilliguayo_serio",
+     "t": "Tengo que irme. Ya."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_leave_table": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Gilliguayo se levanta de golpe de la mesa de al lado. Deja la silla girando."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_intro": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Hola. Soy Yamu. Tranquilo, ¿eh? Aquí nadie tiene prisa. Bueno, Gilliguayo a las siete. Pero nadie más."
+    },
+    {
+     "s": "yamu",
+     "t": "Me gusta venir a mirar. Las luces, la gente, el ruido de las fichas. Es muy relajante, si lo escuchas despacio."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "yamu"
+    }
+   ],
+   "next": "yamu_menu"
+  },
+  "yamu_menu": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Hola otra vez. Con calma. ¿Qué te cuentas?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "¿Qué tal, Yamu?",
+     "actions": [
+      {
+       "do": "friendTalk",
+       "who": "yamu"
+      },
+      {
+       "do": "event",
+       "name": "yamu_talk"
+      }
+     ]
+    },
+    {
+     "t": "¿Cuántas calorías tiene esto?",
+     "actions": [
+      {
+       "do": "event",
+       "name": "yamu_cal"
+      }
+     ]
+    },
+    {
+     "t": "Nada, sigue a lo tuyo."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_chat_1": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Bien. Muy bien. Hoy he visto a Oier ganar a los dados y no he dicho nada. Él tampoco. Bueno, él sí. Gritó mucho."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_chat_2": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Tranquilo. Como siempre. ¿Tú qué tal? Respira. Así. Muy bien."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_chat_3": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Estaba mirando la ruleta. No juego. Solo miro cómo gira. Es mejor que la tele."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_chat_4": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Bien, bien. Don Pollo me ha saludado con la cabeza. Eso en él es casi un abrazo."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_chat_5": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Todo en orden. Josebo me ha puesto un vaso de agua sin que se lo pida. Somos un equipo."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_chat_6": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Pues aquí, sin prisa. Si las cosas van a pasar, que pasen despacio."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_chat_7": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Bien. He contado las luces del techo. Muchas. No me acuerdo de cuántas. Da igual."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_chat_8": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Muy bien. Ibonardo ha pasado corriendo tres veces. Yo no he corrido ninguna. Uno de los dos lo está haciendo bien."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_1": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Esa ficha de 500 tiene unas 340 calorías."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_2": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La ruleta, entera, 12.000 calorías. Sin la bola."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_3": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Tu chaqueta... 890. Más o menos."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_4": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Esa tragaperras, unas 4.300 calorías. Con las luces encendidas, algo más."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_5": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Un mazo de cartas: 210 calorías. Sin los comodines, 196."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_6": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La barra del bar entera tiene unas 28.000 calorías. La de Josebo, digo. No la de pan."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_7": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Las gafas de Daniel, 75 calorías. Las lentes no cuentan."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_8": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La gorra de Ibonardo, 160. Con las orejas, no sé. No pienso calcularlo."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_9": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El piano del bar: 9.500 calorías. Afinado, 9.400."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_10": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Una placa de 5.000: 410 calorías. Se nota que es de las caras."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_11": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Este suelo... por metro cuadrado, unas 620. No lo pises con hambre."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_12": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Esa columna, 3.100 calorías. Muy sólida. Muy saciante."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_13": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El neón de la entrada, unas 1.200. Es casi todo luz."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_14": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El abanico de billetes de Beto, 530 calorías. Los billetes no engordan, lo dice todo el mundo."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_15": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La máquina de dados... 2.800. Los dados solos, 14 cada uno."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_16": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Lukeng, de pie, abulta como 6.000 calorías. Pero no lo digo por mal."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_17": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El ascensor VIP, unas 45.000. Con la moqueta de Txomin, el doble."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_18": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La silla de Gilliguayo, 700. La deja girando, así que quema algunas."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_19": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La pajarita de Josebo, 38 calorías. Muy bien llevadas."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_20": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El cuaderno de deudas de Josebo, 310. Las páginas en blanco no cuentan."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_21": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Una bola de ruleta: 9 calorías. Por eso gira tan ligera."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_22": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La gorra de Iván, el portero: 140. Y la cara de pocos amigos, gratis."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_23": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La caja de Graciela con todo lo de dentro: 18.000. Sin lo de dentro, 900."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_24": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La Lucky Lucy, 5.100 calorías. Don Pollo dice que más. Será por el cariño."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_25": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Ese cartel de la pared: 260. El marco aparte."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_26": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El tapete del blackjack, 1.700. El verde engorda poco."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_27": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La jukebox, 3.600 calorías. Con una moneda dentro, 3.601."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_28": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Tu sombra... no, la sombra no tiene. Eso es lo bueno de las sombras."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_29": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El reloj de la pared, 240. Cada hora que pasa, un poquito menos."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_30": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La puerta del sótano, 2.200. Cerrada pesa más."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_31": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El sofá de terciopelo de Beto: 11.000 calorías. Sin Beto encima."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cal_32": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El cubo de basura de las mesas, 480. No me preguntes cómo lo sé."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_police_1": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Ah, por cierto, la policía está en mi casa."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_police_2": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Me acaba de llegar un mensaje. Sigue la policía en mi casa."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_police_3": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Por cierto, me ha llamado el vecino. Dice que la policía sigue en mi casa. Ya les he dicho que hay galletas."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_police_4": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La policía sigue en mi casa. Han puesto música. Bien, mientras estén a gusto."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_police_5": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Nada nuevo. La policía en mi casa, lo de siempre. ¿Qué te estaba diciendo?"
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_police_6": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Me han escrito: la policía está en mi casa otra vez. O todavía. No sé si se han ido en algún momento."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_cristina_look": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Cristina, desde no muy lejos, le mira de reojo."
+    }
+   ],
+   "repeat": true
+  },
+  "patron4": {
+   "lines": [
+    {
+     "s": "patron4",
+     "t": "Yo vengo a partir de las nueve. De día hay demasiada luz y se nos ven las caras a todos."
+    }
+   ],
+   "repeat": true
+  },
+  "patron5": {
+   "lines": [
+    {
+     "s": "patron5",
+     "t": "La noche es para los valientes. Y para los que mañana no madrugan. Yo soy de los dos."
+    }
+   ],
+   "repeat": true
+  },
+  "patron6": {
+   "lines": [
+    {
+     "s": "patron6",
+     "t": "¿Has visto a Gilliguayo? A las siete en punto se pira. Siempre. Nadie sabe adónde. Es rarísimo."
+    }
+   ],
+   "repeat": true
+  },
+  "patron7": {
+   "lines": [
+    {
+     "s": "patron7",
+     "t": "Dicen que Yamu ha calculado las calorías de todo el casino. Del casino entero. Con el aparcamiento."
+    }
+   ],
+   "repeat": true
+  },
+  "day_warn": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Se te cierran los ojos... Son las 3:30. Si no te vas a dormir antes de las 4:00, caerás redondo donde estés."
+    }
+   ],
+   "repeat": true
+  },
+  "day_passout": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Las 4:00. Las luces bailan, el suelo se acerca muy despacio... ¡PLOF!"
+    }
+   ],
+   "repeat": true
+  },
+  "day_wake": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Te despiertas en la entrada, con la marca de la moqueta en la cara. Son las 7:00."
+    },
+    {
+     "s": "doorman",
+     "t": "Anoche te quedaste frito en mitad del casino. Te he traído hasta aquí. Yo no he visto nada, ¿eh?"
+    },
+    {
+     "s": "narrator",
+     "t": "Te faltan {lost} fichas. Alguien te ha registrado los bolsillos."
+    }
+   ],
+   "repeat": true
+  },
+  "day_wake_clean": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Te despiertas en la entrada, con la marca de la moqueta en la cara. Son las 7:00."
+    },
+    {
+     "s": "doorman",
+     "t": "Anoche te quedaste frito en mitad del casino. Por suerte, no llevabas ni una ficha encima."
+    }
+   ],
+   "repeat": true
+  },
+  "day_sleep_early": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Todavía es pronto, pero vuelves a la pensión. La cama cruje como una tragaperras vieja."
+    }
+   ],
+   "repeat": true
+  },
+  "beto_closed": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "El reservado de Beto está vacío: un sofá de terciopelo, migas de canapé y un cartel. «De 22:00 a 4:00. Jo, jo, jo.»"
     }
    ],
    "repeat": true

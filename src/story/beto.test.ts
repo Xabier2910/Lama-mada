@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { createNewSave } from '../core/state';
+import { DAY_LENGTH } from '../core/time';
 import { BETO, accrue, borrow, pay, debt, gameDay, overdue, visitDue, doVisit, roomBlocked, addDebt, minutesLeft } from './beto';
 
-const DAY = BETO.dayMinutes * 60_000;
 
 describe('Beto, el prestamista', () => {
   it('presta fichas y fija la fecha límite', () => {
@@ -12,16 +12,16 @@ describe('Beto, el prestamista', () => {
     expect(d.chips).toBe(before + 2000);
     expect(debt(d)).toBe(2000);
     expect(d.counters.beto_due_day).toBe(gameDay(d) + BETO.termDays);
-    expect(minutesLeft(d)).toBe(BETO.termDays * BETO.dayMinutes + BETO.dayMinutes);
+    expect(minutesLeft(d)).toBe((BETO.termDays + 1) * DAY_LENGTH);
   });
 
   it('los intereses suben cada día de juego', () => {
     const d = createNewSave(0, 'free');
     borrow(d, 1000);
-    d.playTimeMs += DAY;
+    d.time.day += 1;
     accrue(d);
     expect(debt(d)).toBe(Math.ceil(1000 * (1 + BETO.dailyInterest)));
-    d.playTimeMs += 2 * DAY;
+    d.time.day += 2;
     accrue(d);
     expect(debt(d)).toBe(Math.ceil(Math.ceil(1000 * (1 + BETO.dailyInterest)) * Math.pow(1 + BETO.dailyInterest, 2)));
   });
@@ -35,13 +35,13 @@ describe('Beto, el prestamista', () => {
     const d = createNewSave(0, 'story');
     d.flags.has_console = true;
     borrow(d, 500);
-    d.playTimeMs += (BETO.termDays + 1) * DAY;
+    d.time.day += BETO.termDays + 1;
     expect(overdue(d)).toBe(true);
     expect(visitDue(d)).toBe(true);
     expect(doVisit(d, 'bar', ['slots', 'tables', 'bar'])).toEqual({ kind: 'seize', item: 'has_console' });
     expect(d.flags.has_console).toBe(false);
     expect(visitDue(d)).toBe(false); // una visita por día
-    d.playTimeMs += DAY;
+    d.time.day += 1;
     expect(doVisit(d, 'bar', ['slots', 'tables', 'bar'])).toEqual({ kind: 'block', room: 'slots' });
     expect(roomBlocked(d, 'slots')).toBe(true);
     // pagar lo devuelve todo

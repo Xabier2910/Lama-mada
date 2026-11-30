@@ -172,8 +172,17 @@ export class MenuScene extends Phaser.Scene {
           ['oier', 'Oier', 'Mesa de dados', 'Dados y duelo +10%'],
           ['daniel', 'Daniel', 'Salón de tragaperras', 'Tragaperras y arcade +10%'],
           ['ibonardo', 'Ibonardo', 'De máquina en máquina', 'Doble o nada +10%'],
+          ['gilliguayo', 'Gilliguayo', 'De mesa en mesa · hasta las 19:00', ''],
+          ['yamu', 'Yamu', 'Tragaperras y bar · sin prisa', ''],
         ];
-        info.forEach(([id, name, where, bonus], i) => {
+        const pages = Math.ceil(info.length / 4);
+        if (this.page >= pages) this.page = pages - 1;
+        if (pages > 1) {
+          this.add_(new Btn(this, X + 170, 160, '<', () => this.flip(-1), { w: 18, h: 13 }));
+          this.add_(new Btn(this, X + 192, 160, '>', () => this.page < pages - 1 && this.flip(1), { w: 18, h: 13 }));
+          this.add_(mini(this, X, 164, `PAG ${this.page + 1}/${pages}`, 'cyan'));
+        }
+        info.slice(this.page * 4, this.page * 4 + 4).forEach(([id, name, where, bonus], i) => {
           const y = 20 + i * 36;
           if (id === 'ibonardo') {
             const debt = store.counter('ibo_debt');
@@ -187,7 +196,12 @@ export class MenuScene extends Phaser.Scene {
           this.add_(this.add.rectangle(X + 38, y + 18, 150, 6, COL.night0).setOrigin(0).setStrokeStyle(1, COL.grey2));
           this.add_(this.add.rectangle(X + 39, y + 19, (148 * f) / FRIEND_MAX, 4, f >= FRIEND_MAX ? COL.gold : COL.pink).setOrigin(0));
           this.add_(mini(this, X + 192, y + 18, `${f}/${FRIEND_MAX}`, 'gold'));
-          this.add_(mini(this, X + 38, y + 27, f >= FRIEND_MAX ? `BONUS ACTIVO: ${bonus}` : `AL MAXIMO: ${bonus}`.toUpperCase(), f >= FRIEND_MAX ? 'gold' : 'cyan'));
+          if (bonus)
+            this.add_(mini(this, X + 38, y + 27, f >= FRIEND_MAX ? `BONUS ACTIVO: ${bonus}` : `AL MAXIMO: ${bonus}`.toUpperCase(), f >= FRIEND_MAX ? 'gold' : 'cyan'));
+          else if (id === 'gilliguayo')
+            this.add_(mini(this, X + 38, y + 27, `LE HAS VISTO IRSE: ${store.counter('gilli_seen')} VECES`, 'cyan'));
+          else if (id === 'yamu')
+            this.add_(mini(this, X + 38, y + 27, `CALORIAS CONTADAS: ${store.counter('yamu_cal_distinct')} COSAS`, 'cyan'));
         });
         break;
       }

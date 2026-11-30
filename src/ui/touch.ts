@@ -2,6 +2,9 @@
  * Controles táctiles en HTML (joystick virtual + botones E / O / menú).
  * Solo se muestran en dispositivos táctiles. El estado se consulta desde world/controls.ts.
  */
+import { settings } from '../core/settings';
+import { bus } from '../core/events';
+
 export const touch = {
   enabled: false,
   vx: 0,
@@ -19,7 +22,8 @@ export function setTouchMode(m: 'lobby' | 'games' | 'none'): void {
   mode = m;
   const el = document.getElementById('touch');
   if (!el) return;
-  el.classList.toggle('hidden', !touch.enabled || m === 'none');
+  // el joystick y el botón E solo aparecen si están activados en Ajustes (si no, se toca el suelo para andar)
+  el.classList.toggle('hidden', !touch.enabled || m !== 'lobby' || !settings.joystick);
   el.classList.toggle('games', m === 'games');
   if (m !== 'lobby') {
     touch.vx = 0;
@@ -81,4 +85,5 @@ export function initTouch(): void {
   bind('btn-o', 'o');
   bind('btn-menu', 'menu');
   setTouchMode(mode);
+  bus.on('settings', () => setTouchMode(mode));
 }

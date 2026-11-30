@@ -133,3 +133,9 @@ describe('finales', () => {
     expect(checkCond(undefined, story())).toBe(true);
   });
 });
+
+describe('pantalla de objetivos', () => {
+  it('los textos de los requisitos caben en una línea (33 caracteres)', () => {
+    for (const ch of CHAPTERS) for (const r of ch.requirements) expect(r.label.length, r.label).toBeLessThanOrEqual(33);
+  });
+});

@@ -106,6 +106,7 @@ export class CashierScene extends Phaser.Scene {
   }
 
   private close(): void {
+    if (store.flag('tut_cashier_pending')) store.setFlag('tut_cashier_seen');
     sfx('back');
     this.scene.start('Lobby', { room: this.room });
   }

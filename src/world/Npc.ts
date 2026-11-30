@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { TILE } from '../config';
 import { ensureCharAnims } from '../gfx/characters';
 import { mini } from '../ui/widgets';
+import movement from '../data/movement.json';
 
 export type Facing = 'down' | 'up' | 'left' | 'right';
 
@@ -160,6 +161,7 @@ export class Npc {
       return true;
     }
     this.sprite.setVelocity((dx / dist) * speed, (dy / dist) * speed);
+    this.sprite.anims.timeScale = (speed * movement.animFpsPerSpeed) / 8;
     const f: Facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
     this.facing = f;
     this.sprite.setFlipX(f === 'left');
@@ -170,6 +172,7 @@ export class Npc {
 
   stop(): void {
     this.sprite.setVelocity(0, 0);
+    this.sprite.anims.timeScale = 1;
     this.face(this.facing === 'up' ? 'up' : this.facing);
     this.idleAnim();
   }
@@ -206,7 +209,7 @@ export class Npc {
     const x = tx * TILE + 8;
     const y = (ty + 1) * TILE - 2;
     if (Math.hypot(this.sprite.x - x, this.sprite.y - y) > 3 && time - this.stuckSince < 4000) {
-      this.walkTo(x, y, 36);
+      this.walkTo(x, y, movement.npc.hop);
       return;
     }
     this.sprite.setVelocity(0, 0);
@@ -229,7 +232,7 @@ export class Npc {
       this.stuckSince = time;
       this.lastPos = { x: s.x, y: s.y };
     }
-    const arrived = this.walkTo(this.target.x, this.target.y, 28);
+    const arrived = this.walkTo(this.target.x, this.target.y, movement.npc.wander);
     if (Math.hypot(s.x - this.lastPos.x, s.y - this.lastPos.y) > 3) {
       this.lastPos = { x: s.x, y: s.y };
       this.stuckSince = time;
@@ -253,7 +256,7 @@ export class Npc {
         if (time > this.phaseUntil) this.phase = 'toDoor';
         break;
       case 'toDoor':
-        if (this.walkTo(dx, dy - 6, 34)) {
+        if (this.walkTo(dx, dy - 6, movement.npc.doorwalk)) {
           this.phase = 'crouchOut';
           this.phaseUntil = time + 700;
           s.anims.stop();
@@ -290,7 +293,7 @@ export class Npc {
         }
         break;
       case 'back':
-        if (this.walkTo(this.home.x, this.home.y, 34)) {
+        if (this.walkTo(this.home.x, this.home.y, movement.npc.doorwalk)) {
           this.phase = 'idle';
           this.phaseUntil = time + Phaser.Math.Between(14000, 22000);
           this.face('down');

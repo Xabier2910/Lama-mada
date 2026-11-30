@@ -70,5 +70,17 @@ export function generateUiArt(scene: Phaser.Scene): void {
   makeTexture(scene, 'icon-oldchip', 14, 14, (ctx) =>
     pix(ctx, ['....kkkkk.....', '..kkgggggkk...', '.kgwgggggwgk..', '.kggyyyyyggk..', 'kgwyyggggywgk.', 'kggygggggyggk.', 'kgwyggggyywgk.', 'kggyyyyyyyggk.', '.kgwgggggwgk..', '.kkgggggggkk..', '..kkkkkkkkk...'], { k: 'night0', g: 'goldDark', w: 'cream', y: 'gold' }),
   );
+  makeTexture(scene, 'icon-dest', 12, 8, (ctx) =>
+    pix(ctx, ['...cccccc...', '.cc......cc.', 'c..........c', 'c..........c', '.cc......cc.', '...cccccc...'], { c: 'cyan' }, 0, 1),
+  );
+  // iconos de los botones del vestíbulo
+  const hudIcon = (key: string, rows: string[]) => makeTexture(scene, key, 10, 10, (ctx) => pix(ctx, rows, { w: 'white', g: 'gold', c: 'cyan', k: 'night0' }));
+  hudIcon('hud-objectives', ['.gggggggg.', '.gwwwwwwg.', '.gwkkkkwg.', '.gwwwwwwg.', '.gwkkkwwg.', '.gwwwwwwg.', '.gwkkkkwg.', '.gwwwwwwg.', '.gggggggg.', '..........']);
+  hudIcon('hud-help', ['...cccc...', '..cc..cc..', '......cc..', '.....cc...', '....cc....', '....cc....', '..........', '....cc....', '....cc....', '..........']);
+  hudIcon('hud-inventory', ['...gggg...', '..g....g..', '.gggggggg.', '.gwwwwwwg.', '.gwwggwwg.', '.gwwggwwg.', '.gwwwwwwg.', '.gwwwwwwg.', '.gggggggg.', '..........']);
+  hudIcon('hud-menu', ['..........', '.wwwwwwww.', '.wwwwwwww.', '..........', '.wwwwwwww.', '.wwwwwwww.', '..........', '.wwwwwwww.', '.wwwwwwww.', '..........']);
+  makeTexture(scene, 'icon-letter', 12, 9, (ctx) =>
+    pix(ctx, ['kkkkkkkkkkkk', 'kwwwwwwwwwwk', 'kwkwwwwwwkwk', 'kwwkwwwwkwwk', 'kwwwkwwkwwwk', 'kwwwwkkwwwwk', 'kwwwwwwwwwwk', 'kwwwwwwwwwwk', 'kkkkkkkkkkkk'], { k: 'night0', w: 'cream' }),
+  );
   makeTexture(scene, 'px', 1, 1, (ctx) => pix(ctx, ['w'], { w: 'white' }));
 }

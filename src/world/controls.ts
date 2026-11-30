@@ -7,7 +7,7 @@ export class Controls {
 
   constructor(scene: Phaser.Scene) {
     const kb = scene.input.keyboard!;
-    this.keys = kb.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,SPACE,ENTER,O,ESC,J,TAB') as Record<string, Phaser.Input.Keyboard.Key>;
+    this.keys = kb.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,SPACE,ENTER,O,ESC,J,TAB,SHIFT,I') as Record<string, Phaser.Input.Keyboard.Key>;
   }
 
   vector(): { x: number; y: number } {
@@ -24,6 +24,16 @@ export class Controls {
       y /= len;
     }
     return { x, y };
+  }
+
+  /** Correr: Mayúsculas en el teclado o el joystick al máximo. */
+  running(threshold: number): boolean {
+    if (this.keys.SHIFT.isDown) return true;
+    return touch.enabled && Math.hypot(touch.vx, touch.vy) >= threshold;
+  }
+
+  inventory(): boolean {
+    return Phaser.Input.Keyboard.JustDown(this.keys.I);
   }
 
   interact(): boolean {

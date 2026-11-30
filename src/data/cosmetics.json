@@ -1,0 +1,30 @@
+{
+  "_info": "Catálogo de cosméticos por capas (huecos: hair, facial, outfit, accessory). El creador de personaje muestra los objetos con starter=true. La futura Boutique añadirá aquí objetos con precio (price) y se combinarán con lo elegido en el creador. 'render' indica qué dibujo usa; 'params' sus colores ($color = color elegido por el jugador). 'unlock': condición para que aparezca (flag:nombre).",
+  "items": [
+    { "id": "hair_mullet", "slot": "hair", "name": "Mullet", "render": "mullet", "starter": true },
+    { "id": "hair_tupe", "slot": "hair", "name": "Tupé", "render": "tupe", "starter": true },
+    { "id": "hair_rizos", "slot": "hair", "name": "Rizos", "render": "rizos", "starter": true },
+    { "id": "hair_cresta", "slot": "hair", "name": "Cresta", "render": "cresta", "starter": true },
+    { "id": "hair_rapado", "slot": "hair", "name": "Rapado", "render": "rapado", "starter": true },
+    { "id": "hair_coleta", "slot": "hair", "name": "Coleta", "render": "coleta", "starter": true },
+    { "id": "hair_melena", "slot": "hair", "name": "Melena", "render": "melena", "starter": true },
+    { "id": "hair_calvo", "slot": "hair", "name": "Calvo", "render": "calvo", "starter": true },
+
+    { "id": "facial_none", "slot": "facial", "name": "Ninguno", "render": "none", "starter": true },
+    { "id": "facial_bigote", "slot": "facial", "name": "Bigote", "render": "bigote", "starter": true },
+    { "id": "facial_barba", "slot": "facial", "name": "Barba", "render": "barba", "starter": true },
+    { "id": "facial_perilla", "slot": "facial", "name": "Perilla", "render": "perilla", "starter": true },
+
+    { "id": "outfit_tee", "slot": "outfit", "name": "Camiseta y vaqueros", "render": "tee", "params": { "top": "$color", "pants": "blue", "shoes": "white" }, "starter": true },
+    { "id": "outfit_chandal", "slot": "outfit", "name": "Chándal", "render": "tracksuit", "params": { "top": "$color", "pants": "$color", "shoes": "white" }, "starter": true },
+    { "id": "outfit_hawaiana", "slot": "outfit", "name": "Camisa hawaiana", "render": "hawaiian", "params": { "top": "$color", "pants": "cream", "shoes": "brown" }, "starter": true },
+    { "id": "outfit_americana", "slot": "outfit", "name": "Americana barata", "render": "blazer", "params": { "top": "$color", "pants": "night1", "shoes": "night0" }, "starter": true },
+    { "id": "outfit_cazadora", "slot": "outfit", "name": "Cazadora de cuero", "render": "jacket", "params": { "top": "$color", "pants": "night3", "shoes": "night0" }, "starter": true },
+
+    { "id": "acc_none", "slot": "accessory", "name": "Ninguno", "render": "none", "starter": true },
+    { "id": "acc_gafas", "slot": "accessory", "name": "Gafas de sol", "render": "shades", "params": { "color": "night0" }, "starter": true },
+    { "id": "acc_gorra", "slot": "accessory", "name": "Gorra", "render": "cap", "params": { "color": "$color" }, "starter": true },
+    { "id": "acc_cadena", "slot": "accessory", "name": "Cadena", "render": "chain", "params": { "color": "gold" }, "starter": true },
+    { "id": "acc_gafas_ibonardo", "slot": "accessory", "name": "Gafas de flipado", "render": "shades", "params": { "color": "pink" }, "starter": false, "unlock": "flag:has_ibo_glasses" }
+  ]
+}

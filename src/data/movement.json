@@ -1,0 +1,10 @@
+{
+  "_info": "Velocidades de movimiento en píxeles del juego por segundo (el juego mide 320x180). 'speedSetting' multiplica la velocidad del jugador según Ajustes. La animación de pasos va a 'animFpsPerSpeed' frames por cada px/s, para que los pies no patinen.",
+  "player": { "walk": 49, "run": 72 },
+  "speedSetting": { "slow": 0.8, "normal": 1, "fast": 1.25 },
+  "animFpsPerSpeed": 0.14,
+  "doubleTapMs": 320,
+  "doubleTapRadius": 24,
+  "joystickRunThreshold": 0.95,
+  "npc": { "wander": 26, "doorwalk": 30, "hop": 30, "follow": 30 }
+}

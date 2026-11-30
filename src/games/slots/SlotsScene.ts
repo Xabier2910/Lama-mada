@@ -10,6 +10,7 @@ import { sfx } from '../../audio/sfx';
 import { playMusic } from '../../audio/music';
 import { friendBonus } from '../../story/storyState';
 import type { GameId } from '../../config';
+import { OPENING } from '../../scenes/OpeningTutorial';
 
 const CELL = 22;
 const X0 = 105;
@@ -126,7 +127,15 @@ export class SlotsScene extends CasinoScene {
       spin: () => ({ x: 160, y: 158 }),
     };
     if (this.cursed) this.add.image(160, 150, 'portrait-shadow').setScale(0.5).setAlpha(0.4);
-    this.maybeTutorial();
+    if (this.guided) {
+      // primera apuesta del tutorial inicial: apuesta mínima y el portero señala GIRAR
+      this.betIdx = 0;
+      this.refresh();
+      this.startGuide([{ text: OPENING.slotGuide, target: 'spin', wait: 'result' }], 'portrait-doorman', () => {
+        store.setFlag('tut_slot_done');
+        this.launchDialog({ lines: OPENING.slotDone, onEnd: () => this.time.delayedCall(120, () => this.leave()) });
+      });
+    } else this.maybeTutorial();
   }
 
   helpPaytable(): [string, string][] {

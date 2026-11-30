@@ -444,6 +444,18 @@ export function generateWorldArt(scene: Phaser.Scene): void {
     rect(ctx, ox + 3, 23, 12, 5, 'night1');
     rect(ctx, ox + 7, 24, 4, 2, 'gold');
   });
+  // Espejo de cuerpo entero con luces (espejo / peluquería) 16x30
+  makeSheet(scene, 'obj-mirror', 16, 30, 2, (ctx, f, ox) => {
+    rect(ctx, ox + 1, 0, 14, 28, 'goldDark');
+    rect(ctx, ox + 2, 1, 12, 26, 'gold');
+    rect(ctx, ox + 3, 2, 10, 24, 'teal');
+    rect(ctx, ox + 4, 4, 2, 12, 'cyanDark');
+    for (let y = 3; y < 26; y += 5) {
+      dot(ctx, ox + 1, y, (y + f) % 2 ? 'cream' : 'goldDark');
+      dot(ctx, ox + 14, y, (y + f) % 2 ? 'goldDark' : 'cream');
+    }
+    rect(ctx, ox + 3, 28, 10, 2, 'darkBrown');
+  });
   // Guardarropa: perchero con abrigos (32x28)
   makeTexture(scene, 'obj-cloakroom', 32, 28, (ctx) => {
     rect(ctx, 0, 20, 32, 8, 'brown');

@@ -11,6 +11,7 @@ import { Npc, type NpcDef, type Facing } from '../world/Npc';
 import { Controls } from '../world/controls';
 import { T } from '../gfx/tiles';
 import { ensureCharAnims } from '../gfx/characters';
+import { applyPlayerLook } from '../gfx/avatar';
 import { txt, mini, drawPanel } from '../ui/widgets';
 import { PAL, COL } from '../gfx/palette';
 import { sfx } from '../audio/sfx';
@@ -22,6 +23,11 @@ import npcsJson from '../story/npcs.json';
 import { checkCond, type Cond } from '../story/dialogEngine';
 import { toast } from './UIScene';
 import { checkBankruptcy } from '../story/progression';
+import movement from '../data/movement.json';
+import { settings } from '../core/settings';
+import { findPath, nearestFreeAround, type Tile } from '../world/path';
+import { OpeningTutorial, tutorialPending } from './OpeningTutorial';
+import { Btn } from '../ui/widgets';
 import type { DialogData } from './DialogScene';
 
 interface Inter {
@@ -37,7 +43,13 @@ interface Inter {
 /** Escena de juego para cada juego de casino (se registran en la fase 3/4). */
 export const GAME_SCENES: Partial<Record<GameId | 'cashier', string>> = {};
 
-const SPEED = 82;
+const MOVE = movement;
+
+/** Velocidad del jugador según Ajustes (lenta / normal / rápida). */
+function playerSpeed(run: boolean): number {
+  const mult = MOVE.speedSetting[settings.moveSpeed] ?? 1;
+  return (run ? MOVE.player.run : MOVE.player.walk) * mult;
+}
 
 /** Vestíbulo 2D visto desde arriba: salas, NPCs, puertas, objetos y coleccionables. */
 export class LobbyScene extends Phaser.Scene {
@@ -58,6 +70,13 @@ export class LobbyScene extends Phaser.Scene {
   private lastNews = 0;
   private offs: (() => void)[] = [];
   private stepT = 0;
+  /** Rejilla de tiles sólidos (para tocar y andar). */
+  private solid: boolean[][] = [];
+  private path?: { pts: Tile[]; run: boolean; then?: Inter; lastProgress: number; lastDist: number; goal: Tile; retries: number };
+  private lastTap = { t: 0, x: 0, y: 0 };
+  private destMark?: Phaser.GameObjects.Image;
+  private tutorial?: OpeningTutorial;
+  private hudBtns: Record<string, Btn> = {};
 
   constructor() {
     super('Lobby');
@@ -75,6 +94,7 @@ export class LobbyScene extends Phaser.Scene {
     playMusic(this.room.music);
     setTouchMode('lobby');
     this.controls = new Controls(this);
+    applyPlayerLook(this, d.appearance);
     ensureCharAnims(this, 'player');
 
     this.buildMap();
@@ -93,9 +113,15 @@ export class LobbyScene extends Phaser.Scene {
     cam.fadeIn(250, 0, 0, 0);
 
     this.prompt = this.add.image(0, 0, 'icon-e').setDepth(9000).setVisible(false);
+    this.path = undefined;
+    this.destMark = this.add.image(0, 0, 'icon-dest').setDepth(8999).setVisible(false);
+    this.tweens.add({ targets: this.destMark, alpha: 0.3, duration: 250, yoyo: true, repeat: -1 });
+    // tocar el suelo para andar hasta ahí (doble toque = correr); tocar un NPC u objeto para ir e interactuar
+    this.input.on('pointerup', (p: Phaser.Input.Pointer) => this.onTap(p));
     this.offs.push(bus.on('chips', () => this.refreshHud()));
     this.follow = undefined;
     this.events.once('shutdown', () => {
+      this.tutorial?.destroy();
       this.offs.forEach((f) => f());
       this.npcs.forEach((n) => n.destroy());
     });
@@ -103,6 +129,8 @@ export class LobbyScene extends Phaser.Scene {
       this.controls.reset();
       this.busy = false;
       this.refreshHud();
+      setTouchMode('lobby');
+      if (tutorialPending() && !this.tutorial?.active) this.maybeStartTutorial();
     });
 
     store.requestSave('room');
@@ -112,10 +140,12 @@ export class LobbyScene extends Phaser.Scene {
       bus.emit('chips', d.chips);
       this.time.delayedCall(500, () => this.openDialog({ id: bk === 'loan' ? 'tito_loan' : 'chapter_restart' }));
     }
+    this.tutorial = new OpeningTutorial(this as never);
+    this.events.on('open-objectives', () => this.openOverlay('Objectives'));
     if (d.pendingCutscene) {
       const id = d.pendingCutscene;
-      this.time.delayedCall(400, () => this.playCutscene(id));
-    }
+      this.time.delayedCall(400, () => this.playCutscene(id, () => this.maybeStartTutorial()));
+    } else this.time.delayedCall(450, () => this.maybeStartTutorial());
   }
 
   // ------------------------------------------------------------------ mapa
@@ -160,6 +190,7 @@ export class LobbyScene extends Phaser.Scene {
     const cmap = this.make.tilemap({ data: col, tileWidth: TILE, tileHeight: TILE });
     const cts = cmap.addTilesetImage('coltiles', 'coltiles', TILE, TILE, 0, 0)!;
     this.colLayer = cmap.createLayer(0, cts, 0, 0)!.setVisible(false);
+    this.solid = col.map((r) => r.map((v) => v === 1));
     this.colLayer.setCollision(1);
 
     // muebles por carácter
@@ -256,7 +287,7 @@ export class LobbyScene extends Phaser.Scene {
     this.playerShadow = this.add.image(px, py, 'shadow').setAlpha(0.35);
     this.player = this.physics.add.sprite(px, py, 'char-player', 0).setOrigin(0.5, 1);
     const body = this.player.body as Phaser.Physics.Arcade.Body;
-    body.setSize(10, 6).setOffset(3, 10);
+    body.setSize(10, 6).setOffset(3, this.player.height - 6);
     this.physics.add.collider(this.player, this.colLayer);
     this.setFacingFrame();
   }
@@ -343,8 +374,20 @@ export class LobbyScene extends Phaser.Scene {
     mini(this, 318, 11, label, 'pink').setOrigin(1, 0).setScrollFactor(0).setDepth(10001);
     const g2 = this.add.graphics().setScrollFactor(0).setDepth(10000);
     drawPanel(g2, 318 - nt.width - 6, 1, nt.width + 8, 17, 'dark');
-    if (!store.flag('hint_controls')) {
-      const hint = txt(this, 160, 168, touch.enabled ? 'Joystick: mover · E: hablar' : 'E: hablar · O: objetivos · ESC: menú', {
+    // botones de pantalla: objetivos, ayuda, inventario y menú
+    const hb = (id: string, icon: string, y: number, fn: () => void) => {
+      const b = new Btn(this, 298, y, '', fn, { w: 20, h: 17 });
+      b.add(this.add.image(10, 9, icon));
+      b.setScrollFactor(0).setDepth(10002);
+      this.hudBtns[id] = b;
+    };
+    this.hudBtns = {};
+    hb('objectives', 'hud-objectives', 21, () => !this.busy && this.openOverlay('Objectives'));
+    hb('help', 'hud-help', 40, () => !this.busy && this.openOverlay('Menu', { tab: 'help' }));
+    hb('inventory', 'hud-inventory', 59, () => !this.busy && this.openOverlay('Inventory'));
+    hb('menu', 'hud-menu', 78, () => !this.busy && this.openOverlay('Menu'));
+    if (!store.flag('hint_controls') && !tutorialPending()) {
+      const hint = txt(this, 150, 168, touch.enabled ? 'Toca el suelo para andar' : 'Toca o usa WASD · E: hablar', {
         origin: [0.5, 0],
         color: PAL.white,
       })
@@ -386,6 +429,7 @@ export class LobbyScene extends Phaser.Scene {
     }
 
     if (this.follow) this.updateFollow(time);
+    this.tutorial?.update(time);
 
     if (this.busy) {
       this.player.setVelocity(0, 0);
@@ -393,16 +437,27 @@ export class LobbyScene extends Phaser.Scene {
       return;
     }
 
-    const v = this.controls.vector();
-    this.player.setVelocity(v.x * SPEED, v.y * SPEED);
+    let v = this.controls.vector();
+    let run = this.controls.running(MOVE.joystickRunThreshold);
+    if (v.x || v.y) {
+      this.cancelPath();
+    } else if (this.path) {
+      const step = this.followPath(time);
+      v = step.v;
+      run = step.run;
+    }
+    const speed = playerSpeed(run);
+    this.player.setVelocity(v.x * speed, v.y * speed);
     if (v.x || v.y) {
       if (Math.abs(v.x) > Math.abs(v.y)) this.facing = v.x > 0 ? 'right' : 'left';
       else this.facing = v.y > 0 ? 'down' : 'up';
       const anim = this.facing === 'down' ? 'player-walk-down' : this.facing === 'up' ? 'player-walk-up' : 'player-walk-side';
       this.player.play(anim, true);
+      // la animación de pasos va acorde con la velocidad (sin patinar)
+      this.player.anims.timeScale = (speed * MOVE.animFpsPerSpeed) / 8;
       this.player.setFlipX(this.facing === 'left');
       this.stepT += delta;
-      if (this.stepT > 260) {
+      if (this.stepT > 18000 / speed) {
         this.stepT = 0;
         sfx('step');
       }
@@ -431,11 +486,130 @@ export class LobbyScene extends Phaser.Scene {
     if (this.controls.objectives()) this.openOverlay('Objectives');
     if (this.controls.journal()) this.openOverlay('Menu', { tab: 'journal' });
     if (this.controls.menu()) this.openOverlay('Menu');
+    if (this.controls.inventory()) this.openOverlay('Inventory');
 
     if (time - this.lastPosSave > 500) {
       this.lastPosSave = time;
       store.d.pos = { x: Math.round(this.player.x), y: Math.round(this.player.y) };
     }
+  }
+
+  // ------------------------------------------------------------------ tocar para andar
+
+  private playerTile(): Tile {
+    return { x: Math.floor(this.player.x / TILE), y: Math.floor((this.player.y - 3) / TILE) };
+  }
+
+  private onTap(p: Phaser.Input.Pointer): void {
+    if (this.busy || this.scene.isActive('Dialog') || p.getDistance() > 12) return;
+    if (this.tutorial?.consumeTap()) return;
+    const wx = p.worldX;
+    const wy = p.worldY;
+    const now = this.time.now;
+    const dbl = now - this.lastTap.t < MOVE.doubleTapMs && Math.hypot(wx - this.lastTap.x, wy - this.lastTap.y) < MOVE.doubleTapRadius;
+    this.lastTap = { t: now, x: wx, y: wy };
+    const from = this.playerTile();
+    // ¿has tocado un NPC u objeto?
+    const hit = this.inters.find((it) => !it.hidden?.() && wx >= it.x - 4 && wx <= it.x + it.w + 4 && wy >= it.y - 10 && wy <= it.y + it.h + 4);
+    let goal: Tile | null;
+    if (hit) {
+      const rect = { x: Math.floor(hit.x / TILE), y: Math.floor(hit.y / TILE), w: Math.max(1, Math.round(hit.w / TILE)), h: Math.max(1, Math.round(hit.h / TILE)) };
+      if (hit.npc) {
+        rect.x = Math.floor(hit.npc.sprite.x / TILE);
+        rect.y = Math.floor((hit.npc.sprite.y - 3) / TILE);
+        rect.w = 1;
+        rect.h = 1;
+      }
+      // si ya estás al lado, interactúa directamente
+      if (this.findTarget() === hit) {
+        this.cancelPath();
+        hit.run();
+        return;
+      }
+      goal = nearestFreeAround(this.solid, rect, from);
+    } else {
+      goal = { x: Math.floor(wx / TILE), y: Math.floor(wy / TILE) };
+      if (this.solid[goal.y]?.[goal.x] !== false) goal = nearestFreeAround(this.solid, { ...goal, w: 1, h: 1 }, from);
+    }
+    if (!goal) return;
+    const pts = findPath(this.solid, from, goal);
+    if (!pts) return;
+    if (!pts.length && hit) {
+      this.faceTowards(hit.x + hit.w / 2, hit.y + hit.h / 2);
+      hit.run();
+      return;
+    }
+    // el primer paso: centrarse en la casilla actual si hace falta
+    this.path = { pts, run: dbl, then: hit, lastProgress: this.time.now, lastDist: Infinity, goal, retries: 0 };
+    this.destMark?.setPosition(goal.x * TILE + 8, goal.y * TILE + 8).setVisible(!hit);
+    this.events.emit('tap-move', goal);
+  }
+
+  /** Ruta nueva hasta `goal` tratando como obstáculo las casillas ocupadas por NPCs. */
+  private repath(goal: Tile): Tile[] | null {
+    const grid = this.solid.map((r) => [...r]);
+    for (const n of this.npcs) {
+      if (n.hidden) continue;
+      const nx = Math.floor(n.sprite.x / TILE);
+      const ny = Math.floor((n.sprite.y - 3) / TILE);
+      if (grid[ny]?.[nx] !== undefined && !(nx === goal.x && ny === goal.y)) grid[ny][nx] = true;
+    }
+    return findPath(grid, this.playerTile(), goal);
+  }
+
+  private cancelPath(): void {
+    this.path = undefined;
+    this.destMark?.setVisible(false);
+  }
+
+  private faceTowards(x: number, y: number): void {
+    const dx = x - this.player.x;
+    const dy = y - (this.player.y - 6);
+    this.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
+    this.setFacingFrame();
+  }
+
+  /** Avanza por el camino marcado; devuelve la dirección a seguir. */
+  private followPath(time: number): { v: { x: number; y: number }; run: boolean } {
+    const path = this.path!;
+    const t = path.pts[0];
+    if (!t) {
+      const then = path.then;
+      this.cancelPath();
+      if (then) {
+        this.faceTowards(then.x + then.w / 2, then.y + then.h / 2);
+        then.run();
+      }
+      return { v: { x: 0, y: 0 }, run: false };
+    }
+    const tx = t.x * TILE + 8;
+    const ty = t.y * TILE + 12;
+    const dx = tx - this.player.x;
+    const dy = ty - this.player.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 2) {
+      path.pts.shift();
+      path.lastProgress = time;
+      path.lastDist = Infinity;
+      return this.followPath(time);
+    }
+    if (dist < path.lastDist - 0.5) {
+      path.lastDist = dist;
+      path.lastProgress = time;
+    } else if (time - path.lastProgress > 600) {
+      // atascado (un NPC en medio): se busca otra ruta esquivando a los NPCs
+      const pts = path.retries < 3 ? this.repath(path.goal) : null;
+      if (!pts) {
+        this.cancelPath();
+        return { v: { x: 0, y: 0 }, run: false };
+      }
+      path.pts = pts;
+      path.retries++;
+      path.lastProgress = time;
+      path.lastDist = Infinity;
+      return this.followPath(time);
+    }
+    return { v: { x: dx / dist, y: dy / dist }, run: path.run };
   }
 
   private findTarget(): Inter | null {
@@ -462,6 +636,7 @@ export class LobbyScene extends Phaser.Scene {
 
   private changeRoom(door: DoorDef): void {
     if (this.busy) return;
+    this.cancelPath();
     this.busy = true;
     sfx('door');
     this.player.setVelocity(0, 0);
@@ -476,6 +651,7 @@ export class LobbyScene extends Phaser.Scene {
   }
 
   openDialog(data: DialogData, after?: (out: ActionOutcome) => void): void {
+    this.cancelPath();
     this.busy = true;
     this.prompt.setVisible(false);
     this.scene.launch('Dialog', {
@@ -492,6 +668,11 @@ export class LobbyScene extends Phaser.Scene {
   }
 
   talkTo(id: string, npc?: Npc): void {
+    if (this.tutorial?.handleTalk(id)) return;
+    if (id === 'cashier' && this.tutorial?.active && this.tutorial.step?.id === 'cashier') {
+      this.openGame('cashier');
+      return;
+    }
     const n = npc ?? this.npc(id);
     const dialog = pickDialog(DIALOGS, id, store.d);
     if (!dialog) return;
@@ -512,6 +693,11 @@ export class LobbyScene extends Phaser.Scene {
   private runInteraction(it: Interaction): void {
     switch (it.type) {
       case 'game':
+        if (it.variant === 'tutorial') {
+          const guided = !!this.tutorial?.active && this.tutorial.step?.id === 'slot';
+          this.openGame('slots', 'tutorial', { guided });
+          break;
+        }
         if (it.game === 'holdem' && store.d.mode === 'story' && store.d.chapter <= 5) {
           this.talkTo('txomin');
           break;
@@ -551,6 +737,11 @@ export class LobbyScene extends Phaser.Scene {
       case 'lucy':
         dialog = 'lucy_inspect';
         break;
+      case 'mirror':
+        store.d.pos = { x: Math.round(this.player.x), y: Math.round(this.player.y) };
+        store.requestSave('mirror');
+        this.scene.start('Creator', { mode: 'mirror', room: this.room.id });
+        return;
       case 'exit':
         if (q('rescue') === 'active' && store.flag('ibo_debt_paid') && !store.flag('ibo_fresh_air')) dialog = 'ibo_fresh_air';
         break;
@@ -607,12 +798,50 @@ export class LobbyScene extends Phaser.Scene {
     }
   }
 
-  private playCutscene(id: string): void {
+  private maybeStartTutorial(): void {
+    if (tutorialPending() && !this.tutorial?.active && !this.busy) this.tutorial?.start();
+  }
+
+  // ---- lo que necesita el tutorial inicial ----
+  roomId(): string {
+    return this.room.id;
+  }
+  playerPos(): { x: number; y: number } {
+    return { x: this.player.x, y: this.player.y };
+  }
+  npcPos(id: string): { x: number; y: number } | null {
+    const n = this.npc(id);
+    return n ? { x: n.sprite.x, y: n.sprite.y - n.sprite.height + 18 } : null;
+  }
+  objPos(id: string): { x: number; y: number } | null {
+    const o = this.room.objects.find((x) => x.id === id);
+    return o ? { x: o.x * TILE + (o.w * TILE) / 2, y: o.y * TILE - 12 } : null;
+  }
+  hudPos(id: string): { x: number; y: number } | null {
+    if (id === 'floppy') return { x: 310, y: 162 };
+    const b = this.hudBtns[id];
+    return b ? { x: b.x + b.bw / 2, y: b.y } : null;
+  }
+  addLetter(onPick: () => void): void {
+    if (store.flag('has_letter')) return onPick();
+    const x = 8 * TILE + 8;
+    const y = 9 * TILE + 10;
+    const img = this.add.image(x, y, 'icon-letter').setDepth(y);
+    this.tweens.add({ targets: img, y: y - 2, duration: 500, yoyo: true, repeat: -1 });
+    const it = this.addInter(8 * TILE, 9 * TILE, TILE, TILE, () => {
+      img.destroy();
+      this.inters = this.inters.filter((i) => i !== it);
+      onPick();
+    });
+  }
+
+  private playCutscene(id: string, then?: () => void): void {
     const d = store.d;
     d.pendingCutscene = null;
     store.requestSave('cutscene');
-    if (!DIALOGS.dialogs[id]) return;
+    if (!DIALOGS.dialogs[id]) return then?.();
     this.openDialog({ id }, () => {
+      then?.();
       if (!/^ch\d_end$/.test(id)) return;
       // efecto de puerta que se abre en la sala actual (si está aquí)
       sfx('unlock');
@@ -681,7 +910,7 @@ export class LobbyScene extends Phaser.Scene {
       }
     } else {
       const t = f.path[f.idx];
-      if (f.npc.walkTo(t.x, t.y, 32)) {
+      if (f.npc.walkTo(t.x, t.y, movement.npc.follow)) {
         f.idx++;
         if (f.idx >= f.path.length) return this.endFollow('cruz_reveal');
       }

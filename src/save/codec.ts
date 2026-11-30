@@ -3,6 +3,7 @@ import { createNewSave, SAVE_VERSION } from '../core/state';
 import { ROOM_IDS } from '../config';
 import { checksum } from './checksum';
 import { migrate } from './migrations';
+import { sanitizeAppearance } from '../core/appearance';
 
 /** Lo que se guarda realmente en disco. `sum` se calcula sobre `data` tal y como se escribe. */
 export interface Envelope {
@@ -66,6 +67,7 @@ export function decodeEnvelope(raw: unknown): DecodeResult {
   try {
     const before = (env.data as any).version;
     data = fillDefaults(migrate(env.data as Record<string, any>));
+    data.appearance = sanitizeAppearance(data.appearance);
     migrated = before !== data.version;
   } catch {
     return { ok: false, reason: 'version' };

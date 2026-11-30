@@ -39,14 +39,22 @@ Genera la carpeta `dist/` (rutas relativas, funciona en la raíz o en una subcar
   `https://USUARIO.github.io/lama-mada/` (la base se toma de la configuración de Pages; en local se usa `./`).
   Se puede añadir a la pantalla de inicio del iPad/iPhone desde Safari (Compartir → Añadir a pantalla de inicio).
 
+## Primeros pasos
+
+- **Nueva partida** abre el vestuario: nombre, cuerpo, piel, cara, pelo, vello, ropa y accesorio por capas
+  (botón DADO para aleatorio y DESHACER). Luego se puede cambiar en el espejo de la entrada
+  (ropa gratis; pelo y cara en la peluquería por fichas).
+- Después, Bruno el portero da un tutorial corto (saltable y repetible desde Ajustes).
+
 ## Controles
 
 | Acción | Teclado | Táctil |
 |---|---|---|
-| Moverse | WASD / flechas | Joystick virtual |
+| Moverse | WASD / flechas (Mayús: correr) | Tocar el suelo (doble toque: correr) o joystick (Ajustes) |
 | Interactuar / avanzar diálogo | E, Espacio, Enter | Botón E |
-| Objetivos | O | Botón O |
-| Menú (diario, misiones, logros, ajustes) | Esc (J abre el diario) | Botón ≡ |
+| Objetivos | O | Botón de la derecha |
+| Inventario | I | Botón de la derecha |
+| Menú (diario, misiones, logros, ajustes) | Esc (J abre el diario) | Botón de la derecha |
 | Ayuda del juego | H o botón ? | Botón ? |
 | Fichas de la bandeja | 1-7 | Tocar ficha |
 | Depuración (solo `npm run dev`) | F9 | — |
@@ -85,6 +93,8 @@ Todo el contenido editable está en `src/story/`:
 | `quests.json` | Misiones secundarias y sus pasos |
 | `tutorials.json` | Tutoriales de Daniel, práctica guiada, ayuda en 4 pestañas y pistas |
 | `achievements.json` | Logros |
+| `../data/cosmetics.json` | Catálogo de cosméticos por capas (creador de personaje y futura Boutique) |
+| `../data/movement.json` | Velocidades de andar, correr y de los NPCs |
 
 Los textos de la interfaz están en `src/i18n/` (español por defecto e inglés). Los textos de historia admiten
 `{ "es": "...", "en": "..." }`; los que solo tienen español se muestran en español en ambos idiomas.

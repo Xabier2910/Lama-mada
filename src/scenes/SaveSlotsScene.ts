@@ -5,7 +5,7 @@ import type { SaveData, SaveSummary } from '../core/state';
 import { formatChips, formatPlayTime } from '../core/state';
 import { exportCode } from '../save/codec';
 import { Btn, Menu, txt, panel, confirmBox, messageBox, mini } from '../ui/widgets';
-import { promptText, showCode } from '../ui/htmlModal';
+import { showCode } from '../ui/htmlModal';
 import { PAL } from '../gfx/palette';
 import { sfx } from '../audio/sfx';
 import { SLOT_COUNT } from '../config';
@@ -115,14 +115,13 @@ export class SaveSlotsScene extends Phaser.Scene {
   }
 
   private async newGame(slot: number): Promise<void> {
-    if (this.menu) this.menu.active = false;
-    const name = await promptText(t('name.prompt'), t('name.default'), { maxLength: 12 });
-    if (this.menu) this.menu.active = true;
-    if (name === null) return;
     this.busy = true;
     await store.saves.delete(slot);
-    await store.newGame(slot, this.purpose === 'new-free' ? 'free' : 'story', name.trim() || t('name.default'));
-    this.startGame();
+    await store.newGame(slot, this.purpose === 'new-free' ? 'free' : 'story', t('name.default'));
+    // primero, el creador de personaje (el nombre se escribe allí)
+    sfx('coin');
+    this.cameras.main.fadeOut(300, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('Creator', { mode: 'new' }));
   }
 
   private async importInto(slot: number): Promise<void> {

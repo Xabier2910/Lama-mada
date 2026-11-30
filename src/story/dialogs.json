@@ -475,15 +475,7 @@
     },
     {
      "s": "narrator",
-     "t": "Tú llegas con 1.000 fichas en el bolsillo y una carta sin remite:"
-    },
-    {
-     "s": "narrator",
-     "t": "\"La casa siempre gana... hasta esta noche.\""
-    },
-    {
-     "s": "player",
-     "t": "Vale. Pues a ver quién gana."
+     "t": "Tú llegas con 1.000 fichas en el bolsillo y una carta sin remite que alguien te dejó en el buzón."
     }
    ],
    "important": true

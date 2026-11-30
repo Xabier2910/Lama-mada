@@ -1,4 +1,5 @@
 import { SAVE_VERSION, JACKPOT_SEED } from '../core/state';
+import { defaultAppearance } from '../core/appearance';
 
 /**
  * Migraciones de guardado. Cada entrada transforma un guardado de la versión N a la N+1.
@@ -23,6 +24,15 @@ export const MIGRATIONS: Record<number, (d: Raw) => Raw> = {
     return out;
   },
 };
+
+// v2 -> v3: aparece el creador de personaje y el tutorial inicial.
+// Las partidas existentes reciben el personaje por defecto y no repiten el tutorial.
+MIGRATIONS[2] = (d) => ({
+  ...d,
+  appearance: d.appearance ?? defaultAppearance(),
+  flags: { ...(d.flags ?? {}), creator_done: true, tutorial_done: true },
+  version: 3,
+});
 
 export function migrate(raw: Raw): Raw {
   let d = { ...raw };

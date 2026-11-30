@@ -2,6 +2,14 @@
   "_info": "Logros. 'when' usa las mismas condiciones que los diálogos (counterMin, chipsMin, friendMin, collectiblesMin, flag...). 'special': biggestWin, playTime (minutos), allGames, ending.",
   "achievements": [
     {
+      "id": "welcome",
+      "name": "Bienvenido al Lama Mada",
+      "desc": "Completa el tutorial inicial con el portero.",
+      "when": {
+        "flag": "tutorial_completed"
+      }
+    },
+    {
       "id": "first_win",
       "name": "Primera victoria",
       "desc": "Gana tu primera ronda.",

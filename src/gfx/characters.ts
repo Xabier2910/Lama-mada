@@ -65,29 +65,29 @@ export const CHARS: CharSpec[] = [
   { key: 'daniel', h: 14, headW: 10, headH: 8, bodyW: 12, bodyH: 4, legH: 2, legW: 3, hair: 'mop', skin: 'skin1', hairC: 'darkBrown', hairHi: 'brown', shirt: 'feltDark', accent: 'feltLight', pants: 'night3', shoes: 'red', extras: ['glasses', 'backpack'] },
 ];
 
-type Buf = (string | null)[][];
+export type Buf = (string | null)[][];
 
-function newBuf(w: number, h: number): Buf {
+export function newBuf(w: number, h: number): Buf {
   return Array.from({ length: h }, () => Array<string | null>(w).fill(null));
 }
 
-function fill(b: Buf, x: number, y: number, w: number, h: number, c: PalName | string): void {
+export function fill(b: Buf, x: number, y: number, w: number, h: number, c: PalName | string): void {
   const col = (PAL as Record<string, string>)[c] ?? c;
   for (let j = Math.max(0, Math.floor(y)); j < Math.min(b.length, Math.floor(y + h)); j++)
     for (let i = Math.max(0, Math.floor(x)); i < Math.min(b[0].length, Math.floor(x + w)); i++) b[j][i] = col;
 }
 
-function px(b: Buf, x: number, y: number, c: PalName | string): void {
+export function px(b: Buf, x: number, y: number, c: PalName | string): void {
   fill(b, x, y, 1, 1, c);
 }
 
 /** Rectángulo con esquinas redondeadas (1 px). */
-function blob(b: Buf, x: number, y: number, w: number, h: number, c: PalName): void {
+export function blob(b: Buf, x: number, y: number, w: number, h: number, c: PalName): void {
   fill(b, x + 1, y, w - 2, h, c);
   fill(b, x, y + 1, w, h - 2, c);
 }
 
-function outlineBuf(b: Buf, color: string): Buf {
+export function outlineBuf(b: Buf, color: string): Buf {
   const h = b.length;
   const w = b[0].length;
   const out = b.map((r) => [...r]);
@@ -362,7 +362,7 @@ function drawChar(s: CharSpec, dir: Dir, step: number, mode: 'normal' | 'idle' |
   return outlineBuf(b, PAL.night0);
 }
 
-function blit(ctx: CanvasRenderingContext2D, b: Buf, ox: number, oy: number): void {
+export function blit(ctx: CanvasRenderingContext2D, b: Buf, ox: number, oy: number): void {
   for (let y = 0; y < b.length; y++)
     for (let x = 0; x < b[0].length; x++) {
       const c = b[y][x];
@@ -438,7 +438,7 @@ const PORTRAIT_SHAPES: Record<string, PortraitSpec> = {
   ibonardo_ok: { bg: ['teal', 'cyanDark'], faceW: 12, faceH: 15 },
 };
 
-function ellipse(ctx: CanvasRenderingContext2D, cx: number, cy: number, rx: number, ry: number, c: PalName | string): void {
+export function ellipse(ctx: CanvasRenderingContext2D, cx: number, cy: number, rx: number, ry: number, c: PalName | string): void {
   for (let y = -ry; y <= ry; y++)
     for (let x = -rx; x <= rx; x++) if ((x * x) / (rx * rx) + (y * y) / (ry * ry) <= 1.05) dot(ctx, cx + x, cy + y, c);
 }

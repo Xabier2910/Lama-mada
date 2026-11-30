@@ -1,5 +1,5 @@
 {
- "_info": "Tutoriales de Daniel y ayuda de cada juego. intro: explicación paso a paso. practice: pasos de la ronda guiada (target = dónde señala la flecha, wait = acción que la completa). help: 4 pestañas (how, bets, pays, tips). 'pays' puede ser una lista de filas o 'paytable'/'ranking' para usar la tabla del propio juego. hints: pistas contextuales.",
+ "_info": "Tutoriales de Daniel y ayuda de cada juego. intro: explicación paso a paso. practice: pasos de la ronda guiada (target = dónde señala la flecha, wait = acción que la completa). help: 4 pestañas (how, bets, pays, tips). 'pays' puede ser una lista de filas o 'paytable'/'ranking' para usar la tabla del propio juego. hints: pistas contextuales. 'opening' es el tutorial inicial del portero ({name} = nombre del jugador). target: tile [x,y], npc, obj (objeto de la sala) o hud (objectives, help, inventory, menu, floppy). tap: avanza al tocar la pantalla. story: solo en modo historia.",
  "games": {
   "blackjack": {
    "title": "Blackjack",
@@ -767,5 +767,148 @@
    "practice": [],
    "hints": {}
   }
+ },
+ "opening": {
+  "title": "Tutorial inicial",
+  "skipButton": "SALTAR TUTORIAL",
+  "skipConfirm": "¿Saltar el tutorial? Podrás repetirlo desde Ajustes.",
+  "tapToContinue": "TOCA PARA SEGUIR",
+  "steps": [
+   {
+    "id": "move",
+    "text": "¡Bienvenido a Lama Mada, {name}! Soy Bruno, el portero. Toca el suelo para andar hasta ahí (o usa WASD/flechas). Ve hasta la marca brillante.",
+    "target": {
+     "tile": [
+      10,
+      7
+     ]
+    }
+   },
+   {
+    "id": "talk",
+    "text": "Muy bien. Para hablar con alguien, tócalo (o acércate y pulsa E). Ven a hablar conmigo.",
+    "target": {
+     "npc": "doorman"
+    }
+   },
+   {
+    "id": "letter",
+    "text": "Se te ha caído algo al entrar... Toca la carta del suelo para recogerla.",
+    "target": {
+     "tile": [
+      8,
+      9
+     ]
+    },
+    "story": true
+   },
+   {
+    "id": "cashier",
+    "text": "Esa es la caja de Paqui: allí cambias fichas y eliges con cuáles juegas. Tócala y echa un vistazo.",
+    "target": {
+     "npc": "cashier"
+    }
+   },
+   {
+    "id": "btn_objectives",
+    "text": "Arriba a la derecha tienes cuatro botones. El primero es OBJETIVOS (tecla O): lo que tienes que conseguir en cada capítulo.",
+    "target": {
+     "hud": "objectives"
+    },
+    "tap": true
+   },
+   {
+    "id": "btn_help",
+    "text": "El segundo es AYUDA: reglas, apuestas y pagos de cada juego, explicados por Daniel.",
+    "target": {
+     "hud": "help"
+    },
+    "tap": true
+   },
+   {
+    "id": "btn_inventory",
+    "text": "El tercero es el INVENTARIO (tecla I): lo que llevas encima.",
+    "target": {
+     "hud": "inventory"
+    },
+    "tap": true
+   },
+   {
+    "id": "btn_menu",
+    "text": "Y el cuarto, el MENÚ (Esc): diario, misiones, amigos, logros y ajustes.",
+    "target": {
+     "hud": "menu"
+    },
+    "tap": true
+   },
+   {
+    "id": "save",
+    "text": "¿Ves el disquete de abajo a la derecha? Cuando parpadea, la partida se está guardando sola. Aquí no hay botón de guardar: se guarda todo, siempre.",
+    "target": {
+     "hud": "floppy"
+    },
+    "tap": true
+   },
+   {
+    "id": "slot",
+    "text": "Y ahora, tu primera apuesta. Toca esa tragaperras de ahí.",
+    "target": {
+     "obj": "tutslot"
+    }
+   }
+  ],
+  "doormanTalk": [
+   {
+    "s": "doorman",
+    "t": "Así se habla con la gente. Fácil, ¿eh? Unos te contarán cosas, otros te pedirán favores... y alguno te pedirá fichas."
+   },
+   {
+    "s": "player",
+    "t": "¿Y tú qué haces aquí, Bruno?"
+   },
+   {
+    "s": "doorman",
+    "t": "Pedir el DNI. A un chaval con orejas de soplillo, sobre todo. Ya lo conocerás."
+   }
+  ],
+  "letter": [
+   {
+    "s": "narrator",
+    "t": "Es la carta sin remite que te trajo hasta aquí. Dentro, una sola frase escrita a máquina:"
+   },
+   {
+    "s": "narrator",
+    "t": "\"La casa siempre gana... hasta esta noche.\""
+   },
+   {
+    "s": "player",
+    "t": "Vale. Pues a ver quién gana."
+   }
+  ],
+  "slotGuide": "Pulsa GIRAR. Va con la apuesta mínima: 10 fichas en total. Tranquilo, que no muerde.",
+  "slotDone": [
+   {
+    "s": "doorman",
+    "t": "¡Eso es! Ganes o pierdas, así se juega. Ahora vuelve a la entrada, que te presento a alguien."
+   }
+  ],
+  "daniel": [
+   {
+    "s": "doorman",
+    "t": "Mira, este es Daniel. Se sabe las probabilidades de todo el casino. Literalmente de todo."
+   },
+   {
+    "s": "daniel",
+    "t": "Hola, {name}. Cuando te sientes en una mesa por primera vez, apareceré para explicarte el juego paso a paso. Si quieres, con una ronda de práctica."
+   },
+   {
+    "s": "daniel",
+    "t": "Y cuando tengas dudas, pulsa el botón de ayuda. Las matemáticas no muerden. La casa, a veces sí."
+   },
+   {
+    "s": "doorman",
+    "t": "Pues eso es todo. Bienvenido a Lama Mada. Suerte, {name}... la vas a necesitar."
+   }
+  ]
  }
 }

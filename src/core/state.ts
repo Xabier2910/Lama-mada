@@ -1,5 +1,6 @@
 import type { GameId, RoomId, Denom } from '../config';
 import { STORY_START_CHIPS, FREE_START_CHIPS } from '../config';
+import { defaultAppearance, type Appearance } from './appearance';
 
 export type GameMode = 'story' | 'free';
 export type Ending = 'good' | 'normal' | 'bad';
@@ -45,12 +46,14 @@ export interface SaveData {
   endings: Ending[];
 
   /** Denominaciones visibles en la bandeja de apuestas. */
+  /** Aspecto del personaje por capas (creador de personaje / espejo / futura Boutique). */
+  appearance: Appearance;
   tray: Denom[];
   lastDailyRefill: string | null;
   progressiveJackpot: number;
 }
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 export const JACKPOT_SEED = 50_000;
 
 export function emptyStats(): GameStats {
@@ -84,6 +87,7 @@ export function createNewSave(slot: number, mode: GameMode, name = 'Forastero', 
     biggestWin: 0,
     achievements: [],
     endings: [],
+    appearance: defaultAppearance(),
     tray: [5, 25, 100, 500],
     lastDailyRefill: null,
     progressiveJackpot: JACKPOT_SEED,

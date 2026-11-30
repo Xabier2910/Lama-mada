@@ -15,6 +15,10 @@ export interface Settings {
   timeReminderMin: number;
   /** Pistas contextuales de Daniel durante el juego. */
   hints: boolean;
+  /** Velocidad de movimiento del personaje. */
+  moveSpeed: 'slow' | 'normal' | 'fast';
+  /** Joystick virtual en pantallas táctiles (si no, se toca el suelo para andar). */
+  joystick: boolean;
 }
 
 const KEY = 'lama-mada:settings';
@@ -28,6 +32,8 @@ export const DEFAULT_SETTINGS: Settings = {
   lossLimit: 0,
   timeReminderMin: 30,
   hints: true,
+  moveSpeed: 'normal',
+  joystick: false,
 };
 
 function load(): Settings {

@@ -37,6 +37,12 @@ export abstract class CasinoScene extends Phaser.Scene {
   protected practice = false;
   protected practiceChips = PRACTICE_CHIPS;
   private practiceSteps: PracticeStep[] = [];
+  /** Guía con fichas reales (tutorial inicial del portero). */
+  protected guiding = false;
+  /** La escena se abrió desde el tutorial inicial. */
+  protected guided = false;
+  private guidePortrait = 'portrait-daniel';
+  private onGuideEnd?: () => void;
   private practiceIdx = 0;
   private tutObjs: Phaser.GameObjects.GameObject[] = [];
   private tutArrow?: Phaser.GameObjects.Image;
@@ -51,9 +57,12 @@ export abstract class CasinoScene extends Phaser.Scene {
     return this.gameId;
   }
 
-  init(data: { room?: RoomId; variant?: string } = {}): void {
+  init(data: { room?: RoomId; variant?: string; guided?: boolean } = {}): void {
     this.room = data.room ?? store.d.room;
     this.variant = data.variant;
+    this.guided = !!data.guided;
+    this.guiding = false;
+    this.guidePortrait = 'portrait-daniel';
     this.inRound = false;
     this.offs = [];
     this.practice = false;
@@ -148,6 +157,16 @@ export abstract class CasinoScene extends Phaser.Scene {
     } satisfies DialogData);
   }
 
+  /** Guía paso a paso con fichas de verdad (la usa el tutorial inicial). */
+  protected startGuide(steps: PracticeStep[], portrait: string, onEnd: () => void): void {
+    this.guiding = true;
+    this.practiceSteps = steps;
+    this.practiceIdx = 0;
+    this.guidePortrait = portrait;
+    this.onGuideEnd = onEnd;
+    this.showPracticeStep();
+  }
+
   protected startPractice(): void {
     const tut = tutorial(this.tutorialId());
     if (!tut?.practice.length) return;
@@ -174,7 +193,7 @@ export abstract class CasinoScene extends Phaser.Scene {
     const t = txt(this, 40, 22, step.text, { wrap: 236, color: PAL.white }).setDepth(951);
     const h = Math.max(30, t.height + 10);
     drawPanel(g, 2, 17, 280, h, 'gold');
-    const p = this.add.image(5, 18, 'portrait-daniel').setOrigin(0).setDepth(951).setScale(1);
+    const p = this.add.image(5, 18, this.practice ? 'portrait-daniel' : this.guidePortrait).setOrigin(0).setDepth(951).setScale(1);
     p.setCrop(0, 0, 32, Math.min(32, h - 2));
     this.tutObjs.push(g, t, p);
     const target = this.tutTargets[step.target]?.();
@@ -188,12 +207,16 @@ export abstract class CasinoScene extends Phaser.Scene {
 
   /** Los juegos avisan de lo que hace el jugador; la práctica avanza si coincide. */
   protected tutEvent(name: string): void {
-    if (!this.practice) return;
+    if (!this.practice && !this.guiding) return;
     const step = this.practiceSteps[this.practiceIdx];
     if (!step || step.wait !== name) return;
     this.practiceIdx++;
-    if (this.practiceIdx >= this.practiceSteps.length) this.endPractice();
-    else this.showPracticeStep();
+    if (this.practiceIdx < this.practiceSteps.length) return this.showPracticeStep();
+    if (this.guiding) {
+      this.clearTut();
+      this.guiding = false;
+      this.onGuideEnd?.();
+    } else this.endPractice();
   }
 
   protected endPractice(): void {
@@ -350,6 +373,7 @@ export abstract class CasinoScene extends Phaser.Scene {
     const r = store.resolveRound(this.gameId, returned, extra);
     this.inRound = false;
     bus.emit('round:after', this, r);
+    if (this.guiding) this.time.delayedCall(900, () => this.tutEvent('result'));
     this.time.delayedCall(400, () => this.bankruptcyCheck());
     return r.net;
   }

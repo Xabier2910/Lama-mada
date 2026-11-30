@@ -1,7 +1,9 @@
 import type { PixelText } from '../gfx/pixelFont';
 import Phaser from 'phaser';
 import { settings, updateSettings, type Settings } from '../core/settings';
-import { txt, Btn, Menu, drawPanel, blocker } from '../ui/widgets';
+import { txt, mini, Btn, Menu, drawPanel, blocker } from '../ui/widgets';
+import { store } from '../core/store';
+import { toast } from './UIScene';
 import { PAL } from '../gfx/palette';
 import { sfx } from '../audio/sfx';
 
@@ -29,6 +31,16 @@ const ROWS: Row[] = [
   { label: 'Filtro CRT', key: 'crt', values: [{ v: true, label: 'SÍ' }, { v: false, label: 'NO' }] },
   { label: 'Pistas de Daniel', key: 'hints', values: [{ v: true, label: 'SÍ' }, { v: false, label: 'NO' }] },
   { label: 'Idioma', key: 'lang', values: [{ v: 'es', label: 'ESPAÑOL' }, { v: 'en', label: 'ENGLISH' }] },
+  {
+    label: 'Velocidad al andar',
+    key: 'moveSpeed',
+    values: [
+      { v: 'slow', label: 'LENTA' },
+      { v: 'normal', label: 'NORMAL' },
+      { v: 'fast', label: 'RÁPIDA' },
+    ],
+  },
+  { label: 'Joystick táctil', key: 'joystick', values: [{ v: false, label: 'NO' }, { v: true, label: 'SÍ' }] },
   {
     label: 'Límite de pérdidas',
     key: 'lossLimit',
@@ -59,17 +71,21 @@ export class SettingsScene extends Phaser.Scene {
     txt(this, 160, 10, 'AJUSTES', { origin: [0.5, 0], color: PAL.pink });
     const btns: Btn[] = [];
     ROWS.forEach((r, i) => {
-      const y = 26 + i * 16;
-      txt(this, 14, y + 3, r.label, { color: PAL.white });
-      const left = new Btn(this, 196, y, '<', () => this.cycle(i, -1), { w: 14, h: 13 });
-      const vt = txt(this, 252, y + 3, '', { origin: [0.5, 0], color: PAL.gold });
-      const right = new Btn(this, 294, y, '>', () => this.cycle(i, 1), { w: 14, h: 13 });
+      const y = 22 + i * 13;
+      txt(this, 14, y + 2, r.label, { color: PAL.white });
+      const left = new Btn(this, 196, y, '<', () => this.cycle(i, -1), { w: 14, h: 12 });
+      const vt = txt(this, 252, y + 2, '', { origin: [0.5, 0], color: PAL.gold });
+      const right = new Btn(this, 294, y, '>', () => this.cycle(i, 1), { w: 14, h: 12 });
       this.valueTexts.push(vt);
       btns.push(right);
       void left;
     });
-    txt(this, 14, 156, 'Juego responsable: el límite cuenta pérdidas netas por sesión.', { color: PAL.lilac, wrap: 220 }).setScale(1);
-    const close = new Btn(this, 248, 158, 'VOLVER', () => this.close(), { w: 60, h: 14 });
+    mini(this, 14, 155, 'JUEGO RESPONSABLE: EL LIMITE CUENTA PERDIDAS NETAS POR SESION', 'pink');
+    if (store.active) {
+      const rep = new Btn(this, 14, 161, 'REPETIR TUTORIAL', () => this.repeatTutorial(rep), { w: 136, h: 13, style: 'gold' });
+      btns.push(rep);
+    }
+    const close = new Btn(this, 248, 161, 'VOLVER', () => this.close(), { w: 60, h: 13 });
     btns.push(close);
     const menu = new Menu(this, btns, () => this.close());
     this.input.keyboard?.on('keydown', (e: KeyboardEvent) => {
@@ -96,6 +112,18 @@ export class SettingsScene extends Phaser.Scene {
     updateSettings({ [r.key]: r.values[idx].v } as Partial<Settings>);
     sfx('blip');
     this.refresh();
+  }
+
+  /** El tutorial inicial vuelve a empezar la próxima vez que estés en la entrada. */
+  private repeatTutorial(b: Btn): void {
+    const d = store.d;
+    d.flags.tutorial_done = false;
+    d.counters.tutorial_step = 0;
+    for (const f of ['tut_cashier_seen', 'tut_cashier_pending', 'tut_slot_done']) delete d.flags[f];
+    store.requestSave('tutorial');
+    sfx('select');
+    b.setText('¡HECHO!').setDisabled(true);
+    toast('El tutorial empezará en la entrada del casino.', PAL.cyan);
   }
 
   private close(): void {

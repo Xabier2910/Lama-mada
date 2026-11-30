@@ -237,6 +237,15 @@ export function blocker(scene: Phaser.Scene, alpha = 0.6): Phaser.GameObjects.Re
   return r;
 }
 
+/** Marca la escena como "con ventana modal abierta" (los atajos de la escena se ignoran). */
+export function modalOpen(scene: Phaser.Scene): boolean {
+  return ((scene.data?.get('modal') as number) ?? 0) > 0;
+}
+function pushModal(scene: Phaser.Scene): () => void {
+  scene.data.set('modal', ((scene.data.get('modal') as number) ?? 0) + 1);
+  return () => scene.time.delayedCall(80, () => scene.data.set('modal', Math.max(0, ((scene.data.get('modal') as number) ?? 1) - 1)));
+}
+
 /** Diálogo de confirmación modal Sí/No. Devuelve los objetos para destruirlos. */
 export function confirmBox(scene: Phaser.Scene, message: string, yes: string, no: string, cb: (ok: boolean) => void): void {
   const objs: Phaser.GameObjects.GameObject[] = [];
@@ -252,7 +261,9 @@ export function confirmBox(scene: Phaser.Scene, message: string, yes: string, no
   objs.push(t);
   t.setDepth(1);
   let menu: Menu;
+  const pop = pushModal(scene);
   const close = (ok: boolean) => {
+    pop();
     menu.destroy();
     objs.forEach((o) => o.destroy());
     cb(ok);
@@ -282,7 +293,9 @@ export function messageBox(scene: Phaser.Scene, message: string, ok: string, cb?
   t.setY(y + 10);
   objs.push(t);
   let menu: Menu;
+  const pop = pushModal(scene);
   const b = new Btn(scene, W / 2 - 28, y + h - 22, ok, () => {
+    pop();
     menu.destroy();
     objs.forEach((o) => o.destroy());
     cb?.();

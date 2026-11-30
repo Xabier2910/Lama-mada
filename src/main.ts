@@ -58,4 +58,15 @@ game.events.once(Phaser.Core.Events.READY, () => setTimeout(layoutCrt, 50));
 store.installAutosave();
 initTouch();
 
-(window as any).__game = game;
+if (import.meta.env.DEV) {
+  // Ayudas para pruebas automáticas en desarrollo.
+  (window as any).__game = game;
+  (window as any).__dev = {
+    store,
+    async quick(mode: 'story' | 'free' = 'free', scene = 'Lobby', data: object = {}) {
+      await store.newGame(0, mode, 'Test');
+      game.scene.getScenes(true).forEach((s) => s.scene.key !== 'UI' && s.scene.stop());
+      game.scene.start(scene, data);
+    },
+  };
+}

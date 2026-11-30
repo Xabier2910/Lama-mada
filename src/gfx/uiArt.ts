@@ -54,5 +54,12 @@ export function generateUiArt(scene: Phaser.Scene): void {
       { k: 'night0', p: 'pink', w: 'white' },
     ),
   );
+  makeTexture(scene, 'tut-arrow', 11, 10, (ctx) =>
+    pix(
+      ctx,
+      ['..kkkkkkk..', '..kgggggk..', '..kgggggk..', 'kkkgggggkkk', 'kgggggggggk', '.kgggggggk.', '..kgggggk..', '...kgggk...', '....kgk....', '.....k.....'],
+      { k: 'night0', g: 'pink' },
+    ),
+  );
   makeTexture(scene, 'px', 1, 1, (ctx) => pix(ctx, ['w'], { w: 'white' }));
 }

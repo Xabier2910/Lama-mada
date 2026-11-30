@@ -13,6 +13,8 @@ export interface DialogData {
   id?: string;
   lines?: DialogLine[];
   onEnd?: (out: ActionOutcome) => void;
+  /** Muestra un botón SALTAR que termina el diálogo de golpe. */
+  skippable?: boolean;
 }
 
 const LINES_PER_PAGE = 4;
@@ -53,6 +55,7 @@ export class DialogScene extends Phaser.Scene {
     this.choiceObjs = [];
     this.choiceMenu = undefined;
     this.chain = 0;
+    this.finished = false;
     const g = this.add.graphics();
     drawPanel(g, 2, 124, 316, 54, 'dark');
     this.nameBg = this.add.graphics();
@@ -80,6 +83,11 @@ export class DialogScene extends Phaser.Scene {
       window.removeEventListener('touchbutton', onTouchE);
     });
 
+    if (data.skippable) {
+      const skip = new Btn(this, 268, 2, 'SALTAR', () => this.finish(), { w: 50, h: 13, style: 'neon' });
+      skip.setDepth(10);
+      this.input.keyboard?.on('keydown-ESC', () => this.finish());
+    }
     if (data.id) this.startDialog(data.id);
     else if (data.lines) this.startLines(data.lines);
     else this.finish();
@@ -274,7 +282,11 @@ export class DialogScene extends Phaser.Scene {
     this.finish();
   }
 
+  private finished = false;
+
   private finish(): void {
+    if (this.finished) return;
+    this.finished = true;
     const out = this.out;
     store.requestSave('dialog');
     this.scene.stop();

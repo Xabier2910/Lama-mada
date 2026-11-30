@@ -1,0 +1,761 @@
+{
+ "_info": "Tutoriales de Daniel y ayuda de cada juego. intro: explicación paso a paso. practice: pasos de la ronda guiada (target = dónde señala la flecha, wait = acción que la completa). help: 4 pestañas (how, bets, pays, tips). 'pays' puede ser una lista de filas o 'paytable'/'ranking' para usar la tabla del propio juego. hints: pistas contextuales.",
+ "games": {
+  "blackjack": {
+   "title": "Blackjack",
+   "intro": [
+    "¡Hola! Soy Daniel. Antes de sentarte, te explico el blackjack en un minuto. Bueno, en seis cuadros de texto.",
+    "Objetivo: acercarte a 21 más que el crupier SIN pasarte. Si te pasas de 21, pierdes al momento.",
+    "Valor de las cartas: del 2 al 10 valen lo que pone. J, Q y K valen 10. El As vale 1 u 11, lo que más te convenga.",
+    "La ronda: apuestas, te dan dos cartas y el crupier enseña una. Luego decides: PEDIR otra carta o PLANTARTE.",
+    "DOBLAR: doblas la apuesta y recibes una sola carta más. DIVIDIR: si tienes pareja, la separas en dos manos con su propia apuesta.",
+    "SEGURO: si el crupier enseña un As, puedes asegurarte contra su blackjack pagando media apuesta. Paga 2 a 1.",
+    "El crupier se planta en 17. Blackjack (As + carta de 10 en las dos primeras) paga 3 a 2. Ganar normal paga 1 a 1."
+   ],
+   "practice": [
+    {
+     "text": "Práctica con fichas de mentira. Primero, pon tu apuesta: pulsa una ficha de la bandeja.",
+     "target": "tray",
+     "wait": "bet"
+    },
+    {
+     "text": "Bien. Ahora pulsa REPARTIR.",
+     "target": "deal",
+     "wait": "deal"
+    },
+    {
+     "text": "Mira tu total. Si es bajo, pulsa PEDIR. Si es 17 o más, PLANTARSE.",
+     "target": "hit",
+     "wait": "action"
+    },
+    {
+     "text": "Sigue hasta plantarte o pasarte. El crupier jugará después.",
+     "target": "stand",
+     "wait": "result"
+    }
+   ],
+   "help": {
+    "how": [
+     "Objetivo: sumar más que el crupier sin pasarte de 21.",
+     "1. Elige fichas y pulsa REPARTIR.",
+     "2. Recibes 2 cartas; el crupier enseña 1.",
+     "3. Pide, plántate, dobla o divide.",
+     "4. El crupier roba hasta tener 17 o más.",
+     "5. Se comparan las manos y se paga."
+    ],
+    "bets": [
+     {
+      "name": "Pedir",
+      "text": "Otra carta. Puedes pedir varias veces.",
+      "cards": "7H 5S 6D"
+     },
+     {
+      "name": "Plantarse",
+      "text": "Te quedas con lo que tienes.",
+      "cards": "KH 8S"
+     },
+     {
+      "name": "Doblar",
+      "text": "Doblas la apuesta y recibes una sola carta.",
+      "cards": "6H 5S KD"
+     },
+     {
+      "name": "Dividir",
+      "text": "Pareja: dos manos con apuesta igual.",
+      "cards": "8H 8S"
+     },
+     {
+      "name": "Seguro",
+      "text": "Si el crupier enseña As. Cuesta media apuesta.",
+      "cards": "AS"
+     }
+    ],
+    "pays": [
+     [
+      "Blackjack (As + 10)",
+      "3 a 2"
+     ],
+     [
+      "Mano ganadora",
+      "1 a 1"
+     ],
+     [
+      "Empate",
+      "Se devuelve"
+     ],
+     [
+      "Seguro",
+      "2 a 1"
+     ],
+     [
+      "Te pasas de 21",
+      "Pierdes"
+     ]
+    ],
+    "tips": [
+     "Estrategia básica: plántate con 17 o más. Con 12-16, plántate si el crupier enseña 2-6; pide si enseña 7 o más.",
+     "Dobla con 11 casi siempre, y con 10 si el crupier enseña 9 o menos.",
+     "Divide siempre Ases y ochos. Nunca dividas dieces ni cincos.",
+     "El seguro casi nunca compensa: solo gana si el crupier tiene blackjack (~31 %).",
+     "Con estrategia básica la casa solo gana un 0,5 %."
+    ]
+   },
+   "hints": {
+    "double11": "Tienes 11: buen momento para DOBLAR.",
+    "double10": "Tienes 10 y el crupier enseña poco: considera DOBLAR.",
+    "split88": "Pareja de 8 o de Ases: DIVIDE.",
+    "stand17": "Tienes 17 o más: lo normal es PLANTARSE.",
+    "hitlow": "Con 11 o menos no te puedes pasar: PIDE.",
+    "insurance": "El seguro casi nunca compensa."
+   }
+  },
+  "roulette": {
+   "title": "Ruleta europea",
+   "intro": [
+    "La ruleta europea: 37 casillas, del 0 al 36. Solo un cero. Eso es importante, ya verás por qué.",
+    "Colocas fichas en el tapete. Pulsa EN el número para un pleno; en la línea entre dos números para un caballo; en una esquina de cuatro para un cuadro.",
+    "En el borde de abajo de una columna de tres números apuestas a la calle. Y fuera del tablero: docenas, columnas, rojo/negro, par/impar y falta/pasa.",
+    "Pagos: pleno 35 a 1, caballo 17 a 1, calle 11 a 1, cuadro 8 a 1, docena y columna 2 a 1, y las sencillas 1 a 1.",
+    "Si sale el 0, pierden todas las apuestas sencillas, docenas y columnas. Solo gana quien jugó al 0.",
+    "Cuando tengas tus fichas puestas, pulsa GIRAR y mira la bola."
+   ],
+   "practice": [
+    {
+     "text": "Práctica: elige una ficha de la bandeja...",
+     "target": "tray",
+     "wait": "chip"
+    },
+    {
+     "text": "...y pulsa sobre un número del tapete para un pleno.",
+     "target": "table",
+     "wait": "bet"
+    },
+    {
+     "text": "Ahora pulsa GIRAR.",
+     "target": "spin",
+     "wait": "result"
+    }
+   ],
+   "help": {
+    "how": [
+     "Objetivo: acertar dónde caerá la bola.",
+     "1. Elige el valor de ficha en la bandeja.",
+     "2. Pulsa en el tapete para apostar (varias veces).",
+     "3. Pulsa GIRAR.",
+     "4. Se pagan las apuestas que cubren el número."
+    ],
+    "bets": [
+     {
+      "name": "Pleno",
+      "text": "Un número. 35 a 1.",
+      "nums": [
+       17
+      ]
+     },
+     {
+      "name": "Caballo",
+      "text": "Dos números vecinos. 17 a 1.",
+      "nums": [
+       17,
+       20
+      ]
+     },
+     {
+      "name": "Calle",
+      "text": "Una fila de 3. 11 a 1.",
+      "nums": [
+       16,
+       17,
+       18
+      ]
+     },
+     {
+      "name": "Cuadro",
+      "text": "Cuatro en esquina. 8 a 1.",
+      "nums": [
+       17,
+       18,
+       20,
+       21
+      ]
+     },
+     {
+      "name": "Docena / Columna",
+      "text": "12 números. 2 a 1.",
+      "nums": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     {
+      "name": "Sencillas",
+      "text": "Rojo/negro, par/impar, 1-18/19-36. 1 a 1.",
+      "nums": [
+       1,
+       3,
+       5,
+       7,
+       9,
+       12,
+       14,
+       16,
+       18
+      ]
+     }
+    ],
+    "pays": [
+     [
+      "Pleno (1)",
+      "35 a 1"
+     ],
+     [
+      "Caballo (2)",
+      "17 a 1"
+     ],
+     [
+      "Calle (3)",
+      "11 a 1"
+     ],
+     [
+      "Cuadro (4)",
+      "8 a 1"
+     ],
+     [
+      "Docena / Columna",
+      "2 a 1"
+     ],
+     [
+      "Rojo, negro, par, impar, falta, pasa",
+      "1 a 1"
+     ],
+     [
+      "Sale el 0",
+      "Pierden las de fuera"
+     ]
+    ],
+    "tips": [
+     "Todas las apuestas tienen la misma ventaja de la casa: 2,7 % (1 de cada 37).",
+     "La ruleta americana tiene 0 y 00: la ventaja sube al 5,26 %. Por eso la europea es mejor.",
+     "La ruleta no tiene memoria. Que haya salido rojo cinco veces no hace más probable el negro.",
+     "Plenos: mucha emoción, pocas veces. Sencillas: menos emoción, más tiempo jugando."
+    ]
+   },
+   "hints": {
+    "straight": "Pleno: paga 35 a 1.",
+    "split": "Caballo: paga 17 a 1.",
+    "street": "Calle: paga 11 a 1.",
+    "corner": "Cuadro: paga 8 a 1.",
+    "dozen": "Docena: paga 2 a 1.",
+    "column": "Columna: paga 2 a 1.",
+    "even": "Apuesta sencilla: paga 1 a 1. Pierde con el 0."
+   }
+  },
+  "slots": {
+   "title": "Tragaperras",
+   "intro": [
+    "La tragaperras: 5 rodillos, 3 filas y 10 líneas de pago. Tú solo eliges cuánto apostar por línea.",
+    "Una línea de pago es un camino de izquierda a derecha. Ganas si en una línea salen 3, 4 o 5 símbolos iguales empezando por el primer rodillo.",
+    "La estrella de neón es el COMODÍN: sustituye a cualquier símbolo menos a la moneda de bonus.",
+    "Tres o más MONEDAS de bonus en cualquier posición dan 10 GIROS GRATIS y un premio extra.",
+    "Cada giro aporta un poco al BOTE PROGRESIVO. Lo ganas si salen 5 comodines en una línea. Sí, cinco. Suerte.",
+    "Elige la apuesta por línea y pulsa GIRAR. Fácil. Demasiado fácil, si me preguntas."
+   ],
+   "practice": [
+    {
+     "text": "Práctica: elige la apuesta por línea con + y -.",
+     "target": "bet",
+     "wait": "betchange"
+    },
+    {
+     "text": "Ahora pulsa GIRAR (o ESPACIO).",
+     "target": "spin",
+     "wait": "result"
+    }
+   ],
+   "help": {
+    "how": [
+     "Objetivo: alinear símbolos iguales en las líneas.",
+     "1. Elige la apuesta por línea (x10 líneas).",
+     "2. Pulsa GIRAR.",
+     "3. Se pagan las líneas de izquierda a derecha.",
+     "4. 3+ monedas = 10 giros gratis."
+    ],
+    "bets": [
+     {
+      "name": "Líneas de pago",
+      "text": "10 caminos de izquierda a derecha.",
+      "slots": [
+       "7",
+       "7",
+       "7",
+       "-",
+       "-"
+      ]
+     },
+     {
+      "name": "Comodín",
+      "text": "La estrella sustituye a casi todo.",
+      "slots": [
+       "B",
+       "W",
+       "B",
+       "-",
+       "-"
+      ]
+     },
+     {
+      "name": "Bonus",
+      "text": "3 monedas en cualquier sitio: 10 giros gratis.",
+      "slots": [
+       "$",
+       "-",
+       "$",
+       "-",
+       "$"
+      ]
+     },
+     {
+      "name": "Bote",
+      "text": "5 comodines en línea.",
+      "slots": [
+       "W",
+       "W",
+       "W",
+       "W",
+       "W"
+      ]
+     }
+    ],
+    "pays": "paytable",
+    "tips": [
+     "La tragaperras devuelve de media un 95 %: a la larga, la casa gana un 5 %.",
+     "Cada giro es independiente: la máquina no está 'a punto de pagar'.",
+     "Los giros gratis no cuestan fichas y usan tu última apuesta.",
+     "Pon un límite antes de empezar. Las tragaperras son rápidas."
+    ]
+   },
+   "hints": {
+    "lines": "Ganas si 3+ símbolos iguales van seguidos desde la izquierda.",
+    "free": "¡Giros gratis! No te cuestan fichas."
+   }
+  },
+  "cursed": {
+   "title": "La Viuda",
+   "intro": [
+    "Esta es la Viuda. Funciona como cualquier tragaperras... en teoría.",
+    "He hecho 3.000 tiradas mentales y no me sale ni un premio. Estadísticamente, eso es imposible. Aquí hay trampa."
+   ],
+   "practice": [],
+   "help": {
+    "how": [
+     "Objetivo: alinear símbolos iguales en las líneas.",
+     "1. Elige la apuesta por línea (x10 líneas).",
+     "2. Pulsa GIRAR.",
+     "3. Se pagan las líneas de izquierda a derecha.",
+     "4. 3+ monedas = 10 giros gratis."
+    ],
+    "bets": [
+     {
+      "name": "Líneas de pago",
+      "text": "10 caminos de izquierda a derecha.",
+      "slots": [
+       "7",
+       "7",
+       "7",
+       "-",
+       "-"
+      ]
+     },
+     {
+      "name": "Comodín",
+      "text": "La estrella sustituye a casi todo.",
+      "slots": [
+       "B",
+       "W",
+       "B",
+       "-",
+       "-"
+      ]
+     },
+     {
+      "name": "Bonus",
+      "text": "3 monedas en cualquier sitio: 10 giros gratis.",
+      "slots": [
+       "$",
+       "-",
+       "$",
+       "-",
+       "$"
+      ]
+     },
+     {
+      "name": "Bote",
+      "text": "5 comodines en línea.",
+      "slots": [
+       "W",
+       "W",
+       "W",
+       "W",
+       "W"
+      ]
+     }
+    ],
+    "pays": "paytable",
+    "tips": [
+     "La tragaperras devuelve de media un 95 %: a la larga, la casa gana un 5 %.",
+     "Cada giro es independiente: la máquina no está 'a punto de pagar'.",
+     "Los giros gratis no cuestan fichas y usan tu última apuesta.",
+     "Pon un límite antes de empezar. Las tragaperras son rápidas."
+    ]
+   },
+   "hints": {}
+  },
+  "videopoker": {
+   "title": "Video póker",
+   "intro": [
+    "Video póker, Jacks or Better. Mi favorito: aquí pensar sirve de algo.",
+    "Eliges cuántas monedas apostar (de 1 a 5) y pulsas REPARTIR. Te dan 5 cartas.",
+    "Pulsa las cartas que quieras GUARDAR. Luego pulsa CAMBIAR: las no guardadas se sustituyen. Solo una vez.",
+    "Cobras según tu mano final, desde una pareja de Jotas o mejor. Mira la tabla de pagos de arriba.",
+    "Con 5 monedas la escalera real paga 800 por moneda en vez de 250. Juega siempre con 5."
+   ],
+   "practice": [
+    {
+     "text": "Práctica: pulsa REPARTIR.",
+     "target": "deal",
+     "wait": "deal"
+    },
+    {
+     "text": "Pulsa las cartas que quieras guardar (pareja, trío...).",
+     "target": "cards",
+     "wait": "hold"
+    },
+    {
+     "text": "Ahora pulsa CAMBIAR.",
+     "target": "draw",
+     "wait": "result"
+    }
+   ],
+   "help": {
+    "how": [
+     "Objetivo: la mejor mano de póker de 5 cartas.",
+     "1. Elige monedas (1-5) y pulsa REPARTIR.",
+     "2. Guarda las cartas que te sirvan.",
+     "3. Pulsa CAMBIAR: el resto se sustituye.",
+     "4. Cobras según la tabla."
+    ],
+    "bets": [
+     {
+      "name": "Pareja de J o más",
+      "text": "La mano mínima que paga.",
+      "cards": "JS JH 4D 8C 2S"
+     },
+     {
+      "name": "Doble pareja",
+      "text": "Dos parejas.",
+      "cards": "5S 5H 9D 9C KS"
+     },
+     {
+      "name": "Trío",
+      "text": "Tres iguales.",
+      "cards": "7S 7H 7D 2C KS"
+     },
+     {
+      "name": "Escalera",
+      "text": "Cinco seguidas.",
+      "cards": "5S 6H 7D 8C 9S"
+     },
+     {
+      "name": "Color",
+      "text": "Cinco del mismo palo.",
+      "cards": "2H 6H 9H JH KH"
+     },
+     {
+      "name": "Escalera real",
+      "text": "10-J-Q-K-A del mismo palo.",
+      "cards": "TS JS QS KS AS"
+     }
+    ],
+    "pays": "paytable",
+    "tips": [
+     "Juega siempre con 5 monedas: la escalera real paga mucho más.",
+     "Nunca guardes un 'kicker' (carta alta suelta) junto a una pareja.",
+     "Con 4 cartas de color, ve a por el color. Con pareja baja, guárdala.",
+     "Con estrategia perfecta, Jacks or Better 9/6 devuelve el 99,5 %."
+    ]
+   },
+   "hints": {
+    "hold": "Guarda las parejas y los tríos. Cambia el resto."
+   }
+  },
+  "craps": {
+   "title": "Dados (craps)",
+   "intro": [
+    "Dados. Mucho grito, mucho Oier. Te lo explico sin gritar.",
+    "Primera tirada, la de SALIDA: con 7 u 11 gana Pass Line; con 2, 3 o 12 pierde.",
+    "Si sale otro número (4, 5, 6, 8, 9 o 10), ese es el PUNTO. Ahora se tira hasta que salga el punto (gana Pass) o un 7 (pierde Pass).",
+    "DON'T PASS es lo contrario de Pass. Con el 12 en la salida, empata.",
+    "COME funciona como Pass, pero lo apuestas cuando ya hay punto: la siguiente tirada es su salida.",
+    "FIELD es a una sola tirada: gana con 2, 3, 4, 9, 10, 11 o 12 (el 2 paga doble y el 12 triple)."
+   ],
+   "practice": [
+    {
+     "text": "Práctica: elige una ficha y pulsa PASS LINE.",
+     "target": "pass",
+     "wait": "bet"
+    },
+    {
+     "text": "Ahora pulsa TIRAR.",
+     "target": "roll",
+     "wait": "result"
+    }
+   ],
+   "help": {
+    "how": [
+     "Objetivo: acertar el resultado de los dados.",
+     "1. Apuesta en Pass, Don't Pass, Come o Field.",
+     "2. Tira los dados.",
+     "3. Salida: 7/11 gana Pass, 2/3/12 pierde.",
+     "4. Otro número = punto: repítelo antes que el 7."
+    ],
+    "bets": [
+     {
+      "name": "Pass Line",
+      "text": "Salida 7/11 gana; luego el punto antes que el 7.",
+      "dice": [
+       5,
+       2
+      ]
+     },
+     {
+      "name": "Don't Pass",
+      "text": "Lo contrario. 12 en salida: empate.",
+      "dice": [
+       1,
+       1
+      ]
+     },
+     {
+      "name": "Come",
+      "text": "Como Pass, apostado con el punto ya puesto.",
+      "dice": [
+       6,
+       5
+      ]
+     },
+     {
+      "name": "Field",
+      "text": "Una tirada: 2,3,4,9,10,11,12.",
+      "dice": [
+       6,
+       6
+      ]
+     }
+    ],
+    "pays": [
+     [
+      "Pass / Don't Pass",
+      "1 a 1"
+     ],
+     [
+      "Come",
+      "1 a 1"
+     ],
+     [
+      "Field 3,4,9,10,11",
+      "1 a 1"
+     ],
+     [
+      "Field 2",
+      "2 a 1"
+     ],
+     [
+      "Field 12",
+      "3 a 1"
+     ]
+    ],
+    "tips": [
+     "Pass Line tiene una ventaja de la casa de solo el 1,41 %.",
+     "El 7 es el número más probable: 6 de 36 combinaciones.",
+     "Field parece generosa, pero la casa gana un 5,5 %.",
+     "'Ganar 3 rondas seguidas' cuenta tiradas que te dejan en positivo."
+    ]
+   },
+   "hints": {
+    "point": "Hay punto: ahora un 7 hace perder a Pass.",
+    "field": "Field se decide en una sola tirada."
+   }
+  },
+  "baccarat": {
+   "title": "Baccarat",
+   "intro": [
+    "Baccarat: el juego de James Bond. Lo bueno: no hay que decidir nada después de apostar.",
+    "Apuestas a JUGADOR, BANCA o EMPATE. Se reparten dos cartas a cada lado.",
+    "Solo cuenta la última cifra de la suma: un 7 y un 8 suman 15, que vale 5. Las figuras y el 10 valen 0, el As vale 1.",
+    "La tercera carta se reparte sola según unas reglas fijas. Tú solo miras.",
+    "Gana el lado más cercano a 9. Jugador paga 1 a 1, Banca 0,95 a 1 por la comisión del 5 %, y Empate 8 a 1."
+   ],
+   "practice": [
+    {
+     "text": "Práctica: elige una ficha y pulsa en BANCA.",
+     "target": "banker",
+     "wait": "bet"
+    },
+    {
+     "text": "Ahora pulsa REPARTIR.",
+     "target": "deal",
+     "wait": "result"
+    }
+   ],
+   "help": {
+    "how": [
+     "Objetivo: acertar qué lado se acerca más a 9.",
+     "1. Apuesta a Jugador, Banca o Empate.",
+     "2. Dos cartas a cada lado.",
+     "3. Las terceras cartas siguen reglas fijas.",
+     "4. Gana el total más cercano a 9."
+    ],
+    "bets": [
+     {
+      "name": "Jugador",
+      "text": "Paga 1 a 1.",
+      "cards": "4H 5S"
+     },
+     {
+      "name": "Banca",
+      "text": "Paga 0,95 a 1 (5 % comisión).",
+      "cards": "KH 8S"
+     },
+     {
+      "name": "Empate",
+      "text": "Paga 8 a 1. Jugador/Banca empatan.",
+      "cards": "7H TS"
+     }
+    ],
+    "pays": [
+     [
+      "Jugador",
+      "1 a 1"
+     ],
+     [
+      "Banca",
+      "0,95 a 1"
+     ],
+     [
+      "Empate",
+      "8 a 1"
+     ],
+     [
+      "Empate con apuesta a Jugador/Banca",
+      "Se devuelve"
+     ]
+    ],
+    "tips": [
+     "La Banca gana un poco más a menudo: incluso con comisión es la mejor apuesta (1,06 % para la casa).",
+     "El Empate paga mucho, pero la casa gana un 14,4 %. Trampa con lazo.",
+     "Valor: figuras y 10 = 0, As = 1, el resto su número. Solo la última cifra.",
+     "Un 8 o 9 con dos cartas es 'natural': se acaba la mano."
+    ]
+   },
+   "hints": {
+    "tie": "El empate paga 8 a 1, pero es muy poco probable."
+   }
+  },
+  "holdem": {
+   "title": "Texas Hold'em",
+   "intro": [
+    "Texas Hold'em. Aquí no juegas contra la casa: juegas contra nosotros. Prepárate a sufrir.",
+    "Cada uno recibe 2 cartas tapadas. En la mesa salen 5 comunitarias: primero 3 (el FLOP), luego 1 (el TURN) y luego 1 (el RIVER).",
+    "Antes de repartir, dos jugadores ponen las CIEGAS (pequeña y grande), para que siempre haya algo en juego.",
+    "En cada ronda puedes PASAR (si nadie ha apostado), IGUALAR, SUBIR, RETIRARTE o ir ALL-IN con todo.",
+    "Al final gana la mejor mano de 5 cartas usando tus 2 y las 5 de la mesa. O el último que no se retire.",
+    "Ranking, de menos a más: carta alta, pareja, doble pareja, trío, escalera, color, full, póker, escalera de color y escalera real."
+   ],
+   "practice": [],
+   "help": {
+    "how": [
+     "Objetivo: ganar las fichas del bote.",
+     "1. Ciegas y 2 cartas para cada uno.",
+     "2. Ronda de apuestas (preflop).",
+     "3. Flop (3 cartas), turn (1) y river (1), con apuestas.",
+     "4. Enseñan cartas: gana la mejor mano."
+    ],
+    "bets": [
+     {
+      "name": "Pasar",
+      "text": "No apuestas (si nadie lo ha hecho).",
+      "cards": ""
+     },
+     {
+      "name": "Igualar",
+      "text": "Pones lo mismo que la apuesta actual.",
+      "cards": ""
+     },
+     {
+      "name": "Subir",
+      "text": "Aumentas la apuesta.",
+      "cards": ""
+     },
+     {
+      "name": "Retirarse",
+      "text": "Abandonas la mano y lo apostado.",
+      "cards": ""
+     },
+     {
+      "name": "All-in",
+      "text": "Apuestas todas tus fichas.",
+      "cards": ""
+     }
+    ],
+    "pays": "ranking",
+    "tips": [
+     "Juega pocas manos iniciales, pero júgalas fuerte: parejas altas, AK, AQ.",
+     "La posición importa: actuar el último te da información.",
+     "Las probabilidades del bote: iguala si lo que pagas es poco comparado con lo que puedes ganar.",
+     "Lukeng calcula, Oier farolea, yo cuento. Velvet... observa cómo apuesta."
+    ]
+   },
+   "hints": {
+    "preflop": "Con parejas altas o As-Rey, sube.",
+    "fold": "Retirarse a tiempo también es ganar."
+   }
+  },
+  "lukeng": {
+   "title": "Cara o cruz con Lukeng",
+   "intro": [
+    "Lukeng te propone dos juegos: CARA O CRUZ (paga 1 a 1) o ADIVINA LA CARTA: ¿será la siguiente más alta o más baja? (paga 1 a 1; si es igual, gana él).",
+    "Eliges apuesta, eliges juego y eliges. Con amistad máxima, +10 % en lo que ganes."
+   ],
+   "practice": [],
+   "hints": {}
+  },
+  "oier": {
+   "title": "Duelo de dados con Oier",
+   "intro": [
+    "Duelo con Oier: cinco tiradas de dos dados cada uno. Gana quien sume más en total. Si empatáis, se devuelve la apuesta.",
+    "Paga 1 a 1. Y si ganas tú, Oier llorará un poco. Si gana él, gritará mucho."
+   ],
+   "practice": [],
+   "hints": {}
+  },
+  "arcade": {
+   "title": "Arcade 'Serpiente de Neón'",
+   "intro": [
+    "Mi máquina arcade: SERPIENTE DE NEÓN. Te mueves con las flechas o deslizando el dedo. Come fichas y no te muerdas la cola.",
+    "Cuesta 50 fichas jugar y cada ficha comida te da 10. Supera 25 puntos y ganas un premio extra."
+   ],
+   "practice": [],
+   "hints": {}
+  }
+ }
+}

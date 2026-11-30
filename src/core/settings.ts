@@ -13,6 +13,8 @@ export interface Settings {
   lossLimit: number;
   /** Aviso de tiempo jugado cada N minutos (0 = desactivado). */
   timeReminderMin: number;
+  /** Pistas contextuales de Daniel durante el juego. */
+  hints: boolean;
 }
 
 const KEY = 'gran-neon:settings';
@@ -25,6 +27,7 @@ export const DEFAULT_SETTINGS: Settings = {
   lang: 'es',
   lossLimit: 0,
   timeReminderMin: 30,
+  hints: true,
 };
 
 function load(): Settings {

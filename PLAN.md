@@ -58,6 +58,14 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 - Daniel explica reglas y pagos de cada juego (tutorial). Lukeng vende pistas y alcanza coleccionables altos.
 - Diálogos en /src/story/dialogs.json.
 
+## Tutoriales y ayuda
+
+- Textos en /src/story/tutorials.json (por juego: pasos del tutorial de Daniel, práctica guiada y 4 pestañas de ayuda).
+- Primera visita a cada juego: Daniel explica (Saltar disponible) y luego ronda de práctica con fichas de mentira,
+  con flecha parpadeante señalando cada paso. Lo gestiona la base común CasinoScene.
+- Botón "?" / tecla H en cada mesa: ventana de ayuda (Cómo jugar, Apuestas con dibujo, Pagos, Consejos de Daniel).
+- Pistas contextuales opcionales (Ajustes) y tutoriales re-visitables desde el diario.
+
 ## Fases (commit al final de cada una; tests en verde antes de empezar la siguiente)
 
 1. **Base**: Vite + TS + Phaser, RNG, estado, guardado (IDB/localStorage, copia, checksum, migración, export/import),

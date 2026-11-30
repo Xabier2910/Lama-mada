@@ -92,6 +92,11 @@ En las mesas: blackjack (P pedir, S plantarse, D doblar, V dividir), Hold'em (F 
 - Si te dejan K.O., despiertas en la entrada con un 10 % menos de fichas y una hora más tarde.
 - Datos en `src/combat/data/` (golpes, combos y luchadores).
 
+## Secretos
+
+Hay easter eggs escondidos (condiciones en `src/story/easter-eggs.json`). Al descubrirlos aparecen en el diario, en la
+pestaña SECRETOS, y desbloquean logros secretos. No los contamos aquí.
+
 ## Horario y días
 
 - Reloj siempre visible (`LUN · DÍA 3 · 21:45`). Cada día va de 7:00 a 4:00; 1 minuto de juego = 1 segundo real
@@ -128,6 +133,7 @@ Todo el contenido editable está en `src/story/`:
 | `achievements.json` | Logros |
 | `../data/cosmetics.json` | Catálogo de cosméticos por capas (creador de personaje y futura Boutique) |
 | `../data/movement.json` | Velocidades de andar, correr y de los NPCs |
+| `easter-eggs.json` | Secretos: condiciones, probabilidades y texto del diario |
 | `../combat/data/*.json` | Golpes, combos, rivales y amigos de las peleas |
 | `../data/beto.json` | Préstamos de Beto: interés diario, plazo, cantidades y embargos |
 

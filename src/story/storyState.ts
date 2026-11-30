@@ -5,6 +5,7 @@ import questsJson from './quests.json';
 import dialogsJson from './dialogs.json';
 import type { DialogFile, Action, Cond } from './dialogEngine';
 import { checkCond } from './dialogEngine';
+import { SECRET_COLLECTIBLES, mainCollected } from './collectibleCount';
 import type { RoomId } from '../config';
 
 export const DIALOGS = dialogsJson as unknown as DialogFile;
@@ -41,9 +42,15 @@ export function addCollectible(id: string): void {
   const d = store.d;
   if (d.collectibles.includes(id)) return;
   d.collectibles.push(id);
+  // la foto vieja es una pista de que Beto es el padre de Daniel
+  if (id === 'c11') d.flags.clue_photo = true;
   const c = COLLECTIBLES.find((x) => x.id === id);
   bus.emit('collectible', id);
-  bus.emit('toast', { text: `¡Coleccionable! ${c?.title ?? id} (${d.collectibles.length}/10)`, color: '#ffd24a', icon: 'icon-star' });
+  bus.emit('toast', {
+    text: SECRET_COLLECTIBLES.has(id) ? `¡Coleccionable secreto! ${c?.title ?? id}` : `¡Coleccionable! ${c?.title ?? id} (${mainCollected(d.collectibles)}/10)`,
+    color: '#ffd24a',
+    icon: 'icon-star',
+  });
   bus.emit('sfx', 'pickup');
   store.requestSave('collectible');
 }

@@ -35,6 +35,7 @@ import { DayCycle, trackFor } from './lobby/DayCycle';
 import { currentSpot, roomOpen, roomHoursMsg } from '../world/schedule';
 import { dayEnded } from '../core/clock';
 import { Brawls } from './lobby/Brawls';
+import { Eggs } from './lobby/Eggs';
 
 interface Inter {
   x: number;
@@ -87,6 +88,7 @@ export class LobbyScene extends Phaser.Scene {
   private rebuildAfterDialog = false;
   private day!: DayCycle;
   brawls!: Brawls;
+  private eggs!: Eggs;
 
   constructor() {
     super('Lobby');
@@ -118,7 +120,8 @@ export class LobbyScene extends Phaser.Scene {
     if (this.room.dark) this.buildDarkness();
     this.day = new DayCycle(this);
     this.brawls = new Brawls(this);
-    this.offs.push(bus.on('clock', () => this.brawls.tick()));
+    this.eggs = new Eggs(this, () => this.brawls);
+    this.offs.push(bus.on('clock', () => (this.brawls.tick(), this.eggs.tick())));
 
     const W = this.room.map[0].length * TILE;
     const H = this.room.map.length * TILE;
@@ -470,6 +473,7 @@ export class LobbyScene extends Phaser.Scene {
     if (!this.player) return;
     this.npcs.forEach((n) => n.update(time));
     this.day.update(time, delta);
+    this.eggs.update(time);
     this.player.setDepth(this.player.y);
     this.playerShadow.setPosition(this.player.x, this.player.y - 1).setDepth(this.player.y - 1);
 
@@ -746,6 +750,12 @@ export class LobbyScene extends Phaser.Scene {
     const n = npc ?? this.npc(id);
     const dialog = pickDialog(DIALOGS, id, store.d);
     if (!dialog) return;
+    // a Daniel, a veces, se le sale el hombro justo cuando vas a hablarle
+    if (this.eggs.beforeTalk(id, n, () => this.talkNow(id, n, dialog))) return;
+    this.talkNow(id, n, dialog);
+  }
+
+  private talkNow(id: string, n: Npc | undefined, dialog: string): void {
     this.day.prepareTalk(id);
     if (n) {
       n.talking = true;
@@ -859,7 +869,7 @@ export class LobbyScene extends Phaser.Scene {
     }
     for (const ev of out.events) {
       bus.emit('story:event', ev, this);
-      if (this.brawls.handleEvent(ev, out)) continue;
+      if (this.brawls.handleEvent(ev, out) || this.eggs.handleEvent(ev)) continue;
       switch (ev) {
         case 'oier_cheer':
           this.npc('oier')?.cheer('¡¡EL LEGENDARIOOO!!');

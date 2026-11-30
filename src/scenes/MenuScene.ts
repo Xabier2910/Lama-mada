@@ -1,3 +1,6 @@
+import { EGGS, eggFound } from '../story/easterEggs';
+import { SECRET_COLLECTIBLES } from '../story/collectibleCount';
+import { mainCollected } from '../story/collectibleCount';
 import Phaser from 'phaser';
 import { store } from '../core/store';
 import { formatChips, formatPlayTime } from '../core/state';
@@ -12,10 +15,11 @@ import { exportCode } from '../save/codec';
 import { showCode } from '../ui/htmlModal';
 import { setTouchMode } from '../ui/touch';
 
-type Tab = 'journal' | 'quests' | 'friends' | 'help' | 'stats' | 'achievements';
+type Tab = 'journal' | 'secrets' | 'quests' | 'friends' | 'help' | 'stats' | 'achievements';
 
 const TABS: [Tab | 'settings' | 'exit', string][] = [
   ['journal', 'DIARIO'],
+  ['secrets', 'SECRETOS'],
   ['quests', 'MISIONES'],
   ['friends', 'AMIGOS'],
   ['help', 'AYUDA'],
@@ -64,7 +68,7 @@ export class MenuScene extends Phaser.Scene {
     drawPanel(g, 2, 2, 78, 176, 'neon');
     drawPanel(g, 82, 2, 236, 176, 'dark');
     this.tabBtns = TABS.map(([k, label], i) =>
-      new Btn(this, 6, 8 + i * 17, label, () => this.choose(k), { w: 70, h: 15, color: k === 'exit' ? PAL.red : PAL.white }),
+      new Btn(this, 6, 6 + i * 15, label, () => this.choose(k), { w: 70, h: 14, color: k === 'exit' ? PAL.red : PAL.white }),
     );
     mini(this, 41, 148, formatPlayTime(store.d.playTimeMs), 'cyan').setOrigin(0.5, 0);
     mini(this, 41, 156, `${formatChips(store.chips)} FICHAS`, 'gold').setOrigin(0.5, 0);
@@ -118,8 +122,8 @@ export class MenuScene extends Phaser.Scene {
     const X = 90;
     switch (this.tab) {
       case 'journal': {
-        this.add_(txt(this, X, 8, `DIARIO · ${d.collectibles.length}/10 COLECCIONABLES`, { color: PAL.gold }));
-        COLLECTIBLES.forEach((c, i) => {
+        this.add_(txt(this, X, 8, `DIARIO · ${mainCollected(d.collectibles)}/10 COLECCIONABLES`, { color: PAL.gold }));
+        COLLECTIBLES.filter((c) => !SECRET_COLLECTIBLES.has(c.id)).forEach((c, i) => {
           const has = d.collectibles.includes(c.id);
           const x = X + 4 + (i % 5) * 44;
           const y = 24 + Math.floor(i / 5) * 30;
@@ -145,6 +149,31 @@ export class MenuScene extends Phaser.Scene {
         this.input.keyboard?.removeAllListeners('keydown-RIGHT');
         this.input.keyboard?.on('keydown-RIGHT', () => this.tab === 'journal' && ((this.sel = (this.sel + 1) % 10), this.render()));
         this.input.keyboard?.on('keydown-LEFT', () => this.tab === 'journal' && ((this.sel = (this.sel + 9) % 10), this.render()));
+        break;
+      }
+      case 'secrets': {
+        // Secretos: un easter egg por página (+ coleccionables secretos al final)
+        const found = EGGS.filter((e) => eggFound(e.id));
+        const photos = COLLECTIBLES.filter((x) => SECRET_COLLECTIBLES.has(x.id) && d.collectibles.includes(x.id));
+        const pages = EGGS.length + (photos.length ? 1 : 0);
+        if (this.page >= pages) this.page = pages - 1;
+        this.add_(txt(this, X, 8, `SECRETOS · ${found.length}/${EGGS.length}`, { color: PAL.pink }));
+        const e = EGGS[this.page];
+        if (e) {
+          const has = eggFound(e.id);
+          this.add_(this.add.image(X + 4, 28, 'icon-star').setAlpha(has ? 1 : 0.2));
+          this.add_(txt(this, X + 12, 24, has ? e.name : '???', { color: has ? PAL.gold : PAL.grey1 }));
+          this.add_(txt(this, X, 40, has ? e.journal : 'Aún no lo has descubierto. Sigue jugando... y hablando con todo el mundo.', { wrap: 222, color: has ? PAL.white : PAL.grey1, lineSpacing: 2 }));
+        } else {
+          this.add_(txt(this, X, 24, 'Coleccionables secretos', { color: PAL.cyan }));
+          photos.forEach((c, i) => {
+            this.add_(this.add.image(X + 4, 44 + i * 40, 'icon-photo'));
+            this.add_(txt(this, X + 14, 40 + i * 40, c.title, { color: PAL.gold, wrap: 210 }));
+          });
+        }
+        this.add_(new Btn(this, X + 170, 160, '<', () => this.flip(-1), { w: 18, h: 13 }));
+        this.add_(new Btn(this, X + 192, 160, '>', () => this.page < pages - 1 && this.flip(1), { w: 18, h: 13 }));
+        this.add_(mini(this, X, 164, `PAG ${this.page + 1}/${pages}`, 'cyan'));
         break;
       }
       case 'quests': {
@@ -250,7 +279,7 @@ export class MenuScene extends Phaser.Scene {
           const y = 22 + i * 15;
           this.add_(this.add.image(X + 4, y + 5, 'icon-star').setAlpha(has ? 1 : 0.2));
           this.add_(mini(this, X + 12, y, has ? a.name.toUpperCase() : '????', has ? 'gold' : ''));
-          this.add_(mini(this, X + 12, y + 7, a.desc.toUpperCase(), has ? 'cyan' : ''));
+          this.add_(mini(this, X + 12, y + 7, !has && (a as { secret?: boolean }).secret ? 'LOGRO SECRETO' : a.desc.toUpperCase(), has ? 'cyan' : ''));
         });
         const pages = Math.ceil(ACHIEVEMENTS.length / per);
         if (pages > 1) {

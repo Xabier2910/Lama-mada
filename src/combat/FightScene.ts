@@ -14,6 +14,8 @@ import {
   type Fighter, type MoveId, type ComboDef,
 } from './logic';
 import { setFightResult, ARENA_NAMES, type FightConfig, type FightResult } from './fights';
+import { chance as eggChance, egg } from '../story/easterEggs';
+import { yamuPick } from '../story/regulars';
 
 /** Lo que dibuja a cada luchador. */
 interface View {
@@ -39,7 +41,10 @@ export class FightScene extends Phaser.Scene {
   private views: View[] = [];
   private player!: Fighter;
   private ended = false;
-  private stats: FightResult['stats'] = { hits: 0, combos: [], specials: 0 };
+  private stats: FightResult['stats'] = { hits: 0, combos: [], specials: 0, events: [] };
+  /** Golpes del jugador a Daniel (la paliza de broma). */
+  private playerHits = 0;
+  private lastPlayerHit = 0;
   private joy = { id: -1, cx: 0, cy: 0, vx: 0, vy: 0 };
   private knob!: Phaser.GameObjects.Arc;
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
@@ -55,7 +60,9 @@ export class FightScene extends Phaser.Scene {
     this.cfg = cfg;
     this.views = [];
     this.ended = false;
-    this.stats = { hits: 0, combos: [], specials: 0 };
+    this.stats = { hits: 0, combos: [], specials: 0, events: [] };
+    this.playerHits = 0;
+    this.lastPlayerHit = 0;
     this.projectiles = [];
     this.joy = { id: -1, cx: 0, cy: 0, vx: 0, vy: 0 };
   }
@@ -80,8 +87,11 @@ export class FightScene extends Phaser.Scene {
       if (def) this.addView(makeFighter(id, def, 'enemy', 230 + i * 26, i % 2 ? 136 : 118, this.cfg.enemyHp ?? 1));
     });
 
+    this.buildSpectators();
     this.buildHud();
     this.buildControls();
+    this.scheduleShoulder();
+    if (this.cfg.script === 'beating') this.beatingScript();
     this.cameras.main.fadeIn(250, 0, 0, 0);
     // "¡PELEA!"
     const t = txt(this, 160, 60, this.cfg.training ? '¡A ENTRENAR!' : '¡PELEA!', { size: 16, origin: [0.5, 0.5], color: PAL.gold }).setDepth(900);
@@ -89,6 +99,73 @@ export class FightScene extends Phaser.Scene {
     this.tweens.add({ targets: t, scale: 1, duration: 300, ease: 'Back.out' });
     this.tweens.add({ targets: t, alpha: 0, delay: 900, duration: 300, onComplete: () => t.destroy() });
     sfx('alarm');
+  }
+
+  // ------------------------------------------------------------------ easter eggs
+
+  /** Gente mirando la pelea desde el fondo (Josebo secando vasos, Yamu contando calorías). */
+  private buildSpectators(): void {
+    (this.cfg.spectators ?? []).forEach((id, i) => {
+      ensureCharAnims(this, id);
+      const x = i % 2 ? 288 : 30;
+      const spr = this.add.sprite(x, FLOOR_TOP + 2, `char-${id}`, 0).setOrigin(0.5, 1).setScale(SCALE).setDepth(FLOOR_TOP);
+      spr.play(`${id}-idle`);
+      this.time.addEvent({
+        delay: 2600 + i * 900,
+        loop: true,
+        callback: () => {
+          if (this.ended) return;
+          const s = id === 'yamu' ? yamuPick({ cal: 1 }).text.split('.')[0] : Phaser.Utils.Array.GetRandom(['...', '*SECA UN VASO*', '¿ALGO MAS?', '*NI SE INMUTA*']);
+          this.popText(x, FLOOR_TOP - 40, s.toUpperCase().slice(0, 26), id === 'yamu' ? 'cyan' : 'gold');
+        },
+      });
+    });
+  }
+
+  /** El hombro de Daniel: a veces, en plena pelea, se le sale y lucha un rato con un solo brazo. */
+  private scheduleShoulder(): void {
+    const dan = this.views.find((v) => v.f.def.sprite === 'daniel');
+    if (!dan || this.cfg.script === 'beating' || rng.next() > eggChance('shoulder', 'fight')) return;
+    this.time.delayedCall(Phaser.Math.Between(3000, 9000), () => {
+      const f = dan.f;
+      if (this.ended || !alive(f)) return;
+      const ms = egg('shoulder').oneArmMs ?? 8000;
+      f.oneArmUntil = this.time.now + ms;
+      sfx('clonk');
+      this.popText(f.x, f.y - 46, '¡CLONK!', 'gold');
+      this.time.delayedCall(350, () => this.popText(f.x, f.y - 46, '¡MI HOMBRO!', 'red'));
+      dan.spr.setTexture('char-daniel_arm', 6);
+      this.stats.events!.push('shoulder');
+      this.time.delayedCall(ms, () => {
+        if (!dan.spr.active) return;
+        sfx('clonk');
+        this.popText(f.x, f.y - 46, '¡CLONK! YA ESTÁ', 'cyan');
+        dan.spr.setTexture('char-daniel', 6);
+      });
+    });
+  }
+
+  /** La paliza de broma a Daniel: Oier y Lukeng le zurran y te insisten hasta que tú también le das. */
+  private beatingScript(): void {
+    const quejas = ['¡AY, MIS GAFAS!', '¡ESTO NO ES ESTADÍSTICAMENTE JUSTO!', '¡MAMÁÁÁ!', '¡QUE ERA UNA GRÁFICA DE BARRAS!', '¡LA PROBABILIDAD ERA BAJÍSIMA!', '¡MI CALCULADORA NO!', '¡AYYY, EL COXIS!', '¡PIDO TIEMPO MUERTO!'];
+    this.time.addEvent({
+      delay: 1300,
+      loop: true,
+      callback: () => {
+        if (this.ended) return;
+        const dan = this.views.find((v) => v.f.team === 'enemy')?.f;
+        if (dan && alive(dan)) this.popText(dan.x, dan.y - 48, Phaser.Utils.Array.GetRandom(quejas), 'pink');
+      },
+    });
+    this.time.addEvent({
+      delay: 3800,
+      loop: true,
+      callback: () => {
+        if (this.ended || this.time.now - this.lastPlayerHit < 3500) return;
+        const ally = Phaser.Utils.Array.GetRandom(this.views.filter((v) => v.f.team === 'ally'));
+        if (ally) this.popText(ally.f.x, ally.f.y - 64, '¡VENGA, DALE TÚ!', 'gold');
+      },
+    });
   }
 
   // ------------------------------------------------------------------ arte
@@ -428,6 +505,17 @@ export class FightScene extends Phaser.Scene {
       gainMeter(from, 2);
       return;
     }
+    if (this.cfg.script === 'beating' && to.team === 'enemy') {
+      // slapstick: golpes exagerados; y no cae K.O. hasta que tú también le hayas dado
+      knockback *= 2;
+      if (from === this.player) {
+        this.playerHits++;
+        this.lastPlayerHit = now;
+      }
+      const need = egg('beating').playerHitsNeeded ?? 3;
+      if (this.playerHits < need && to.hp - dmg <= 0) dmg = Math.max(0, to.hp - 1);
+      this.tweens.add({ targets: this.view(to).spr, angle: 360 * from.facing, duration: 300 });
+    }
     const r = applyHit(to, dmg, now, knockdown);
     if (r.blocked) {
       this.popText(to.x, to.y - 40, '¡FALLO!', 'cyan');
@@ -615,6 +703,22 @@ export class FightScene extends Phaser.Scene {
     const t = txt(this, 160, 70, 'K.O.!', { size: 16, origin: [0.5, 0.5], color: PAL.gold }).setDepth(950).setScale(3);
     this.tweens.add({ targets: t, scale: 2, duration: 300, ease: 'Back.out' });
     this.tweens.add({ targets: t, alpha: 0.4, duration: 150, yoyo: true, repeat: 6, delay: 300 });
+    if (this.cfg.script === 'beating') {
+      this.time.delayedCall(1500, () => {
+        const v = this.views.find((x) => x.f.team === 'enemy')!;
+        v.stars?.destroy();
+        v.stars = undefined;
+        this.tweens.add({ targets: v.spr, angle: 0, duration: 300 });
+        this.popText(v.f.x, v.f.y - 48, '¡JA, JA, JA!', 'gold');
+        this.time.delayedCall(900, () => {
+          sfx('clonk');
+          v.spr.setTexture('char-daniel_arm', 6);
+          this.popText(v.f.x, v.f.y - 48, '¡CLONK!', 'red');
+        });
+      });
+      this.time.delayedCall(4200, () => this.finish(true));
+      return;
+    }
     this.time.delayedCall(1700, () => {
       // los rivales se van: se levantan mareados o se los llevan a rastras
       for (const v of this.views.filter((x) => x.f.team === 'enemy')) this.exitKo(v);

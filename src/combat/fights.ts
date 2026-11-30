@@ -22,13 +22,17 @@ export interface FightConfig {
   data?: Record<string, unknown>;
   /** Multiplicador de vida de los rivales (dificultad). */
   enemyHp?: number;
+  /** Guion especial (p. ej. 'beating': la paliza de broma a Daniel). */
+  script?: 'beating';
+  /** Gente mirando al fondo (sprites): p. ej. Josebo y Yamu. */
+  spectators?: string[];
 }
 
 export interface FightResult {
   config: FightConfig;
   won: boolean;
   /** Golpes y combos (para logros). */
-  stats: { hits: number; combos: string[]; specials: number };
+  stats: { hits: number; combos: string[]; specials: number; events?: string[] };
 }
 
 let pending: FightResult | null = null;

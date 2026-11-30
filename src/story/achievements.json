@@ -319,6 +319,35 @@
           "combos_distinct": 5
         }
       }
+    },
+    {
+      "id": "rubber_shoulder",
+      "secret": true,
+      "name": "Hombro de goma",
+      "desc": "Ve a Daniel recolocarse el hombro 3 veces.",
+      "when": {
+        "counterMin": {
+          "shoulder_seen": 3
+        }
+      }
+    },
+    {
+      "id": "true_friendship",
+      "secret": true,
+      "name": "Amistad verdadera",
+      "desc": "Únete a la paliza (de broma) a Daniel.",
+      "when": {
+        "flag": "beating_done"
+      }
+    },
+    {
+      "id": "like_father",
+      "secret": true,
+      "name": "De tal palo…",
+      "desc": "Descubre quién es el padre de Daniel.",
+      "when": {
+        "flag": "father_revealed"
+      }
     }
   ]
 }

@@ -14,6 +14,7 @@ import { isUnlocked } from '../../world/locks';
 import type { DialogLine } from '../../story/dialogEngine';
 import type { ActionOutcome } from '../../story/storyState';
 import { applyFight, type FightAftermath } from '../../combat/outcomes';
+import { discoverEgg, shoulderPopped } from '../../story/easterEggs';
 import { consumeFightResult, type FightConfig, type Arena, type FightResult } from '../../combat/fights';
 import type { DayHost } from './DayCycle';
 import movement from '../../data/movement.json';
@@ -47,6 +48,11 @@ export class Brawls {
     const d = store.d;
     const unlocked = ['slots', 'tables', 'basement'].filter((r) => r === 'slots' || isUnlocked(r as never, d));
     const after = applyFight(d, result, () => rng.next(), unlocked);
+    if (result.stats.events?.includes('shoulder')) shoulderPopped();
+    if (result.config.kind === 'beating') {
+      discoverEgg('beating');
+      shoulderPopped();
+    }
     store.requestSave('fight');
     if (result.won || result.config.training) return { result, after };
     // K.O.: despiertas en la entrada y ha pasado una hora
@@ -66,6 +72,10 @@ export class Brawls {
     if (r.won) {
       if (r.config.kind === 'scooby') lines.push(...tpl('fight_scooby_won', {}));
       if (r.config.kind === 'bar') lines.push(...tpl('bar_fight_won', { reward: formatChips(after.reward) }));
+      if (r.config.kind === 'beating') {
+        s.time.delayedCall(450, () => s.openDialog({ id: 'beating_after' }));
+        return;
+      }
     } else {
       lines.push(...tpl('fight_lost_wake', { lost: formatChips(after.lost) }));
       const v = after.visit;

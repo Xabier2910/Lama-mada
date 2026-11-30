@@ -1,3 +1,4 @@
+import { MAIN_COLLECTIBLES, mainCollected } from './collectibleCount';
 import type { SaveData, Ending } from '../core/state';
 import chaptersJson from './chapters.json';
 import collectiblesJson from './collectibles.json';
@@ -31,8 +32,8 @@ export interface Rules {
 
 export const CHAPTERS = chaptersJson.chapters as ChapterDef[];
 export const RULES = chaptersJson.rules as Rules;
-const KINDS = new Map(collectiblesJson.items.map((c) => [c.id, c.kind]));
-export const TOTAL_COLLECTIBLES = collectiblesJson.items.length;
+const KINDS = new Map(collectiblesJson.items.filter((c) => !(c as { secret?: boolean }).secret).map((c) => [c.id, c.kind]));
+export const TOTAL_COLLECTIBLES = MAIN_COLLECTIBLES;
 
 export interface ReqProgress {
   label: string;
@@ -57,7 +58,7 @@ export function reqProgress(r: Requirement, d: SaveData): ReqProgress {
       target = r.target;
       break;
     case 'collectibles':
-      current = d.collectibles.filter((id) => !r.kind || KINDS.get(id) === r.kind).length;
+      current = d.collectibles.filter((id) => KINDS.has(id) && (!r.kind || KINDS.get(id) === r.kind)).length;
       target = r.target;
       break;
   }
@@ -126,7 +127,7 @@ export function tournamentResult(d: SaveData, stage: number, won: boolean): Endi
   }
   if (won && stage === 2) {
     d.flags.tournament_won = true;
-    const ending: Ending = d.collectibles.length >= TOTAL_COLLECTIBLES ? 'good' : 'normal';
+    const ending: Ending = mainCollected(d.collectibles) >= TOTAL_COLLECTIBLES ? 'good' : 'normal';
     d.endings.push(ending);
     d.chapter = 6;
     d.chips += RULES.victoryPrize;

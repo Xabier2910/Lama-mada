@@ -1,3 +1,4 @@
+import { mainCollected } from '../story/collectibleCount';
 import Phaser from 'phaser';
 import { store } from '../core/store';
 import { formatChips } from '../core/state';
@@ -43,7 +44,7 @@ export class InventoryScene extends Phaser.Scene {
     list.forEach((it, i) => {
       const y = 32 + i * 20;
       this.add.image(46, y + 5, it.icon);
-      const desc = it.name === 'Fichas' ? `${formatChips(store.chips)} fichas ficticias` : it.name === 'Coleccionables' ? `${store.d.collectibles.length}/10. ${it.desc}` : it.desc;
+      const desc = it.name === 'Fichas' ? `${formatChips(store.chips)} fichas ficticias` : it.name === 'Coleccionables' ? `${mainCollected(store.d.collectibles)}/10. ${it.desc}` : it.desc;
       txt(this, 58, y, it.name, { color: PAL.cyan });
       mini(this, 58, y + 9, desc.toUpperCase().slice(0, 56), '');
     });

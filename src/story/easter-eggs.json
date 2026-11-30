@@ -1,0 +1,36 @@
+{
+  "_info": "Easter eggs. 'when' usa las mismas condiciones que los diálogos. Al descubrir uno se marca la bandera 'egg:<id>' y aparece en el diario, en la pestaña SECRETOS. 'chance' son probabilidades (0-1). Los logros secretos están en achievements.json con \"secret\": true.",
+  "eggs": [
+    {
+      "id": "shoulder",
+      "name": "El hombro de Daniel",
+      "journal": "A Daniel se le sale el hombro de vez en cuando. Un CLONK, un grito, y se lo recoloca de un golpe contra lo primero que pilla. «No pasa nada, me pasa siempre.»",
+      "chance": { "dialog": 0.07, "cheer": 0.12, "fight": 0.35 },
+      "oneArmMs": 8000,
+      "achievement": { "id": "rubber_shoulder", "counter": "shoulder_seen", "min": 3 }
+    },
+    {
+      "id": "beating",
+      "name": "La paliza a Daniel",
+      "journal": "Daniel se pasó de listo en el bar y Oier y Lukeng le dieron una paliza de broma. Tú también. Al final se rió con todos. Y se le salió el hombro, claro.",
+      "when": { "mode": "story", "chapterMin": 3, "notFlag": "beating_done", "hours": ["17:00", "02:00"] },
+      "room": "bar",
+      "needs": ["lukeng", "oier"],
+      "playerHitsNeeded": 3,
+      "achievement": { "id": "true_friendship", "flag": "beating_done" }
+    },
+    {
+      "id": "father",
+      "name": "De tal palo…",
+      "journal": "Beto, el prestamista, es el padre de Daniel. Las gafas de culo de botella, los números, el «¿has visto a mi chaval?»... Estaba todo ahí.",
+      "clues": ["clue_avoid", "clue_chaval", "clue_glasses", "clue_photo", "clue_loans"],
+      "when": { "mode": "story", "chapterMin": 4, "flag": "met_beto", "notFlag": "father_revealed" },
+      "cluesMin": 3,
+      "fallback": { "chapterMin": 5, "cluesMin": 1 },
+      "room": "bar",
+      "softFriendship": 60,
+      "softInterest": 0.5,
+      "achievement": { "id": "like_father", "flag": "father_revealed" }
+    }
+  ]
+}

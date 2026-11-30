@@ -36,12 +36,18 @@ export function dueDay(d: SaveData): number {
   return d.counters[C.due] ?? 0;
 }
 
+/** Interés diario: Beto se ablanda con los amigos de su hijo Daniel. */
+export function dailyInterest(d: SaveData): number {
+  const family = !!d.flags.father_revealed && (d.friendship.daniel ?? 0) >= cfg.familyFriendship;
+  return cfg.dailyInterest * (family ? cfg.familyInterestMult : 1);
+}
+
 /** Aplica los intereses de los días que hayan pasado desde la última vez. */
 export function accrue(d: SaveData): void {
   const today = gameDay(d);
   const last = d.counters[C.last] ?? today;
   const owed = debt(d);
-  if (owed > 0 && today > last) d.counters[C.debt] = Math.ceil(owed * Math.pow(1 + cfg.dailyInterest, today - last));
+  if (owed > 0 && today > last) d.counters[C.debt] = Math.ceil(owed * Math.pow(1 + dailyInterest(d), today - last));
   d.counters[C.last] = today;
 }
 

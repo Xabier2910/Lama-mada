@@ -85,6 +85,19 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 - Botón "?" / tecla H en cada mesa: ventana de ayuda (Cómo jugar, Apuestas con dibujo, Pagos, Consejos de Daniel).
 - Pistas contextuales opcionales (Ajustes) y tutoriales re-visitables desde el diario.
 
+## Easter eggs (v0.10)
+
+- src/story/easter-eggs.json + src/story/easterEggs.ts (condiciones, descubrimiento, pestaña SECRETOS del diario) y
+  src/scenes/lobby/Eggs.ts (escenas en el vestíbulo). Logros secretos con `"secret": true` en achievements.json.
+- El hombro de Daniel: al azar al hablarle, al celebrar o en una pelea (lucha un rato con un brazo: mitad de daño).
+- La paliza a Daniel: capítulo 3, en el bar con Oier y Lukeng (17:00-2:00). Pelea cómica obligatoria (script 'beating'
+  en FightScene: Daniel huye quejándose y no cae hasta que le des tú); Josebo y Yamu miran. Daniel te la cobra en su
+  siguiente tutorial.
+- Beto es el padre de Daniel: 5 pistas (Daniel evita el reservado, "¿has visto a mi chaval?", las gafas, la foto vieja
+  —coleccionable secreto c11, no cuenta para los 10— y Daniel sabe de intereses). Revelación en el bar con Beto
+  (capítulo 4 con 3 pistas o capítulo 5 con 1). Después: diálogos de Daniel sobre su padre, perdonar la deuda de
+  Ibonardo, rebaja de la deuda y Beto más blando (intereses a la mitad) con amistad alta con Daniel.
+
 ## Peleas (v0.9)
 
 - src/combat/: logic.ts (daño, K.O., especial, combos, IA; sin Phaser), outcomes.ts (consecuencias), fights.ts

@@ -1,3 +1,4 @@
+import { tpl } from '../story/specialEvents';
 import type { PixelText } from '../gfx/pixelFont';
 import Phaser from 'phaser';
 import type { GameId, RoomId } from '../config';
@@ -124,8 +125,11 @@ export abstract class CasinoScene extends Phaser.Scene {
   playTutorial(offerPractice: boolean): void {
     const tut = tutorial(this.tutorialId());
     if (!tut) return;
+    // después de la paliza del bar, Daniel te la "cobra" en su siguiente tutorial
+    const bill = store.flag('beating_done') && !store.flag('beating_billed') ? tpl('daniel_bill_beating', {}) : [];
+    if (bill.length) store.setFlag('beating_billed');
     const data: DialogData = {
-      lines: tut.intro.map((t) => ({ s: 'daniel', t })),
+      lines: [...bill, ...tut.intro.map((t) => ({ s: 'daniel', t }))],
       skippable: true,
       onEnd: () => {
         this.time.delayedCall(60, () => this.setInputEnabled(true));

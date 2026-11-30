@@ -1,3 +1,4 @@
+import { mainCollected } from '../story/collectibleCount';
 import Phaser from 'phaser';
 import { store } from '../core/store';
 import { formatChips, formatPlayTime, type Ending } from '../core/state';
@@ -41,7 +42,7 @@ export class EndingScene extends Phaser.Scene {
       [`${d.name}`, PAL.cyan],
       [`Tiempo jugado: ${formatPlayTime(d.playTimeMs)}`, PAL.white],
       [`Fichas: ${formatChips(d.chips)}`, PAL.white],
-      [`Coleccionables: ${d.collectibles.length}/10`, PAL.white],
+      [`Coleccionables: ${mainCollected(d.collectibles)}/10`, PAL.white],
       [`Logros: ${d.achievements.length}`, PAL.white],
       ['', PAL.white],
       ['REPARTO', PAL.gold],

@@ -494,6 +494,15 @@
     "dialog": "beto_intro"
    },
    {
+    "when": {
+     "flag": "father_revealed",
+     "friendMin": {
+      "daniel": 60
+     }
+    },
+    "dialog": "beto_menu_soft"
+   },
+   {
     "dialog": "beto_menu"
    }
   ],
@@ -2482,7 +2491,25 @@
    "choices": [
     {
      "t": "Explícame un juego",
-     "goto": "daniel_tut_menu"
+     "goto": "daniel_bill_menu",
+     "when": {
+      "flag": "beating_done",
+      "notFlag": "beating_billed"
+     }
+    },
+    {
+     "t": "Explícame un juego",
+     "goto": "daniel_tut_menu",
+     "when": {
+      "any": [
+       {
+        "notFlag": "beating_done"
+       },
+       {
+        "flag": "beating_billed"
+       }
+      ]
+     }
     },
     {
      "t": "Jugar a la arcade",
@@ -2527,6 +2554,34 @@
     {
      "t": "¿Cuál es el mejor juego?",
      "goto": "daniel_best"
+    },
+    {
+     "t": "¿Te vienes al bar?",
+     "goto": "daniel_bar_avoid",
+     "when": {
+      "flag": "met_beto",
+      "notFlag": "father_revealed"
+     }
+    },
+    {
+     "t": "¿Qué sabes de los préstamos de Beto?",
+     "goto": "daniel_loans",
+     "when": {
+      "flag": "met_beto",
+      "notFlag": "father_revealed"
+     }
+    },
+    {
+     "t": "Háblame de tu padre",
+     "actions": [
+      {
+       "do": "event",
+       "name": "daniel_father"
+      }
+     ],
+     "when": {
+      "flag": "father_revealed"
+     }
     },
     {
      "t": "Nada, sigue calculando."
@@ -3578,6 +3633,38 @@
       "notFlag": "ibo_debt_paid"
      },
      "goto": "beto_ibo"
+    },
+    {
+     "t": "¿Qué tal, Beto?",
+     "goto": "beto_chaval",
+     "when": {
+      "notFlag": "father_revealed"
+     }
+    },
+    {
+     "t": "Daniel te pide que perdones la deuda de Ibonardo",
+     "goto": "beto_forgive_ibo",
+     "when": {
+      "flag": "father_revealed",
+      "quest": "rescue",
+      "notFlag": "ibo_debt_paid"
+     }
+    },
+    {
+     "t": "Daniel quería hablarte de mi deuda",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beto_family_discount"
+      }
+     ],
+     "when": {
+      "flag": "father_revealed",
+      "notFlag": "father_discount",
+      "friendMin": {
+       "daniel": 40
+      }
+     }
     },
     {
      "t": "Nada, Beto. Que aproveche.",
@@ -5636,6 +5723,616 @@
     }
    ],
    "repeat": true
+  },
+  "daniel_shoulder_1": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "¡AAAAY! ¡El hombro! ¡Otra vez el hombro!"
+    },
+    {
+     "s": "narrator",
+     "t": "Daniel se da un golpe seco con el hombro contra {thing}. CLONK. El brazo vuelve a su sitio."
+    },
+    {
+     "s": "daniel",
+     "t": "No pasa nada, me pasa siempre."
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_shoulder_2": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "¡CLONK! ¡AY, AY, AY! Se me ha salido. Estadísticamente era cuestión de tiempo."
+    },
+    {
+     "s": "narrator",
+     "t": "Daniel coge carrerilla y se estampa de lado contra {thing}. CLONK. Arreglado."
+    },
+    {
+     "s": "daniel",
+     "t": "No pasa nada, me pasa siempre. Tengo una gráfica."
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_shoulder_3": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "¡UAAAH! ¡Mi brazo está haciendo una cosa que los brazos no hacen!"
+    },
+    {
+     "s": "narrator",
+     "t": "Daniel apoya el hombro en {thing}, cuenta hasta tres en binario y empuja. CLONK."
+    },
+    {
+     "s": "daniel",
+     "t": "No pasa nada, me pasa siempre. Tres veces por semana, de media."
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_shoulder_4": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "¡AY! ¡El hombro! ¡Justo cuando iba a decir algo inteligente!"
+    },
+    {
+     "s": "narrator",
+     "t": "Daniel se lanza contra {thing} con la elegancia de una nevera. CLONK. Ya está."
+    },
+    {
+     "s": "daniel",
+     "t": "No pasa nada, me pasa siempre. Es hereditario, creo."
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_shoulder_5": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "¡AAAY! ¡Que se me ha salido! ¡No lo mires, no lo mires!"
+    },
+    {
+     "s": "narrator",
+     "t": "Daniel se da un golpe seco con el hombro contra {thing}. CLONK. El brazo vuelve a su sitio."
+    },
+    {
+     "s": "daniel",
+     "t": "No pasa nada, me pasa siempre."
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_shoulder_6": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "¡CLONK! ...Eso ha sonado como una tragaperras rota. Era yo."
+    },
+    {
+     "s": "narrator",
+     "t": "Daniel coge carrerilla y se estampa de lado contra {thing}. CLONK. Arreglado."
+    },
+    {
+     "s": "daniel",
+     "t": "No pasa nada, me pasa siempre. Tengo una gráfica."
+    }
+   ],
+   "repeat": true
+  },
+  "beating_start": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Daniel entra en el bar con su mochila, se coloca las gafas y se planta delante de Oier y Lukeng."
+    },
+    {
+     "s": "daniel",
+     "t": "Os he estado observando. Oier, has pedido once bocadillos esta semana: eso es un 340 % por encima de la media. Lukeng, te has dado con la puerta siete veces. Os he hecho una gráfica a cada uno. Con colores."
+    },
+    {
+     "s": "oier",
+     "t": "...¿Una gráfica?"
+    },
+    {
+     "s": "lukeng",
+     "t": "Con colores, dice."
+    },
+    {
+     "s": "narrator",
+     "t": "Oier y Lukeng se miran. Asienten a la vez. Y se le echan encima a Daniel. De broma. Más o menos."
+    },
+    {
+     "s": "daniel",
+     "t": "¡AY! ¡Que era una gráfica de barras! ¡Las de barras son las inofensivas!"
+    }
+   ],
+   "important": true,
+   "next": "beating_join"
+  },
+  "beating_join": {
+   "lines": [
+    {
+     "s": "oier",
+     "t": "¡Venga, {name}! ¡Dale tú también!"
+    }
+   ],
+   "choices": [
+    {
+     "t": "¡Allá voy!",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beating_fight"
+      }
+     ]
+    },
+    {
+     "t": "Mejor no...",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beating_refuse"
+      }
+     ]
+    }
+   ],
+   "repeat": true
+  },
+  "beating_insist_1": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "¿Mejor no? Venga, peque. Es tradición. Bueno, desde hoy."
+    }
+   ],
+   "next": "beating_join",
+   "repeat": true
+  },
+  "beating_insist_2": {
+   "lines": [
+    {
+     "s": "oier",
+     "t": "¡VENGA, DALE TÚ TAMBIÉN! ¡QUE SE HA PASADO DE LISTO!"
+    }
+   ],
+   "next": "beating_join",
+   "repeat": true
+  },
+  "beating_insist_3": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "¡No le hagas caso! ...Bueno, hazle caso, que si no esto no se acaba nunca."
+    }
+   ],
+   "next": "beating_join",
+   "repeat": true
+  },
+  "beating_insist_4": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "No nos vamos a cansar. Yo mido dos metros: tengo mucha paciencia acumulada."
+    }
+   ],
+   "next": "beating_join",
+   "repeat": true
+  },
+  "beating_insist_5": {
+   "lines": [
+    {
+     "s": "oier",
+     "t": "¡DALE! ¡Te dejo la mitad de mi bocadillo! ...De este no. Del siguiente."
+    }
+   ],
+   "next": "beating_join",
+   "repeat": true
+  },
+  "beating_after": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Daniel se levanta del suelo con las gafas torcidas... y se echa a reír. Oier y Lukeng también. Tú también."
+    },
+    {
+     "s": "daniel",
+     "t": "Vale, vale. Me lo merecía. Un 87 % merecido. El otro 13 % lo apunto."
+    },
+    {
+     "s": "narrator",
+     "t": "En ese momento: CLONK."
+    },
+    {
+     "s": "daniel",
+     "t": "...Y se me ha salido el hombro. Claro."
+    },
+    {
+     "s": "barman",
+     "t": "*sigue secando el mismo vaso, sin levantar la vista* ¿Algo más?"
+    },
+    {
+     "s": "yamu",
+     "t": "Esa pelea, unas 2.300 calorías. La mitad, de Oier."
+    },
+    {
+     "s": "narrator",
+     "t": "Daniel se recoloca el hombro contra la barra. CLONK. «No pasa nada, me pasa siempre.»"
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "beating_done"
+    },
+    {
+     "do": "friend",
+     "who": "daniel",
+     "by": 5
+    },
+    {
+     "do": "friend",
+     "who": "oier",
+     "by": 3
+    },
+    {
+     "do": "friend",
+     "who": "lukeng",
+     "by": 3
+    }
+   ],
+   "important": true
+  },
+  "daniel_bill_beating": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Antes de empezar: esta explicación es gratis. La paliza del bar, no. Te la cobro en intereses: cada vez que pierdas una mano, yo sonreiré un poquito. Venga, atento."
+    }
+   ]
+  },
+  "daniel_bar_avoid": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "¿Al bar? ¿Al reservado del fondo? No, no, no. Yo por ahí no paso. Por… estadística. Es una zona de alta probabilidad de… de cosas."
+    },
+    {
+     "s": "narrator",
+     "t": "Daniel se recoloca las gafas tres veces seguidas."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "clue_avoid"
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_loans": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "¿Los préstamos de Beto? Un 15 % diario compuesto. En una semana la deuda se multiplica por 2,66. En un mes, por 66. Los contratos tienen cuatro páginas y la cláusula mala está en la tercera, abajo, en letra de 6 puntos."
+    },
+    {
+     "s": "daniel",
+     "t": "...Lo sé por cultura general. Como todo el mundo."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "clue_loans"
+    }
+   ],
+   "repeat": true
+  },
+  "beto_chaval": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "Muy bien, socio, muy bien. Oye, una cosa… ¿has visto a mi chaval? Bajito, gafas, siempre con números en la boca…"
+    },
+    {
+     "s": "beto",
+     "t": "Nada, nada. Cosas mías. Jo, jo… jo."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "clue_chaval"
+    }
+   ],
+   "repeat": true
+  },
+  "beto_glasses": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Beto saca del bolsillo unas gafas de culo de botella para leer el contrato. Te suenan muchísimo de algo."
+    }
+   ]
+  },
+  "father_reveal": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Daniel cruza el bar a toda prisa, pegado a la pared, lo más lejos posible del reservado. No le sirve de nada."
+    },
+    {
+     "s": "beto",
+     "t": "¡DANIEL! ¡HIJO! ¿Ya has cenado? ¡Ven aquí, que te he guardado langosta!"
+    },
+    {
+     "s": "narrator",
+     "t": "Silencio. Hasta las tragaperras del salón parecen dejar de sonar."
+    },
+    {
+     "s": "daniel",
+     "t": "Papá… aquí no… delante de todos no…"
+    },
+    {
+     "s": "lukeng",
+     "t": "...¿Hijo?"
+    },
+    {
+     "s": "oier",
+     "t": "¡¿HIJO?! ¡Entonces los canapés del reservado son como de tu casa! ¡Daniel, esto lo cambia todo!"
+    },
+    {
+     "s": "ibonardo",
+     "t": "Espera, espera. Entonces le debo dinero a tu padre. ¿Eso me hace de la familia? Porque si soy de la familia, igual no cuenta como deuda."
+    },
+    {
+     "s": "scooby",
+     "t": "*se quita las gafas de sol, se seca una lágrima con el pañuelo del bolsillo y se las vuelve a poner*"
+    },
+    {
+     "s": "beto",
+     "t": "Jo, jo, jo. Sangre de mi sangre. Mira qué gafas. Las mismas que las mías. ¡Y los números! Eso lo ha sacado de mí."
+    },
+    {
+     "s": "daniel",
+     "t": "Vale. Sí. Es mi padre. Por eso sé tanto de intereses. Por eso evito el reservado. Y por eso, cuando era pequeño, mis cuentos eran contratos."
+    },
+    {
+     "s": "daniel",
+     "t": "No se lo contéis a nadie más. …Bueno, ya lo sabe todo el bar. Da igual."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "father_revealed"
+    },
+    {
+     "do": "event",
+     "name": "egg_father"
+    }
+   ],
+   "important": true
+  },
+  "daniel_father_1": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Mi padre me enseñó a contar con fichas antes que con dedos. Por eso cuento de 5 en 5."
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_father_2": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Cuando tenía seis años le pedí una bici. Me la prestó. Al 15 % diario."
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_father_3": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "No es mal padre. Es… un padre con intereses. Literalmente."
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_father_4": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Scooby me llevaba al colegio. Nadie me quitó nunca el bocadillo. Nadie se me acercó, de hecho. En ocho años."
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_father_5": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Si te pasas con la deuda, dímelo. Hablo con él. No te prometo nada, pero en Navidad se ablanda."
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_father_6": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Las gafas de culo de botella son de familia. Mi abuelo las tenía todavía más gordas. Veía el futuro. Bueno, veía borroso."
+    }
+   ],
+   "repeat": true
+  },
+  "beto_forgive_ibo": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Le cuentas a Beto que Daniel le pide que perdone la deuda de Ibonardo."
+    },
+    {
+     "s": "beto",
+     "t": "¿Mi chaval te ha dicho eso? ¿Mi chaval?"
+    },
+    {
+     "s": "beto",
+     "t": "*se seca los ojos con un billete* Jo, jo, jo… Vale. Por mi Daniel. La deuda de Ibonardo, borrada. Pero que no se entere nadie, que tengo una reputación."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "ibo_debt_paid"
+    },
+    {
+     "do": "friend",
+     "who": "daniel",
+     "by": 5
+    }
+   ],
+   "important": true
+  },
+  "beto_family_discount_ok": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "Daniel me ha hablado de ti. Dice que eres buena gente. …Bah. Te perdono la mitad de lo que me debes. Ahora me debes {debt}. Y dile a mi chaval que me llame."
+    }
+   ]
+  },
+  "beto_family_discount_none": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "Si no me debes nada, socio. Pero gracias por cuidar de mi chaval. Jo, jo, jo."
+    }
+   ]
+  },
+  "beto_menu_soft": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "*deja el puro* ¡Pasa, pasa! El amigo de mi Daniel. Para ti, intereses de familia. ¿En qué te ayudo?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "Pedir 500 fichas",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beto_borrow_500"
+      }
+     ]
+    },
+    {
+     "t": "Pedir 2.000 fichas",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beto_borrow_2000"
+      }
+     ]
+    },
+    {
+     "t": "Pedir 10.000 fichas",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beto_borrow_10000"
+      }
+     ]
+    },
+    {
+     "t": "¿Cuánto te debo?",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beto_status"
+      }
+     ]
+    },
+    {
+     "t": "Pagarte todo lo que pueda",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beto_pay"
+      }
+     ]
+    },
+    {
+     "t": "Lo de la deuda de Ibonardo...",
+     "when": {
+      "quest": "rescue",
+      "notFlag": "ibo_debt_paid"
+     },
+     "goto": "beto_ibo"
+    },
+    {
+     "t": "¿Qué tal, Beto?",
+     "goto": "beto_chaval",
+     "when": {
+      "notFlag": "father_revealed"
+     }
+    },
+    {
+     "t": "Daniel te pide que perdones la deuda de Ibonardo",
+     "goto": "beto_forgive_ibo",
+     "when": {
+      "flag": "father_revealed",
+      "quest": "rescue",
+      "notFlag": "ibo_debt_paid"
+     }
+    },
+    {
+     "t": "Daniel quería hablarte de mi deuda",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beto_family_discount"
+      }
+     ],
+     "when": {
+      "flag": "father_revealed",
+      "notFlag": "father_discount",
+      "friendMin": {
+       "daniel": 40
+      }
+     }
+    },
+    {
+     "t": "Nada, Beto. Que aproveche.",
+     "goto": "beto_bye"
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_bill_menu": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Antes de empezar: esta explicación es gratis. La paliza del bar, no. Te la cobro en intereses: cada vez que pierdas una mano, yo sonreiré un poquito. Venga, atento."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "beating_billed"
+    }
+   ],
+   "next": "daniel_tut_menu"
   }
  }
 }

@@ -11,7 +11,7 @@ import { PAL, type PalName } from './palette';
 export type Hair = 'short' | 'long' | 'bald' | 'slick' | 'bun' | 'fluffy' | 'cap' | 'capback' | 'hat' | 'mop' | 'quiff';
 export type Extra =
   | 'backpack' | 'food' | 'bowtie' | 'tie' | 'glasses' | 'beard' | 'vest' | 'skirt' | 'shades' | 'ears' | 'earsUp' | 'chain' | 'holes' | 'baggy'
-  | 'longhair' | 'mustache' | 'mustacheFlat' | 'earpiece' | 'shadesGold' | 'stripes' | 'sneakers' | 'earring';
+  | 'longhair' | 'mustache' | 'mustacheFlat' | 'earpiece' | 'shadesGold' | 'stripes' | 'sneakers' | 'earring' | 'armHang';
 
 export interface CharSpec {
   key: string;
@@ -77,6 +77,8 @@ export const CHARS: CharSpec[] = [
   // Scooby, el guardaespaldas de Beto: grandullón, traje oscuro, gafas de sol, auricular y calvo.
   { key: 'scooby', h: 20, headW: 10, headH: 8, bodyW: 12, bodyH: 6, legH: 4, legW: 4, armW: 2, hair: 'bald', skin: 'skin2', hairC: 'night1', shirt: 'night1', accent: 'white', pants: 'night1', shoes: 'night0', extras: ['shades', 'tie', 'earpiece'] },
   { key: 'daniel', h: 14, headW: 10, headH: 8, bodyW: 12, bodyH: 4, legH: 2, legW: 3, hair: 'mop', skin: 'skin1', hairC: 'darkBrown', hairHi: 'brown', shirt: 'feltDark', accent: 'feltLight', pants: 'night3', shoes: 'red', extras: ['glasses', 'backpack'] },
+  // Daniel con el hombro salido: el brazo le cuelga (easter egg)
+  { key: 'daniel_arm', h: 16, headW: 10, headH: 8, bodyW: 12, bodyH: 4, legH: 2, legW: 3, hair: 'mop', skin: 'skin1', hairC: 'darkBrown', hairHi: 'brown', shirt: 'feltDark', accent: 'feltLight', pants: 'night3', shoes: 'red', extras: ['glasses', 'backpack', 'armHang'] },
 ];
 
 export type Buf = (string | null)[][];
@@ -248,6 +250,12 @@ function drawChar(s: CharSpec, dir: Dir, step: number, mode: 'normal' | 'idle' |
     fill(b, bx0 + s.bodyW, bodyTop + 1 + Math.max(0, -swing), armW, armLen - 1, s.shirt);
     fill(b, bx0 - armW, bodyTop + armLen + Math.max(0, swing) - 1, armW, 1, s.skin);
     fill(b, bx0 + s.bodyW, bodyTop + armLen + Math.max(0, -swing) - 1, armW, 1, s.skin);
+    if (ex.includes('armHang')) {
+      // hombro salido: el brazo derecho cuelga, más largo y separado del cuerpo
+      fill(b, bx0 + s.bodyW, bodyTop + 1, armW, armLen + 3, null as unknown as string);
+      fill(b, bx0 + s.bodyW + 1, bodyTop + 2, armW, armLen + 2, s.shirt);
+      fill(b, bx0 + s.bodyW + 1, bodyTop + armLen + 3, armW, 1, s.skin);
+    }
     if (ex.includes('stripes')) {
       fill(b, bx0 - armW, bodyTop + 1 + Math.max(0, swing), armW, 1, 'cyan');
       fill(b, bx0 + s.bodyW, bodyTop + 1 + Math.max(0, -swing), armW, 1, 'pink');

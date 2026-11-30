@@ -1,4 +1,5 @@
 import { inWindow } from '../core/time';
+import { mainCollected } from './collectibleCount';
 import type { SaveData } from '../core/state';
 import type { LText } from '../core/i18n';
 
@@ -101,7 +102,7 @@ export function checkCond(c: Cond | undefined, d: SaveData): boolean {
   if (c.counterMax && Object.entries(c.counterMax).some(([k, v]) => (d.counters[k] ?? 0) > v)) return false;
   if (c.chipsMin !== undefined && d.chips < c.chipsMin) return false;
   if (c.friendMin && Object.entries(c.friendMin).some(([k, v]) => (d.friendship[k] ?? 0) < v)) return false;
-  if (c.collectiblesMin !== undefined && d.collectibles.length < c.collectiblesMin) return false;
+  if (c.collectiblesMin !== undefined && mainCollected(d.collectibles) < c.collectiblesMin) return false;
   if (c.hasCollectible && !d.collectibles.includes(c.hasCollectible)) return false;
   if (c.notCollectible && d.collectibles.includes(c.notCollectible)) return false;
   if (c.seen && !d.flags[seenFlag(c.seen)]) return false;

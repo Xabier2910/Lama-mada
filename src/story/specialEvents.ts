@@ -135,7 +135,10 @@ export function resolveEvent(name: string): EventResult {
       bus.emit('chips', store.chips);
       bus.emit('sfx', 'coin');
       store.requestSave('beto');
-      return { lines: tpl('beto_borrow_ok', { ...betoTokens(), amount: formatChips(amount) }) };
+      // pista: las mismas gafas de culo de botella que Daniel
+      const glasses = !store.flag('father_revealed') ? tpl('beto_glasses', {}) : [];
+      if (glasses.length) store.setFlag('clue_glasses');
+      return { lines: [...tpl('beto_borrow_ok', { ...betoTokens(), amount: formatChips(amount) }).slice(0, 1), ...glasses, ...tpl('beto_borrow_ok', { ...betoTokens(), amount: formatChips(amount) }).slice(1)] };
     }
     case 'beto_status': {
       accrue(store.d);
@@ -175,6 +178,17 @@ export function resolveEvent(name: string): EventResult {
       bus.emit('sfx', 'lose');
       store.requestSave('beto');
       return { lines: tpl('beto_cards_lose', tk) };
+    }
+    case 'daniel_father':
+      return { dialog: pickFrom('daniel_father') };
+    case 'beto_family_discount': {
+      store.setFlag('father_discount');
+      accrue(store.d);
+      const owed = debt(store.d);
+      if (!owed) return { lines: tpl('beto_family_discount_none', {}) };
+      store.d.counters.beto_debt = Math.ceil(owed / 2);
+      store.requestSave('beto');
+      return { lines: tpl('beto_family_discount_ok', betoTokens()) };
     }
     case 'gilli_chat':
       return { dialog: pickFrom('gilli_chat') };

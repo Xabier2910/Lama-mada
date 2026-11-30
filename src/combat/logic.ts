@@ -10,7 +10,7 @@ import fightersJson from './data/fighters.json';
 
 export type MoveId = 'punch' | 'kick' | 'grab' | 'dodge' | 'special';
 export type Team = 'player' | 'ally' | 'enemy';
-export type Style = 'normal' | 'longreach' | 'charge' | 'throw' | 'flurry' | 'dummy' | 'drunk';
+export type Style = 'normal' | 'longreach' | 'charge' | 'throw' | 'flurry' | 'dummy' | 'drunk' | 'victim';
 
 export interface MoveDef {
   name: string;
@@ -204,6 +204,11 @@ export function aiChoose(self: Fighter, targets: Fighter[], rand: () => number):
   if (self.def.style === 'dummy') return { kind: 'wait' };
   const t = nearest(self, targets);
   if (!t) return { kind: 'wait' };
+  if (self.def.style === 'victim') {
+    // huye del que tenga más cerca (sin pegar a nadie)
+    const away = self.x < 40 || self.x > 280 ? -Math.sign(self.x - 160) : Math.sign(self.x - t.x) || 1;
+    return { kind: 'move', dx: away * (0.6 + rand() * 0.4), dy: (rand() - 0.5) * 1.4 };
+  }
   const dx = t.x - self.x;
   const dy = t.y - self.y;
   const dist = Math.abs(dx);

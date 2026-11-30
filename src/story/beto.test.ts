@@ -26,6 +26,16 @@ describe('Beto, el prestamista', () => {
     expect(debt(d)).toBe(Math.ceil(Math.ceil(1000 * (1 + BETO.dailyInterest)) * Math.pow(1 + BETO.dailyInterest, 2)));
   });
 
+  it('Beto se ablanda con los amigos de su hijo (intereses a la mitad)', () => {
+    const d = createNewSave(0, 'free');
+    borrow(d, 1000);
+    d.flags.father_revealed = true;
+    d.friendship.daniel = BETO.familyFriendship;
+    d.time.day += 1;
+    accrue(d);
+    expect(debt(d)).toBe(Math.ceil(1000 * (1 + BETO.dailyInterest * BETO.familyInterestMult)));
+  });
+
   it('no presta por encima del máximo', () => {
     const d = createNewSave(0, 'free');
     expect(borrow(d, BETO.maxDebt + 1)).toBe(false);

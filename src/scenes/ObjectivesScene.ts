@@ -1,3 +1,4 @@
+import { mainCollected } from '../story/collectibleCount';
 import Phaser from 'phaser';
 import { store } from '../core/store';
 import { formatChips } from '../core/state';
@@ -29,7 +30,7 @@ export class ObjectivesScene extends Phaser.Scene {
     } else if (d.chapter > 5) {
       txt(this, 160, 14, 'HISTORIA COMPLETADA', { origin: [0.5, 0], color: PAL.gold });
       const end = d.endings.includes('good') ? 'Final bueno: conoces toda la verdad.' : 'Final normal. Encuentra los 10 coleccionables para descubrir toda la verdad.';
-      txt(this, 20, 34, `${end}\n\nColeccionables: ${d.collectibles.length}/10`, { wrap: 280 });
+      txt(this, 20, 34, `${end}\n\nColeccionables: ${mainCollected(d.collectibles)}/10`, { wrap: 280 });
     } else {
       const ch = chapterDef(d.chapter)!;
       txt(this, 160, 12, `CAPÍTULO ${ch.id}: ${ch.title.toUpperCase()}`, { origin: [0.5, 0], color: PAL.gold });

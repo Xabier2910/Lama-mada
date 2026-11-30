@@ -1,36 +1,426 @@
 {
-  "_info": "Dónde aparece cada NPC. Se usa el primer 'spot' cuyo 'when' se cumple. x/y en tiles. behavior: static | wander | doorwalk. area: [x1,y1,x2,y2] para wander.",
+  "_info": "Dónde aparece cada NPC. Se usa el primer 'spot' cuyo 'when' se cumple. x/y en tiles. behavior: static | wander | doorwalk. area: [x1,y1,x2,y2] para wander. hop: va de punto en punto ('points') y se queda mirando la máquina. 'sprite' en un spot sustituye al sprite por defecto.",
   "npcs": [
-    { "id": "cashier", "sprite": "cashier", "spots": [{ "room": "entrance", "x": 2.5, "y": 2, "facing": "down" }] },
-    { "id": "doorman", "sprite": "doorman", "spots": [{ "room": "entrance", "x": 17, "y": 2, "facing": "down" }] },
-    { "id": "oldman", "sprite": "oldman", "spots": [{ "room": "slots", "x": 20, "y": 7, "facing": "up" }] },
-    { "id": "daniel", "sprite": "daniel", "spots": [
-      { "room": "vip", "when": { "flag": "vip_paid", "notFlag": "tournament_won", "mode": "story" }, "x": 7, "y": 4, "facing": "right" },
-      { "room": "slots", "x": 19, "y": 4, "facing": "right" }
-    ] },
-    { "id": "crupier", "sprite": "crupier", "spots": [{ "room": "tables", "x": 5, "y": 5, "facing": "down" }] },
-    { "id": "croupier2", "sprite": "croupier2", "spots": [{ "room": "tables", "x": 17.5, "y": 5, "facing": "down" }] },
-    { "id": "lefty", "sprite": "lefty", "spots": [
-      { "room": "tables", "when": { "notFlag": "lefty_caught" }, "x": 12, "y": 4, "behavior": "wander", "area": [8, 3, 13, 10] }
-    ] },
-    { "id": "barman", "sprite": "barman", "spots": [{ "room": "bar", "x": 4, "y": 2, "facing": "down", "behavior": "wander", "area": [1, 2, 9, 2] }] },
-    { "id": "lukeng", "sprite": "lukeng", "spots": [
-      { "room": "vip", "when": { "flag": "vip_paid", "notFlag": "tournament_won", "mode": "story" }, "x": 11, "y": 3.6, "facing": "down" },
-      { "room": "bar", "x": 8, "y": 4, "facing": "down", "behavior": "doorwalk", "door": [14, 10.6] }
-    ] },
-    { "id": "oier", "sprite": "oier", "spots": [
-      { "room": "vip", "when": { "flag": "vip_paid", "notFlag": "tournament_won", "mode": "story" }, "x": 15, "y": 4, "facing": "left" },
-      { "room": "bar", "x": 16, "y": 6.2, "facing": "up" }
-    ] },
-    { "id": "detective", "sprite": "detective", "spots": [
-      { "room": "entrance", "when": { "chapterMax": 2 }, "x": 17, "y": 7, "behavior": "wander", "area": [13, 5, 19, 10] },
-      { "room": "bar", "when": { "chapterMin": 3, "notFlag": "follow_done" }, "x": 22, "y": 5, "behavior": "wander", "area": [19, 3, 26, 8] },
-      { "room": "basement", "when": { "chapterMin": 4 }, "x": 6, "y": 6, "behavior": "wander", "area": [3, 4, 12, 7] }
-    ] },
-    { "id": "velvet", "sprite": "velvet", "spots": [{ "room": "vip", "when": { "flag": "vip_paid", "mode": "story" }, "x": 11, "y": 6.6, "facing": "up" }] },
-    { "id": "patron0", "sprite": "patron0", "spots": [{ "room": "slots", "x": 6, "y": 5, "behavior": "wander", "area": [2, 4, 18, 5] }] },
-    { "id": "patron1", "sprite": "patron1", "spots": [{ "room": "tables", "x": 18, "y": 9, "behavior": "wander", "area": [14, 9, 23, 10] }] },
-    { "id": "patron2", "sprite": "patron2", "spots": [{ "room": "bar", "x": 10, "y": 8, "behavior": "wander", "area": [9, 6, 20, 10] }] },
-    { "id": "patron3", "sprite": "patron3", "spots": [{ "room": "entrance", "x": 5, "y": 4, "behavior": "wander", "area": [2, 3, 8, 7] }] }
+    {
+      "id": "cashier",
+      "sprite": "cashier",
+      "spots": [
+        {
+          "room": "entrance",
+          "x": 2.5,
+          "y": 2,
+          "facing": "down"
+        }
+      ]
+    },
+    {
+      "id": "doorman",
+      "sprite": "doorman",
+      "spots": [
+        {
+          "room": "entrance",
+          "x": 17,
+          "y": 2,
+          "facing": "down"
+        }
+      ]
+    },
+    {
+      "id": "oldman",
+      "sprite": "oldman",
+      "spots": [
+        {
+          "room": "slots",
+          "x": 20,
+          "y": 7,
+          "facing": "up"
+        }
+      ]
+    },
+    {
+      "id": "daniel",
+      "sprite": "daniel",
+      "spots": [
+        {
+          "room": "vip",
+          "when": {
+            "flag": "vip_paid",
+            "notFlag": "tournament_won",
+            "mode": "story"
+          },
+          "x": 7,
+          "y": 4,
+          "facing": "right"
+        },
+        {
+          "room": "slots",
+          "x": 19,
+          "y": 4,
+          "facing": "right"
+        }
+      ]
+    },
+    {
+      "id": "ibonardo",
+      "sprite": "ibonardo",
+      "spots": [
+        {
+          "room": "vip",
+          "when": {
+            "flag": "vip_paid",
+            "notFlag": "tournament_stage1",
+            "mode": "story"
+          },
+          "x": 9,
+          "y": 6.6,
+          "facing": "up"
+        },
+        {
+          "room": "slots",
+          "when": {
+            "flag": "ibo_rescued"
+          },
+          "sprite": "ibonardo_ok",
+          "x": 18,
+          "y": 5,
+          "facing": "down"
+        },
+        {
+          "room": "basement",
+          "when": {
+            "chapterMin": 4,
+            "mode": "story"
+          },
+          "x": 14,
+          "y": 4,
+          "behavior": "hop",
+          "points": [
+            [
+              14,
+              4
+            ],
+            [
+              17,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        },
+        {
+          "room": "slots",
+          "x": 3,
+          "y": 4,
+          "behavior": "hop",
+          "points": [
+            [
+              3,
+              4
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              15,
+              4
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              10,
+              7
+            ],
+            [
+              16,
+              7
+            ],
+            [
+              19,
+              7
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lender",
+      "sprite": "lender",
+      "spots": [
+        {
+          "room": "entrance",
+          "x": 13,
+          "y": 10,
+          "facing": "up"
+        }
+      ]
+    },
+    {
+      "id": "crupier",
+      "sprite": "crupier",
+      "spots": [
+        {
+          "room": "tables",
+          "x": 5,
+          "y": 5,
+          "facing": "down"
+        }
+      ]
+    },
+    {
+      "id": "croupier2",
+      "sprite": "croupier2",
+      "spots": [
+        {
+          "room": "tables",
+          "x": 17.5,
+          "y": 5,
+          "facing": "down"
+        }
+      ]
+    },
+    {
+      "id": "lefty",
+      "sprite": "lefty",
+      "spots": [
+        {
+          "room": "tables",
+          "when": {
+            "notFlag": "lefty_caught"
+          },
+          "x": 12,
+          "y": 4,
+          "behavior": "wander",
+          "area": [
+            8,
+            3,
+            13,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "barman",
+      "sprite": "barman",
+      "spots": [
+        {
+          "room": "bar",
+          "x": 4,
+          "y": 2,
+          "facing": "down",
+          "behavior": "wander",
+          "area": [
+            1,
+            2,
+            9,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lukeng",
+      "sprite": "lukeng",
+      "spots": [
+        {
+          "room": "vip",
+          "when": {
+            "flag": "vip_paid",
+            "notFlag": "tournament_won",
+            "mode": "story"
+          },
+          "x": 11,
+          "y": 3.6,
+          "facing": "down"
+        },
+        {
+          "room": "bar",
+          "x": 8,
+          "y": 4,
+          "facing": "down",
+          "behavior": "doorwalk",
+          "door": [
+            14,
+            10.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oier",
+      "sprite": "oier",
+      "spots": [
+        {
+          "room": "vip",
+          "when": {
+            "flag": "vip_paid",
+            "notFlag": "tournament_won",
+            "mode": "story"
+          },
+          "x": 15,
+          "y": 4,
+          "facing": "left"
+        },
+        {
+          "room": "bar",
+          "x": 16,
+          "y": 6.2,
+          "facing": "up"
+        }
+      ]
+    },
+    {
+      "id": "detective",
+      "sprite": "detective",
+      "spots": [
+        {
+          "room": "entrance",
+          "when": {
+            "chapterMax": 2
+          },
+          "x": 17,
+          "y": 7,
+          "behavior": "wander",
+          "area": [
+            13,
+            5,
+            19,
+            10
+          ]
+        },
+        {
+          "room": "bar",
+          "when": {
+            "chapterMin": 3,
+            "notFlag": "follow_done"
+          },
+          "x": 22,
+          "y": 5,
+          "behavior": "wander",
+          "area": [
+            19,
+            3,
+            26,
+            8
+          ]
+        },
+        {
+          "room": "basement",
+          "when": {
+            "chapterMin": 4
+          },
+          "x": 6,
+          "y": 6,
+          "behavior": "wander",
+          "area": [
+            3,
+            4,
+            12,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "velvet",
+      "sprite": "velvet",
+      "spots": [
+        {
+          "room": "vip",
+          "when": {
+            "flag": "vip_paid",
+            "mode": "story"
+          },
+          "x": 11,
+          "y": 6.6,
+          "facing": "up"
+        }
+      ]
+    },
+    {
+      "id": "patron0",
+      "sprite": "patron0",
+      "spots": [
+        {
+          "room": "slots",
+          "x": 6,
+          "y": 5,
+          "behavior": "wander",
+          "area": [
+            2,
+            4,
+            18,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patron1",
+      "sprite": "patron1",
+      "spots": [
+        {
+          "room": "tables",
+          "x": 18,
+          "y": 9,
+          "behavior": "wander",
+          "area": [
+            14,
+            9,
+            23,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patron2",
+      "sprite": "patron2",
+      "spots": [
+        {
+          "room": "bar",
+          "x": 10,
+          "y": 8,
+          "behavior": "wander",
+          "area": [
+            9,
+            6,
+            20,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patron3",
+      "sprite": "patron3",
+      "spots": [
+        {
+          "room": "entrance",
+          "x": 5,
+          "y": 4,
+          "behavior": "wander",
+          "area": [
+            2,
+            3,
+            8,
+            7
+          ]
+        }
+      ]
+    }
   ]
 }

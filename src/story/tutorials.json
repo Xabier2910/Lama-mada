@@ -722,7 +722,7 @@
      "Juega pocas manos iniciales, pero júgalas fuerte: parejas altas, AK, AQ.",
      "La posición importa: actuar el último te da información.",
      "Las probabilidades del bote: iguala si lo que pagas es poco comparado con lo que puedes ganar.",
-     "Lukeng calcula, Oier farolea, yo cuento. Velvet... observa cómo apuesta."
+     "Lukeng calcula, Oier farolea, yo cuento e Ibonardo va all-in con cualquier cosa. Velvet... observa cómo apuesta."
     ]
    },
    "hints": {
@@ -753,6 +753,16 @@
    "intro": [
     "Mi máquina arcade: SERPIENTE DE NEÓN. Te mueves con las flechas o deslizando el dedo. Come fichas y no te muerdas la cola.",
     "Cuesta 50 fichas jugar y cada ficha comida te da 10. Supera 25 puntos y ganas un premio extra."
+   ],
+   "practice": [],
+   "hints": {}
+  },
+  "ibonardo": {
+   "title": "Doble o nada con Ibonardo",
+   "intro": [
+    "Doble o nada con Ibonardo: elige tu apuesta y cada uno saca una carta. Si la tuya es más alta, doblas; si no, lo pierdes todo. Los empates se repiten.",
+    "Después de cada victoria puedes PLANTARTE y cobrar o seguir a DOBLE O NADA. Ibonardo siempre querrá una más: es una moneda al aire, cada vez, y a la larga ni ganas ni pierdes.",
+    "Si te llevas mucho, se pica y te pedirá revancha. Con amistad máxima, +10 % en lo que ganes."
    ],
    "practice": [],
    "hints": {}

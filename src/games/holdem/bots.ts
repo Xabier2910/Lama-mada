@@ -10,8 +10,9 @@ import type { Action, HoldemHand } from './engine';
  *  - aggressive (Oier): agresivo y farolero, sube a menudo y paga con poco.
  *  - math (Daniel): matemático y conservador, solo entra con ventaja clara.
  *  - velvet (Sr. Velvet): el más difícil; más simulaciones, apuestas por valor y faroles en el river.
+ *  - allin (Ibonardo): all-in con cualquier cosa. "Esta es la buena".
  */
-export type Personality = 'calm' | 'aggressive' | 'math' | 'velvet';
+export type Personality = 'calm' | 'aggressive' | 'math' | 'velvet' | 'allin';
 
 interface Profile {
   sims: number;
@@ -27,6 +28,7 @@ export const PROFILES: Record<Personality, Profile> = {
   aggressive: { sims: 140, margin: -0.08, raiseAt: 0.5, bluff: 0.3, sizing: 0.9, looseness: 0.08 },
   math: { sims: 260, margin: 0.07, raiseAt: 0.74, bluff: 0, sizing: 0.5, looseness: -0.04 },
   velvet: { sims: 400, margin: 0.0, raiseAt: 0.6, bluff: 0.16, sizing: 0.75, looseness: 0 },
+  allin: { sims: 0, margin: -1, raiseAt: 0, bluff: 1, sizing: 9, looseness: 1 },
 };
 
 /** Equity por Monte Carlo contra `opponents` manos aleatorias. */
@@ -79,6 +81,11 @@ export function decide(hand: HoldemHand, seat: number, p: Personality, rng: Rng,
   const prof = PROFILES[p];
   const s = hand.seats[seat];
   const L = hand.legal(seat);
+  if (p === 'allin') {
+    // Ibonardo no conoce otra jugada
+    if (L.canRaise) return { type: 'allin' };
+    return L.canCheck ? { type: 'check' } : { type: 'call' };
+  }
   const opponents = hand.inHand.length - 1;
   let eq = estimateEquity(s.hole, hand.board, Math.max(1, opponents), prof.sims, rng);
   if (hand.street === 'preflop') eq = eq * 0.6 + preflopStrength(s.hole) * 0.4 * (opponents > 1 ? 0.8 : 1);

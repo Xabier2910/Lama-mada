@@ -25,6 +25,7 @@ const FRIENDS: BotDef[] = [
   { id: 'daniel', name: 'DANIEL', p: 'math' },
 ];
 const VELVET: BotDef = { id: 'velvet', name: 'SR. VELVET', p: 'velvet' };
+const IBONARDO: BotDef = { id: 'ibonardo', name: 'IBONARDO', p: 'allin' };
 
 /** Posición de cada asiento en pantalla (0 = jugador). */
 const POS4 = [
@@ -34,12 +35,14 @@ const POS4 = [
   { x: 286, y: 78 },
 ];
 const POS2 = [POS4[0], POS4[2]];
+const POS5 = [POS4[0], POS4[1], { x: 104, y: 30 }, { x: 216, y: 30 }, POS4[3]];
 
 const LINES: Record<string, Record<string, string[]>> = {
   lukeng: { win: ['TRANQUILO...', 'LO CALCULE'], fold: ['PASO, PEQUE'], raise: ['SUBO'] },
   oier: { win: ['¡¡TOMAAA!!', '¡¡SOY EL REY!!'], fold: ['BAH, VALE'], raise: ['¡SUBO! ¡¿QUE PASA?!', '¡ALL-IN MENTAL!'] },
   daniel: { win: ['ESPERABLE', 'P=0,73'], fold: ['NO SALEN LAS CUENTAS'], raise: ['VALOR ESPERADO+'] },
   velvet: { win: ['LA CASA GANA', 'PREVISIBLE'], fold: ['TE LO REGALO'], raise: ['VEAMOS ESO'] },
+  ibonardo: { win: ['¡¡SISTEMA INFALIBLE!!', '¡TOMAAA, SOCIO!'], fold: ['...'], raise: ['¡ALL-IN! ESTA ES LA BUENA', '¡HOY LA REVIENTO!'] },
 };
 
 /** Texas Hold'em: mesa de cash (modo libre) o torneo de la historia (fase 1: 3 amigos; fase 2: Velvet). */
@@ -64,6 +67,7 @@ export class HoldemScene extends CasinoScene {
   private shownBoard = 0;
   private over = false;
   private blindText!: Phaser.GameObjects.BitmapText;
+  private iboOut = false;
 
   constructor() {
     super('Holdem');
@@ -94,8 +98,10 @@ export class HoldemScene extends CasinoScene {
     const me = store.d.name.toUpperCase().slice(0, 10);
     if (tour) {
       if (this.stage === 1) {
-        this.bots = [null, ...FRIENDS];
-        this.seats = [newSeat('me', me, 5000, true), ...FRIENDS.map((b) => newSeat(b.id, b.name, 5000))];
+        const rivals = [...FRIENDS.slice(0, 2), IBONARDO, FRIENDS[2]];
+        this.bots = [null, ...rivals];
+        this.seats = [newSeat('me', me, 5000, true), ...rivals.map((b) => newSeat(b.id, b.name, 5000))];
+        this.iboOut = false;
         this.sb = 50;
         this.bb = 100;
       } else {
@@ -129,13 +135,13 @@ export class HoldemScene extends CasinoScene {
       this.wager(this.buyIn);
       this.seats[0].stack = this.buyIn;
       this.setMsg(`Te sientas con ${this.buyIn} fichas.`, PAL.gold, 107);
-    } else if (this.stage === 1) this.setMsg('Gana a Lukeng, Oier y Daniel.', PAL.gold, 107);
+    } else if (this.stage === 1) this.setMsg('Gana a Lukeng, Oier, Daniel e Ibonardo.', PAL.gold, 107);
     else this.setMsg('Mano a mano contra el Sr. Velvet.', PAL.pink, 107);
     this.time.delayedCall(1200, () => this.startHand());
   }
 
   private pos(i: number): { x: number; y: number } {
-    return (this.seats.length === 2 ? POS2 : POS4)[i];
+    return (this.seats.length === 2 ? POS2 : this.seats.length === 5 ? POS5 : POS4)[i];
   }
 
   private buildButtons(): void {
@@ -322,7 +328,7 @@ export class HoldemScene extends CasinoScene {
       // cartas
       if (h && s.hole.length && !s.out) {
         const showFace = i === 0 || (reveal && !s.folded);
-        const cx = i === 0 ? p.x - 11 : p.x + (i === 1 ? 22 : i === 3 ? -38 : 24);
+        const cx = i === 0 ? p.x - 11 : p.x + (p.x < 80 ? 22 : p.x > 240 ? -38 : 24);
         const cy = i === 0 ? p.y - 2 : p.y - 4;
         s.hole.forEach((c, k) => {
           const img = this.add.image(cx + k * (i === 0 ? 22 : 9), cy, 'cards', showFace ? cardFrame(c) : CARD_BACK);
@@ -381,6 +387,16 @@ export class HoldemScene extends CasinoScene {
       if (i > 0 && s.stack <= 0 && !s.out && this.mode === 'tournament') this.floatText(this.pos(i).x, this.pos(i).y, 'ELIMINADO', 'red');
     });
     this.hand = undefined;
+    // Ibonardo suele caer el primero: escena graciosa
+    const ibo = this.seats.findIndex((s) => s.id === 'ibonardo');
+    if (ibo > 0 && !this.iboOut && this.seats[ibo].stack <= 0 && this.mode === 'tournament') {
+      this.iboOut = true;
+      this.say(ibo, 'win');
+      this.time.delayedCall(1400, () =>
+        this.launchDialog({ id: 'ibo_tournament_out', onEnd: () => this.time.delayedCall(300, () => this.startHand()) }),
+      );
+      return;
+    }
     this.time.delayedCall(showdown ? 2600 : 1500, () => this.startHand());
   }
 

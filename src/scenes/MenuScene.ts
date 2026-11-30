@@ -37,6 +37,7 @@ const GAME_NAMES: Record<GameId, string> = {
   lukeng: 'Reto de Lukeng',
   oier: 'Duelo con Oier',
   arcade: 'Arcade',
+  ibonardo: 'Doble o nada',
 };
 
 /** Menú de pausa: diario (coleccionables), misiones, amigos, tutoriales, estadísticas, logros, ajustes y salir. */
@@ -170,10 +171,16 @@ export class MenuScene extends Phaser.Scene {
           ['lukeng', 'Lukeng', 'Bar · informante', 'Reto de Lukeng +10%'],
           ['oier', 'Oier', 'Mesa de dados', 'Dados y duelo +10%'],
           ['daniel', 'Daniel', 'Salón de tragaperras', 'Tragaperras y arcade +10%'],
+          ['ibonardo', 'Ibonardo', 'De máquina en máquina', 'Doble o nada +10%'],
         ];
         info.forEach(([id, name, where, bonus], i) => {
-          const y = 24 + i * 48;
-          this.add_(this.add.image(X, y, `portrait-${id}`).setOrigin(0));
+          const y = 20 + i * 36;
+          if (id === 'ibonardo') {
+            const debt = store.counter('ibo_debt');
+            const extra = store.flag('ibo_rescued') ? 'RESCATADO · TE LO HA DEVUELTO TODO' : `LO QUE TE DEBE IBONARDO: ${formatChips(debt)}`;
+            this.add_(mini(this, X + 38, y + 33, extra, store.flag('ibo_rescued') ? 'cyan' : 'red'));
+          }
+          this.add_(this.add.image(X, y, `portrait-${id === 'ibonardo' && store.flag('ibo_rescued') ? 'ibonardo_ok' : id}`).setOrigin(0));
           this.add_(txt(this, X + 38, y, name, { color: PAL.cyan }));
           this.add_(mini(this, X + 38, y + 10, where.toUpperCase(), ''));
           const f = friendship(id);
@@ -182,7 +189,6 @@ export class MenuScene extends Phaser.Scene {
           this.add_(mini(this, X + 192, y + 18, `${f}/${FRIEND_MAX}`, 'gold'));
           this.add_(mini(this, X + 38, y + 27, f >= FRIEND_MAX ? `BONUS ACTIVO: ${bonus}` : `AL MAXIMO: ${bonus}`.toUpperCase(), f >= FRIEND_MAX ? 'gold' : 'cyan'));
         });
-        this.add_(mini(this, X, 166, 'SUBE HABLANDO, CON SUS MISIONES Y GANANDOLES', ''));
         break;
       }
       case 'help': {

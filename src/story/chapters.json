@@ -62,7 +62,7 @@
       "subtitle": "El torneo del Sr. Velvet",
       "requirements": [
         { "type": "flag", "flag": "vip_paid", "label": "Pagar 100.000 fichas en la puerta (portero)" },
-        { "type": "flag", "flag": "tournament_stage1", "label": "Ganar a Lukeng, Oier y Daniel al Hold'em" },
+        { "type": "flag", "flag": "tournament_stage1", "label": "Ganar a Lukeng, Oier, Daniel e Ibonardo al Hold'em" },
         { "type": "flag", "flag": "tournament_won", "label": "Ganar mano a mano al Sr. Velvet" }
       ],
       "final": true

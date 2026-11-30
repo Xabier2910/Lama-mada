@@ -86,7 +86,7 @@ describe('Texas Hold\'em', () => {
   it('los bots siempre eligen acciones legales', () => {
     const rng = createRng(5);
     for (let k = 0; k < 15; k++) {
-      const seats = ['calm', 'aggressive', 'math', 'velvet'].map((p) => newSeat(p, p, 2000));
+      const seats = ['calm', 'aggressive', 'math', 'velvet', 'allin'].map((p) => newSeat(p, p, 2000));
       const h = new HoldemHand(seats, k % 4, 25, 50, new Shoe(1, rng));
       h.start();
       let guard = 0;
@@ -95,7 +95,19 @@ describe('Texas Hold\'em', () => {
         h.act(decide(h, h.toAct, p, rng));
       }
       expect(h.street).toBe('done');
-      expect(h.seats.reduce((a, s) => a + s.stack, 0)).toBe(8000);
+      expect(h.seats.reduce((a, s) => a + s.stack, 0)).toBe(10000);
     }
+  });
+});
+
+describe('bot de Ibonardo', () => {
+  it('va all-in con cualquier cosa', () => {
+    const rng = createRng(2);
+    const seats = [newSeat('me', 'Yo', 1000, true), newSeat('ibonardo', 'Ibonardo', 1000)];
+    const h = new HoldemHand(seats, 1, 10, 20, new Shoe(1, rng));
+    h.start();
+    // en mano a mano el repartidor (Ibonardo) habla primero
+    expect(h.toAct).toBe(1);
+    expect(decide(h, 1, 'allin', rng)).toEqual({ type: 'allin' });
   });
 });

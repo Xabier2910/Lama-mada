@@ -10,7 +10,11 @@ export interface NpcSpot {
   x: number;
   y: number;
   facing?: Facing;
-  behavior?: 'static' | 'wander' | 'doorwalk';
+  behavior?: 'static' | 'wander' | 'doorwalk' | 'hop';
+  /** Puntos (tiles) por los que va de máquina en máquina (behavior hop). */
+  points?: [number, number][];
+  /** Sustituye al sprite por defecto en este sitio. */
+  sprite?: string;
   area?: [number, number, number, number];
   door?: [number, number];
   when?: unknown;
@@ -44,12 +48,16 @@ export class Npc {
   private phase: 'idle' | 'toDoor' | 'crouchOut' | 'away' | 'crouchIn' | 'back' = 'idle';
   private phaseUntil = 0;
   private nextShout = 0;
+  private hopIdx = 0;
+  private aura?: Phaser.Time.TimerEvent;
 
   constructor(
     private scene: Phaser.Scene,
     public def: NpcDef,
     public spot: NpcSpot,
   ) {
+    if (spot.sprite) this.def = { ...def, sprite: spot.sprite };
+    def = this.def;
     ensureCharAnims(scene, def.sprite);
     const x = spot.x * TILE + TILE / 2;
     const y = (spot.y + 1) * TILE - 2;
@@ -67,6 +75,26 @@ export class Npc {
     this.phaseUntil = scene.time.now + Phaser.Math.Between(8000, 14000);
     this.nextShout = scene.time.now + Phaser.Math.Between(4000, 12000);
     this.idleAnim();
+    // Ibonardo: aire de "crisis" a su alrededor (temblor y fichas fantasma)
+    if (def.sprite === 'ibonardo') {
+      this.aura = scene.time.addEvent({
+        delay: 700,
+        loop: true,
+        callback: () => {
+          if (this.hidden || !this.sprite.active) return;
+          if (Math.random() < 0.5) {
+            const g = scene.add
+              .image(this.sprite.x + Phaser.Math.Between(-10, 10), this.sprite.y - Phaser.Math.Between(4, 16), 'chip-5')
+              .setScale(0.4)
+              .setAlpha(0.5)
+              .setTint(0xb8b0d0)
+              .setDepth(this.sprite.depth + 1);
+            scene.tweens.add({ targets: g, y: g.y - 12, alpha: 0, duration: 900, onComplete: () => g.destroy() });
+          }
+          scene.tweens.add({ targets: this.sprite, x: this.sprite.x + 1, duration: 40, yoyo: true, repeat: 2 });
+        },
+      });
+    }
   }
 
   get id(): string {
@@ -86,6 +114,15 @@ export class Npc {
     const dy = y - this.sprite.y;
     if (Math.abs(dx) > Math.abs(dy)) this.face(dx > 0 ? 'right' : 'left');
     else this.face(dy > 0 ? 'down' : 'up');
+  }
+
+  /** Animación al hablar (a Ibonardo se le mueven las orejas). */
+  talkAnim(): void {
+    const who = this.def.sprite;
+    if (this.scene.anims.exists(`${who}-ears`)) {
+      this.sprite.play(`${who}-ears`);
+      this.sprite.once('animationcomplete', () => this.idleAnim());
+    }
   }
 
   idleAnim(): void {
@@ -157,6 +194,27 @@ export class Npc {
     const behavior = this.spot.behavior ?? 'static';
     if (behavior === 'wander') this.updateWander(time);
     else if (behavior === 'doorwalk') this.updateDoorwalk(time);
+    else if (behavior === 'hop') this.updateHop(time);
+  }
+
+  /** Ibonardo: de máquina en máquina, se queda mirando cada una ("esta es la buena"). */
+  private updateHop(time: number): void {
+    const pts = this.spot.points;
+    if (!pts?.length) return;
+    if (time < this.waitUntil) return;
+    const [tx, ty] = pts[this.hopIdx % pts.length];
+    const x = tx * TILE + 8;
+    const y = (ty + 1) * TILE - 2;
+    if (Math.hypot(this.sprite.x - x, this.sprite.y - y) > 3 && time - this.stuckSince < 4000) {
+      this.walkTo(x, y, 36);
+      return;
+    }
+    this.sprite.setVelocity(0, 0);
+    this.face('up');
+    this.hopIdx = (this.hopIdx + Phaser.Math.Between(1, pts.length - 1)) % pts.length;
+    this.waitUntil = time + Phaser.Math.Between(2500, 5000);
+    this.stuckSince = this.waitUntil;
+    if (Math.random() < 0.5) this.shout(Phaser.Utils.Array.GetRandom(['HOY LA REVIENTO', 'ESTA ES LA BUENA', 'SISTEMA INFALIBLE', '¿ME DEJAS 5?']));
   }
 
   private updateWander(time: number): void {
@@ -250,6 +308,7 @@ export class Npc {
   }
 
   destroy(): void {
+    this.aura?.remove();
     this.sprite.destroy();
     this.shadow.destroy();
     this.bubble.destroy();

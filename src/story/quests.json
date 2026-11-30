@@ -1,37 +1,219 @@
 {
   "_info": "Misiones secundarias. El progreso lo marcan los diálogos (acciones quest/flag) y los contadores. 'steps' se muestran en el diario: el primer paso cuyo 'done' NO se cumple es el actual.",
   "quests": {
-    "marked_cards": { "title": "Cartas marcadas", "giver": "crupier", "chapter": 2,
+    "marked_cards": {
+      "title": "Cartas marcadas",
+      "giver": "crupier",
+      "chapter": 2,
       "steps": [
-        { "text": "Juega 3 manos de blackjack observando la mesa.", "done": { "counterMin": { "bj_hands": 3 } } },
-        { "text": "Revisa la papelera del fondo de las mesas.", "done": { "flag": "found_marked_deck" } },
-        { "text": "Dile a Mari quién marca las cartas.", "done": { "quest": "marked_cards", "questState": "done" } }
-      ] },
-    "follow": { "title": "Sigue a la turista", "giver": "lukeng", "chapter": 3,
+        {
+          "text": "Juega 3 manos de blackjack observando la mesa.",
+          "done": {
+            "counterMin": {
+              "bj_hands": 3
+            }
+          }
+        },
+        {
+          "text": "Revisa la papelera del fondo de las mesas.",
+          "done": {
+            "flag": "found_marked_deck"
+          }
+        },
+        {
+          "text": "Dile a Mari quién marca las cartas.",
+          "done": {
+            "quest": "marked_cards",
+            "questState": "done"
+          }
+        }
+      ]
+    },
+    "follow": {
+      "title": "Sigue a la turista",
+      "giver": "lukeng",
+      "chapter": 3,
       "steps": [
-        { "text": "Sigue a la turista por el bar sin que te vea (ni muy cerca ni muy lejos).", "done": { "flag": "follow_done" } }
-      ] },
-    "cursed": { "title": "La Viuda nunca paga", "giver": "oldman", "chapter": 4,
+        {
+          "text": "Sigue a la turista por el bar sin que te vea (ni muy cerca ni muy lejos).",
+          "done": {
+            "flag": "follow_done"
+          }
+        }
+      ]
+    },
+    "cursed": {
+      "title": "La Viuda nunca paga",
+      "giver": "oldman",
+      "chapter": 4,
       "steps": [
-        { "text": "Juega 10 veces en la Viuda (sótano).", "done": { "counterMin": { "cursed_spins": 10 } } },
-        { "text": "Encuentra la ficha de servicio.", "done": { "hasCollectible": "c09" } },
-        { "text": "Abre la caja de fusibles del sótano.", "done": { "flag": "cursed_fixed" } }
-      ] },
-    "jacket": { "title": "Una chaqueta de su talla", "giver": "lukeng",
+        {
+          "text": "Juega 10 veces en la Viuda (sótano).",
+          "done": {
+            "counterMin": {
+              "cursed_spins": 10
+            }
+          }
+        },
+        {
+          "text": "Encuentra la ficha de servicio.",
+          "done": {
+            "hasCollectible": "c09"
+          }
+        },
+        {
+          "text": "Abre la caja de fusibles del sótano.",
+          "done": {
+            "flag": "cursed_fixed"
+          }
+        }
+      ]
+    },
+    "jacket": {
+      "title": "Una chaqueta de su talla",
+      "giver": "lukeng",
       "steps": [
-        { "text": "Busca en el guardarropa de la entrada una chaqueta larguísima.", "done": { "any": [{ "flag": "has_jacket" }, { "quest": "jacket", "questState": "done" }] } },
-        { "text": "Llévale la chaqueta a Lukeng (bar).", "done": { "quest": "jacket", "questState": "done" } }
-      ] },
-    "sandwich": { "title": "El bocadillo legendario", "giver": "oier",
+        {
+          "text": "Busca en el guardarropa de la entrada una chaqueta larguísima.",
+          "done": {
+            "any": [
+              {
+                "flag": "has_jacket"
+              },
+              {
+                "quest": "jacket",
+                "questState": "done"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Llévale la chaqueta a Lukeng (bar).",
+          "done": {
+            "quest": "jacket",
+            "questState": "done"
+          }
+        }
+      ]
+    },
+    "sandwich": {
+      "title": "El bocadillo legendario",
+      "giver": "oier",
       "steps": [
-        { "text": "Gana 5.000 fichas en total en el baccarat.", "done": { "flag": "sandwich_unlocked" } },
-        { "text": "Pídele a Tito el bocadillo legendario.", "done": { "any": [{ "flag": "has_sandwich" }, { "quest": "sandwich", "questState": "done" }] } },
-        { "text": "Llévale el bocadillo a Oier (mesa de dados).", "done": { "quest": "sandwich", "questState": "done" } }
-      ] },
-    "console": { "title": "La consola de Daniel", "giver": "daniel",
+        {
+          "text": "Gana 5.000 fichas en total en el baccarat.",
+          "done": {
+            "flag": "sandwich_unlocked"
+          }
+        },
+        {
+          "text": "Pídele a Tito el bocadillo legendario.",
+          "done": {
+            "any": [
+              {
+                "flag": "has_sandwich"
+              },
+              {
+                "quest": "sandwich",
+                "questState": "done"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Llévale el bocadillo a Oier (mesa de dados).",
+          "done": {
+            "quest": "sandwich",
+            "questState": "done"
+          }
+        }
+      ]
+    },
+    "console": {
+      "title": "La consola de Daniel",
+      "giver": "daniel",
       "steps": [
-        { "text": "Convence a la turista de camisa de flores para que devuelva la consola.", "done": { "any": [{ "flag": "has_console" }, { "quest": "console", "questState": "done" }] } },
-        { "text": "Devuélvele la consola a Daniel (tragaperras).", "done": { "quest": "console", "questState": "done" } }
-      ] }
+        {
+          "text": "Convence a la turista de camisa de flores para que devuelva la consola.",
+          "done": {
+            "any": [
+              {
+                "flag": "has_console"
+              },
+              {
+                "quest": "console",
+                "questState": "done"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Devuélvele la consola a Daniel (tragaperras).",
+          "done": {
+            "quest": "console",
+            "questState": "done"
+          }
+        }
+      ]
+    },
+    "rescue": {
+      "title": "Rescatar a Ibonardo",
+      "giver": "ibonardo",
+      "steps": [
+        {
+          "text": "Paga la deuda de Ibonardo a Chema, el prestamista (entrada, junto a la salida).",
+          "done": {
+            "any": [
+              {
+                "flag": "ibo_debt_paid"
+              },
+              {
+                "quest": "rescue",
+                "questState": "done"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Sal con Ibonardo a tomar el aire: inspecciona la puerta de salida de la entrada.",
+          "done": {
+            "any": [
+              {
+                "flag": "ibo_fresh_air"
+              },
+              {
+                "quest": "rescue",
+                "questState": "done"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Pide ayuda a Lukeng, Oier y Daniel (opción 'Ayúdame con Ibonardo').",
+          "done": {
+            "any": [
+              {
+                "flag": [
+                  "ibo_talk_lukeng",
+                  "ibo_talk_oier",
+                  "ibo_talk_daniel"
+                ]
+              },
+              {
+                "quest": "rescue",
+                "questState": "done"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Habla con Ibonardo: 'Tus amigos te quieren ayudar'.",
+          "done": {
+            "quest": "rescue",
+            "questState": "done"
+          }
+        }
+      ]
+    }
   }
 }

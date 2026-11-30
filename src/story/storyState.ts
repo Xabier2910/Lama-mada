@@ -27,11 +27,11 @@ export interface QuestDef {
 }
 export const QUESTS = questsJson.quests as Record<string, QuestDef>;
 
-export const FRIENDS = ['lukeng', 'oier', 'daniel'] as const;
+export const FRIENDS = ['lukeng', 'oier', 'daniel', 'ibonardo'] as const;
 export type FriendId = (typeof FRIENDS)[number];
 export const FRIEND_MAX = 100;
 
-const FRIEND_NAMES: Record<string, string> = { lukeng: 'Lukeng', oier: 'Oier', daniel: 'Daniel' };
+const FRIEND_NAMES: Record<string, string> = { lukeng: 'Lukeng', oier: 'Oier', daniel: 'Daniel', ibonardo: 'Ibonardo' };
 
 export function hasCollectible(id: string): boolean {
   return !!store.data?.collectibles.includes(id);

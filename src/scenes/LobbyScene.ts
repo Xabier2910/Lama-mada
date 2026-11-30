@@ -34,7 +34,7 @@ interface Inter {
 }
 
 /** Escena de juego para cada juego de casino (se registran en la fase 3/4). */
-export const GAME_SCENES: Partial<Record<GameId | 'lukeng' | 'oier' | 'arcade' | 'cashier', string>> = {};
+export const GAME_SCENES: Partial<Record<GameId | 'cashier', string>> = {};
 
 const SPEED = 82;
 
@@ -498,6 +498,7 @@ export class LobbyScene extends Phaser.Scene {
       n.talking = true;
       n.sprite.setVelocity(0, 0);
       n.faceTowards(this.player.x, this.player.y);
+      n.talkAnim();
       const dx = n.sprite.x - this.player.x;
       const dy = n.sprite.y - this.player.y;
       this.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
@@ -548,6 +549,9 @@ export class LobbyScene extends Phaser.Scene {
         break;
       case 'lucy':
         dialog = 'lucy_inspect';
+        break;
+      case 'exit':
+        if (q('rescue') === 'active' && store.flag('ibo_debt_paid') && !store.flag('ibo_fresh_air')) dialog = 'ibo_fresh_air';
         break;
     }
     if (DIALOGS.dialogs[dialog]) this.openDialog({ id: dialog });

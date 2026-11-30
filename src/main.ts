@@ -67,7 +67,7 @@ if (import.meta.env.DEV) {
     store,
     async quick(mode: 'story' | 'free' = 'free', scene = 'Lobby', data: object = {}, skipTut = true) {
       await store.newGame(0, mode, 'Test');
-      if (skipTut) ['blackjack', 'roulette', 'slots', 'cursed', 'videopoker', 'craps', 'baccarat', 'holdem', 'lukeng', 'oier', 'arcade'].forEach((g) => store.setFlag(`tut:${g}`));
+      if (skipTut) ['blackjack', 'roulette', 'slots', 'cursed', 'videopoker', 'craps', 'baccarat', 'holdem', 'lukeng', 'oier', 'arcade', 'ibonardo'].forEach((g) => store.setFlag(`tut:${g}`));
       game.scene.getScenes(true).forEach((s) => s.scene.key !== 'UI' && s.scene.stop());
       game.scene.start(scene, data);
     },

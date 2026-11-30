@@ -58,6 +58,25 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 - Daniel explica reglas y pagos de cada juego (tutorial). Lukeng vende pistas y alcanza coleccionables altos.
 - Diálogos en /src/story/dialogs.json.
 
+## Ibonardo (NPC añadido después)
+
+- 18 años recién cumplidos (el portero le pide el DNI siempre), bajito y flaco, orejas enormes que se mueven y hacen
+  sombra, chupa grande con agujeros, cadena de plástico, gafas de sol y gorra hacia atrás. Sprite y retrato normal
+  y "rescatado" (ropa limpia, orejas arriba). Aura de temblor y fichas fantasma a su alrededor.
+- Va de máquina en máquina en el salón de tragaperras (en el capítulo 4, junto a la Viuda en el sótano).
+- Préstamos (rara vez devuelve el doble; casi siempre te debe más, con contador en su ficha de amistad),
+  "sistema infalible" de consejos malos que Daniel desmonta con números, minijuego "Doble o nada".
+- Misión "Rescatar a Ibonardo": pagar a Chema el prestamista, salir a tomar el aire, pedir ayuda a Lukeng, Oier
+  y Daniel. Al completarla cambia de sprite, devuelve la deuda y te da sus gafas de flipado.
+- En el torneo VIP es el bot "all-in con cualquier cosa" y suele caer el primero (escena propia).
+
+### Pendiente (sistemas que aún no existen)
+
+- La Fiebre (medidor, efectos de Crisis, "Final Fiebre" y que Ibonardo te hable como a un igual con Fiebre alta).
+- La tienda (gafas de Ibonardo como objeto y dorso de cartas con sus orejas). De momento las gafas son un recuerdo.
+- La terraza (la misión usa la puerta de salida para "tomar el aire").
+- El DLC "Calle Abajo".
+
 ## Tutoriales y ayuda
 
 - Textos en /src/story/tutorials.json (por juego: pasos del tutorial de Daniel, práctica guiada y 4 pestañas de ayuda).

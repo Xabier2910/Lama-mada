@@ -61,6 +61,18 @@
    "name": "Daniel",
    "portrait": "daniel"
   },
+  "ibonardo": {
+   "name": "Ibonardo",
+   "portrait": "ibonardo"
+  },
+  "ibonardo_ok": {
+   "name": "Ibonardo",
+   "portrait": "ibonardo_ok"
+  },
+  "lender": {
+   "name": "Chema (prestamista)",
+   "portrait": "lender"
+  },
   "patron0": {
    "name": "Cliente trajeado",
    "portrait": "patron0"
@@ -91,6 +103,13 @@
    }
   ],
   "doorman": [
+   {
+    "when": {
+     "flag": "met_ibonardo",
+     "notSeen": "doorman_dni"
+    },
+    "dialog": "doorman_dni"
+   },
    {
     "when": {
      "mode": "free"
@@ -364,6 +383,58 @@
    },
    {
     "dialog": "daniel_menu"
+   }
+  ],
+  "ibonardo": [
+   {
+    "when": {
+     "flag": "ibo_rescued"
+    },
+    "dialog": "ibo_after"
+   },
+   {
+    "when": {
+     "notSeen": "ibo_intro"
+    },
+    "dialog": "ibo_intro"
+   },
+   {
+    "when": {
+     "quest": "rescue",
+     "questState": "none",
+     "any": [
+      {
+       "counterMin": {
+        "ibo_lends": 2
+       }
+      },
+      {
+       "counterMin": {
+        "ibo_debt": 300
+       }
+      },
+      {
+       "friendMin": {
+        "ibonardo": 20
+       }
+      }
+     ]
+    },
+    "dialog": "ibo_rock_bottom"
+   },
+   {
+    "dialog": "ibo_menu"
+   }
+  ],
+  "lender": [
+   {
+    "when": {
+     "notSeen": "lender_intro"
+    },
+    "dialog": "lender_intro"
+   },
+   {
+    "dialog": "lender_repeat"
    }
   ],
   "patron0": [
@@ -1422,7 +1493,7 @@
     },
     {
      "s": "velvet",
-     "t": "Torneo de Texas Hold'em. Primero contra tus amigos Lukeng, Oier y Daniel. Si sobrevives, tú y yo, mano a mano."
+     "t": "Torneo de Texas Hold'em. Primero contra tus amigos Lukeng, Oier, Daniel... y ese chaval de las orejas. Si sobrevives, tú y yo, mano a mano."
     }
    ],
    "choices": [
@@ -1840,6 +1911,14 @@
      ]
     },
     {
+     "t": "Ayúdame con Ibonardo.",
+     "goto": "lukeng_ibo_help",
+     "when": {
+      "quest": "rescue",
+      "notFlag": "ibo_talk_lukeng"
+     }
+    },
+    {
      "t": "¿Qué tal ahí arriba?",
      "goto": "lukeng_banter"
     },
@@ -2143,6 +2222,14 @@
      ]
     },
     {
+     "t": "Ayúdame con Ibonardo.",
+     "goto": "oier_ibo_help",
+     "when": {
+      "quest": "rescue",
+      "notFlag": "ibo_talk_oier"
+     }
+    },
+    {
      "t": "¿Qué estás comiendo?",
      "goto": "oier_food"
     },
@@ -2316,6 +2403,28 @@
      "when": {
       "flag": "has_console",
       "quest": "console"
+     }
+    },
+    {
+     "t": "El sistema infalible de Ibonardo...",
+     "actions": [
+      {
+       "do": "event",
+       "name": "daniel_ibo"
+      }
+     ],
+     "when": {
+      "counterMin": {
+       "ibo_tips": 1
+      }
+     }
+    },
+    {
+     "t": "Ayúdame con Ibonardo.",
+     "goto": "daniel_ibo_help",
+     "when": {
+      "quest": "rescue",
+      "notFlag": "ibo_talk_daniel"
      }
     },
     {
@@ -2625,6 +2734,687 @@
     }
    ],
    "repeat": true
+  },
+  "ibo_intro": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "Ey, ey, ey. Tú. Sí, tú. ¿Sabes con quién estás hablando? Ibonardo. El rey del Gran Neón."
+    },
+    {
+     "s": "player",
+     "t": "¿El rey? Si te llega la chupa por las rodillas."
+    },
+    {
+     "s": "ibonardo",
+     "t": "Es estilo, socio. Estilo de rey. Hoy la reviento. Tengo un sistema infalible."
+    },
+    {
+     "s": "ibonardo",
+     "t": "En el 86 me llevé un premio de... de muchísimo. Nadie lo vio, pero fue enorme. Pregúntale a cualquiera. Bueno, no, que no lo vio nadie."
+    },
+    {
+     "s": "ibonardo",
+     "t": "Y tengo dieciocho, ¿eh? Recién cumplidos. Díselo a Bruno, el portero, que me pide el DNI hasta para ir al baño."
+    },
+    {
+     "s": "narrator",
+     "t": "Ibonardo vacía los bolsillos: un chicle, un botón, una ficha de plástico y un agujero."
+    },
+    {
+     "s": "ibonardo",
+     "t": "Oye... ¿me dejas unas fichas? Te las devuelvo dobladas. Palabra de rey."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "ibonardo"
+    },
+    {
+     "do": "flag",
+     "flag": "met_ibonardo"
+    }
+   ],
+   "important": true,
+   "next": "ibo_menu"
+  },
+  "ibo_menu": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "*se le mueven las orejas* ¿Qué pasa, socio? Esta es la buena, lo noto."
+    }
+   ],
+   "choices": [
+    {
+     "t": "Prestarle 100 fichas",
+     "actions": [
+      {
+       "do": "chips",
+       "amount": -100
+      },
+      {
+       "do": "event",
+       "name": "ibo_lend_100"
+      }
+     ],
+     "cost": 100
+    },
+    {
+     "t": "Prestarle 500 fichas",
+     "actions": [
+      {
+       "do": "chips",
+       "amount": -500
+      },
+      {
+       "do": "event",
+       "name": "ibo_lend_500"
+      }
+     ],
+     "cost": 500
+    },
+    {
+     "t": "Véndeme tu sistema infalible (100)",
+     "actions": [
+      {
+       "do": "chips",
+       "amount": -100
+      },
+      {
+       "do": "event",
+       "name": "ibo_tip"
+      }
+     ],
+     "cost": 100
+    },
+    {
+     "t": "¡Doble o nada!",
+     "actions": [
+      {
+       "do": "open",
+       "what": "minigame",
+       "id": "ibonardo"
+      }
+     ]
+    },
+    {
+     "t": "Lo de tu deuda con Chema...",
+     "goto": "ibo_chema",
+     "when": {
+      "quest": "rescue",
+      "notFlag": "ibo_debt_paid"
+     }
+    },
+    {
+     "t": "Vamos a tomar el aire.",
+     "goto": "ibo_air_hint",
+     "when": {
+      "quest": "rescue",
+      "flag": "ibo_debt_paid",
+      "notFlag": "ibo_fresh_air"
+     }
+    },
+    {
+     "t": "Tus amigos te quieren ayudar.",
+     "goto": "ibo_rescue_final",
+     "when": {
+      "quest": "rescue",
+      "flag": [
+       "ibo_fresh_air",
+       "ibo_talk_lukeng",
+       "ibo_talk_oier",
+       "ibo_talk_daniel"
+      ]
+     }
+    },
+    {
+     "t": "¿Cuál fue ese premio tan gordo?",
+     "goto": "ibo_banter"
+    },
+    {
+     "t": "Nada, majestad."
+    }
+   ],
+   "repeat": true
+  },
+  "ibo_banter": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "Fue en el 86. O en el 85. Una tragaperras empezó a soltar fichas y no paraba. Tuve que llenarme la gorra."
+    },
+    {
+     "s": "player",
+     "t": "¿Y dónde están esas fichas?"
+    },
+    {
+     "s": "ibonardo",
+     "t": "Las invertí. En mi sistema. Que es infalible, ¿eh? Lo que pasa es que el casino hace trampas."
+    },
+    {
+     "s": "narrator",
+     "t": "Ibonardo vuelve a vaciar los bolsillos. Ahora solo queda el agujero."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "ibonardo"
+    }
+   ],
+   "repeat": true
+  },
+  "ibo_tip_1": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "Martingala, socio: si pierdes, doblas la apuesta. Si vuelves a perder, doblas otra vez. Al final ganas seguro. Seguro."
+    },
+    {
+     "s": "narrator",
+     "t": "(Quizá deberías preguntarle a Daniel qué opina de esto.)"
+    }
+   ],
+   "important": true
+  },
+  "ibo_tip_2": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "Si en la ruleta ha salido rojo cinco veces, ahora TOCA negro. Lo dice la ciencia. Mi ciencia."
+    },
+    {
+     "s": "narrator",
+     "t": "(Quizá deberías preguntarle a Daniel qué opina de esto.)"
+    }
+   ],
+   "important": true
+  },
+  "ibo_tip_3": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "Las tragaperras que llevan mucho rato sin pagar están a punto. Calentitas. Por eso yo me pego a la Viuda."
+    },
+    {
+     "s": "narrator",
+     "t": "(Quizá deberías preguntarle a Daniel qué opina de esto.)"
+    }
+   ],
+   "important": true
+  },
+  "ibo_tip_4": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "En el blackjack, coge siempre el seguro. Es un seguro, ¿no? Pues eso. Asegurado."
+    },
+    {
+     "s": "narrator",
+     "t": "(Quizá deberías preguntarle a Daniel qué opina de esto.)"
+    }
+   ],
+   "important": true
+  },
+  "ibo_tip_5": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "En el baccarat, al empate. Paga 8 a 1. OCHO. ¿Tú sabes lo que es un ocho? Dos cuatros."
+    },
+    {
+     "s": "narrator",
+     "t": "(Quizá deberías preguntarle a Daniel qué opina de esto.)"
+    }
+   ],
+   "important": true
+  },
+  "ibo_tip_6": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "Truco final: juega con las fichas que no tienes. Así no pierdes las que sí tienes. Jaque mate."
+    },
+    {
+     "s": "narrator",
+     "t": "(Quizá deberías preguntarle a Daniel qué opina de esto.)"
+    }
+   ],
+   "important": true
+  },
+  "ibo_tip_none": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "Ya te he dado todo el sistema. Si quieres me invento más, pero eso ya es un sistema premium."
+    }
+   ],
+   "actions": [
+    {
+     "do": "chips",
+     "amount": 100
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_ibo_1": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "La martingala. Con 10 pérdidas seguidas, que pasa una de cada mil veces más o menos, tendrías que apostar 1.024 veces lo inicial... para ganar UNA ficha. Y la mesa tiene límite. Y tú también."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "daniel"
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_ibo_2": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "La ruleta no tiene memoria. Después de cinco rojos, el negro sigue saliendo 18 de cada 37 veces: un 48,6 %. La bola no tiene memoria. Ni orejas."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "daniel"
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_ibo_3": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Cada giro de una tragaperras es independiente: no hay máquinas calientes. Y la Viuda directamente está trucada, que es peor que fría."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "daniel"
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_ibo_4": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "El seguro gana un 30,8 % de las veces y paga 2 a 1. De media pierdes un 7,7 % de lo que pones. El único asegurado ahí es el casino."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "daniel"
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_ibo_5": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "El empate sale un 9,5 % de las veces. Pagando 8 a 1, la casa se queda un 14,4 %. Es la peor apuesta de la mesa, con lazo y todo."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "daniel"
+    }
+   ],
+   "repeat": true
+  },
+  "daniel_ibo_6": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Eso no es un sistema. Es una deuda con pasos. Ibonardo es mi amigo, pero sus matemáticas no."
+    }
+   ],
+   "actions": [
+    {
+     "do": "friendTalk",
+     "who": "daniel"
+    }
+   ],
+   "repeat": true
+  },
+  "ibo_rock_bottom": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "Socio... te cuento una cosa y no se lo digas a nadie. Ni a mis orejas."
+    },
+    {
+     "s": "ibonardo",
+     "t": "Debo 2.000 fichas a Chema, el prestamista de la entrada. Y a ti. Y a Tito. Y a mi abuela, que no juega pero me presta."
+    },
+    {
+     "s": "ibonardo",
+     "t": "A lo mejor... a lo mejor no tengo un sistema. A lo mejor el sistema me tiene a mí."
+    },
+    {
+     "s": "narrator",
+     "t": "Por primera vez esta noche, a Ibonardo no se le mueven las orejas."
+    }
+   ],
+   "actions": [
+    {
+     "do": "quest",
+     "id": "rescue",
+     "state": "active"
+    }
+   ],
+   "important": true,
+   "next": "ibo_menu"
+  },
+  "ibo_chema": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "Chema está en la entrada, junto a la salida. Si le pagas tú... te lo devuelvo. Algún día. Con intereses de rey."
+    }
+   ],
+   "repeat": true
+  },
+  "ibo_air_hint": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "¿Fuera? ¿Donde no hay máquinas? Vale... pero vamos juntos. Espérame en la puerta de salida de la entrada."
+    }
+   ],
+   "repeat": true
+  },
+  "ibo_fresh_air": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Ibonardo y tú salís a la puerta del casino. Llueve neón sobre el paseo marítimo."
+    },
+    {
+     "s": "ibonardo",
+     "t": "Oye... aquí fuera no suena ninguna máquina. Se oye... el mar."
+    },
+    {
+     "s": "ibonardo",
+     "t": "Hacía dos años que no lo oía. Lo tenía tapado con el ding ding ding."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "ibo_fresh_air"
+    },
+    {
+     "do": "friend",
+     "who": "ibonardo",
+     "by": 5
+    }
+   ],
+   "important": true
+  },
+  "lukeng_ibo_help": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "¿El de las orejas? Desde aquí arriba se le ve todo: tiene más agujeros en la chupa que en el sistema."
+    },
+    {
+     "s": "lukeng",
+     "t": "Vale. Le diré que lo grande no es ganar un premio. Lo grande es saber cuándo levantarse. Y de levantarse sé un rato."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "ibo_talk_lukeng"
+    },
+    {
+     "do": "friend",
+     "who": "lukeng",
+     "by": 3
+    }
+   ],
+   "important": true
+  },
+  "oier_ibo_help": {
+   "lines": [
+    {
+     "s": "oier",
+     "t": "¿Ibonardo? ¡Si es el único que grita más flojo que yo! Pobre chaval."
+    },
+    {
+     "s": "oier",
+     "t": "Le daré medio bocata y le diré que el mejor premio del casino es la tortilla de Tito. ¡Y es verdad!"
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "ibo_talk_oier"
+    },
+    {
+     "do": "friend",
+     "who": "oier",
+     "by": 3
+    }
+   ],
+   "important": true
+  },
+  "daniel_ibo_help": {
+   "lines": [
+    {
+     "s": "daniel",
+     "t": "Le haré una gráfica. Eje horizontal: tiempo jugando. Eje vertical: fichas. La línea solo baja. Es la gráfica más triste que he hecho nunca."
+    },
+    {
+     "s": "daniel",
+     "t": "Y luego le invito a la arcade. Allí perder solo cuesta 50 y te ríes igual."
+    }
+   ],
+   "actions": [
+    {
+     "do": "flag",
+     "flag": "ibo_talk_daniel"
+    },
+    {
+     "do": "friend",
+     "who": "daniel",
+     "by": 3
+    }
+   ],
+   "important": true
+  },
+  "ibo_rescue_final": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "Lukeng dice que soy alto de espíritu. Oier me ha dado medio bocata. Daniel me ha enseñado una gráfica que da miedo."
+    },
+    {
+     "s": "ibonardo",
+     "t": "Vale. Lo dejo. El rey se jubila. Ahora soy... un ciudadano normal con unas orejas espectaculares."
+    },
+    {
+     "s": "ibonardo",
+     "t": "Toma todo lo que te debía. Lo he sacado vendiéndole mi cadena de oro a Tito. Era de plástico. Tito no lo sabe todavía."
+    },
+    {
+     "s": "ibonardo",
+     "t": "Y quédate mis gafas de flipado. A mí ya no me hacen falta: ahora veo bien."
+    },
+    {
+     "s": "narrator",
+     "t": "Ibonardo se quita la chupa con agujeros. Debajo lleva una camiseta limpia. Las orejas, por primera vez, apuntan hacia arriba."
+    }
+   ],
+   "actions": [
+    {
+     "do": "quest",
+     "id": "rescue",
+     "state": "done"
+    },
+    {
+     "do": "flag",
+     "flag": "ibo_rescued"
+    },
+    {
+     "do": "flag",
+     "flag": "has_ibo_glasses"
+    },
+    {
+     "do": "event",
+     "name": "ibo_repay"
+    },
+    {
+     "do": "friend",
+     "who": "ibonardo",
+     "by": 30
+    }
+   ],
+   "important": true
+  },
+  "ibo_after": {
+   "lines": [
+    {
+     "s": "ibonardo_ok",
+     "t": "*orejas arriba* ¡Socio! Hoy he apostado cero fichas. Récord personal. Esto sí que es un premio que vio todo el mundo."
+    }
+   ],
+   "choices": [
+    {
+     "t": "Doble o nada, por diversión",
+     "actions": [
+      {
+       "do": "open",
+       "what": "minigame",
+       "id": "ibonardo"
+      }
+     ]
+    },
+    {
+     "t": "¡Así se hace, Ibonardo!",
+     "actions": [
+      {
+       "do": "friendTalk",
+       "who": "ibonardo"
+      }
+     ]
+    }
+   ],
+   "repeat": true
+  },
+  "ibo_win": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "Bah, suerte de principiante. ¡Otra! Esta es la buena."
+    }
+   ],
+   "repeat": true
+  },
+  "ibo_tournament_out": {
+   "lines": [
+    {
+     "s": "ibonardo",
+     "t": "¡ALL-IN! ...¿Cómo que con un siete y un dos no se va all-in? ¡Si es mi mano de la suerte!"
+    },
+    {
+     "s": "oier",
+     "t": "¡Ibonardo, que era la primera mano!"
+    },
+    {
+     "s": "ibonardo",
+     "t": "Era la buena, socio. Era la buena."
+    },
+    {
+     "s": "narrator",
+     "t": "Ibonardo se levanta muy digno. Se le caen del bolsillo tres fichas de plástico y un chicle. En la puerta, Bruno le pide el DNI."
+    }
+   ],
+   "important": true
+  },
+  "lender_intro": {
+   "lines": [
+    {
+     "s": "lender",
+     "t": "Chema. Préstamos rápidos e intereses lentos... no, al revés. Siempre se me olvida."
+    },
+    {
+     "s": "lender",
+     "t": "¿Conoces a un chaval con orejas de radar? Me debe 2.000. Si le ves, dile que Chema no olvida. Bueno, sí olvida, pero lo tengo apuntado."
+    }
+   ],
+   "important": true
+  },
+  "lender_repeat": {
+   "lines": [
+    {
+     "s": "lender",
+     "t": "Aquí no se presta a cualquiera. Solo a quien no deba ya. O sea, a nadie."
+    }
+   ],
+   "choices": [
+    {
+     "t": "Pagar la deuda de Ibonardo (2.000)",
+     "goto": "lender_paid",
+     "actions": [
+      {
+       "do": "chips",
+       "amount": -2000
+      },
+      {
+       "do": "flag",
+       "flag": "ibo_debt_paid"
+      }
+     ],
+     "when": {
+      "quest": "rescue",
+      "notFlag": "ibo_debt_paid"
+     },
+     "cost": 2000
+    },
+    {
+     "t": "Nada, Chema."
+    }
+   ],
+   "repeat": true
+  },
+  "lender_paid": {
+   "lines": [
+    {
+     "s": "lender",
+     "t": "¿Pagas tú lo del orejas? Hay que tener un corazón muy grande. O muy pocas luces. Saldado."
+    },
+    {
+     "s": "narrator",
+     "t": "Chema tacha una línea de su libreta. Debajo hay otras cuarenta con el nombre de Ibonardo, todas tachadas por su abuela."
+    }
+   ],
+   "important": true
+  },
+  "doorman_dni": {
+   "lines": [
+    {
+     "s": "doorman",
+     "t": "¿Has visto a uno bajito con orejas de soplillo y gorra al revés? Le he pedido el DNI catorce veces esta noche."
+    },
+    {
+     "s": "doorman",
+     "t": "Dice que tiene dieciocho. Yo digo que tiene doce y una chupa prestada. Pero el DNI es auténtico. Lo he mirado al trasluz. Catorce veces."
+    }
+   ]
   },
   "patron0": {
    "lines": [

@@ -16,6 +16,7 @@ import {
 import { setFightResult, ARENA_NAMES, type FightConfig, type FightResult } from './fights';
 import { chance as eggChance, egg } from '../story/easterEggs';
 import { yamuPick } from '../story/regulars';
+import { fightTaunt, tableChance } from '../story/banter';
 
 /** Lo que dibuja a cada luchador. */
 interface View {
@@ -91,6 +92,7 @@ export class FightScene extends Phaser.Scene {
     this.buildHud();
     this.buildControls();
     this.scheduleShoulder();
+    this.scheduleBanter();
     if (this.cfg.script === 'beating') this.beatingScript();
     this.cameras.main.fadeIn(250, 0, 0, 0);
     // "¡PELEA!"
@@ -119,6 +121,26 @@ export class FightScene extends Phaser.Scene {
           this.popText(x, FLOOR_TOP - 40, s.toUpperCase().slice(0, 26), id === 'yamu' ? 'cyan' : 'gold');
         },
       });
+    });
+  }
+
+  /** Los amigos se pican entre ellos en plena pelea ("¡LEVANTA, FAROLA!"). */
+  private scheduleBanter(): void {
+    const allies = () => this.views.filter((v) => v.f.team === 'ally');
+    if (allies().length < 1) return;
+    this.time.addEvent({
+      delay: 5500,
+      loop: true,
+      callback: () => {
+        if (this.ended || rng.next() > tableChance()) return;
+        const live = allies().filter((v) => alive(v.f));
+        const from = live[Math.floor(rng.next() * live.length)];
+        if (!from) return;
+        // en la paliza, todos contra el gafotas; si no, contra otro amigo
+        const others = this.views.filter((v) => v !== from && (this.cfg.script === 'beating' ? v.f.team === 'enemy' : v.f.team === 'ally'));
+        const to = others[Math.floor(rng.next() * others.length)];
+        if (to) this.popText(from.f.x, from.f.y - from.spr.displayHeight - 10, fightTaunt(to.f.def.sprite) || '¡VENGA!', 'pink');
+      },
     });
   }
 
@@ -541,6 +563,11 @@ export class FightScene extends Phaser.Scene {
     for (let i = 0; i < 3; i++) stars.add(this.add.image(0, 0, 'ko-star').setData('a', (i * Math.PI * 2) / 3));
     v.stars = stars;
     this.popText(f.x, f.y - 50, 'K.O.', f.team === 'enemy' ? 'gold' : 'red');
+    if (f.team === 'ally') {
+      const mate = this.views.find((v) => v.f.team === 'ally' && v.f !== f && alive(v.f));
+      const t = fightTaunt(f.def.sprite);
+      if (mate && t) this.time.delayedCall(600, () => this.popText(mate.f.x, mate.f.y - mate.spr.displayHeight - 10, t, 'pink'));
+    }
     if (f.team === 'enemy' && this.foes(this.player).length === 0) this.win();
     if (f === this.player) this.lose();
   }

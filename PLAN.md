@@ -85,6 +85,18 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 - Botón "?" / tecla H en cada mesa: ventana de ayuda (Cómo jugar, Apuestas con dibujo, Pagos, Consejos de Daniel).
 - Pistas contextuales opcionales (Ajustes) y tutoriales re-visitables desde el diario.
 
+## Tono: piques entre colegas (v0.11)
+
+- REGLA DE TONO (sustituye a la anterior de "nunca hiriente"): los personajes se vacilan y se insultan a menudo, humor de
+  colegas con mala leche: motes, piques y respuestas. Motes: Oier (rubia, rizitos de oro, Barbie de los dados, melena de
+  champú), Lukeng (pringao, largilucho, piernas de pollo, farola, palo de escoba), Daniel (gafotas, enano, gordo, culo de
+  botella), Gilliguayo (pezones de acero, bigote con DNI, escoba en la cara, melena de rockero), Yamu (fantasma, Yamu el
+  mentiras), Ibonardo (orejas, dumbo, arruinao). Cada uno responde a su manera: Oier grita, Lukeng seco y desde arriba,
+  Daniel con datos, Gilliguayo se acaricia el bigote, Yamu con una fanfarronada tranquila.
+- Textos en dialogs.json > banter; lógica en src/story/banter.ts y src/scenes/lobby/Banter.ts (pullas al pasar y
+  cotilleos con opciones de meter cizaña / calmar / reírse, que cambian la amistad). Piques en el Hold'em al ganar o
+  perder una mano y en las peleas. Ajustes > Nivel de pique (bajo / normal / alto).
+
 ## Easter eggs (v0.10)
 
 - src/story/easter-eggs.json + src/story/easterEggs.ts (condiciones, descubrimiento, pestaña SECRETOS del diario) y

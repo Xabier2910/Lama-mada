@@ -5838,11 +5838,11 @@
     },
     {
      "s": "oier",
-     "t": "...¿Una gráfica?"
+     "t": "...¿Una gráfica, gafotas? ¿De mí?"
     },
     {
      "s": "lukeng",
-     "t": "Con colores, dice."
+     "t": "Con colores, dice el enano. Culo de botella, te vas a enterar."
     },
     {
      "s": "narrator",
@@ -6082,11 +6082,11 @@
     },
     {
      "s": "lukeng",
-     "t": "...¿Hijo?"
+     "t": "...¿Hijo? ¿El gafotas es hijo del gordo del reservado? Ahora entiendo las gafas."
     },
     {
      "s": "oier",
-     "t": "¡¿HIJO?! ¡Entonces los canapés del reservado son como de tu casa! ¡Daniel, esto lo cambia todo!"
+     "t": "¡¿HIJO?! ¡El enano es hijo de Beto! ¡Por eso es redondo! ¡Y los canapés del reservado son de su casa!"
     },
     {
      "s": "ibonardo",
@@ -6333,6 +6333,402 @@
     }
    ],
    "next": "daniel_tut_menu"
+  },
+  "gilli_chat_18": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "¿Has visto a la rubia? Oier, digo. Se ha comido un bocadillo en lo que yo me peino el bigote. Que son tres segundos. Soy rápido."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_19": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Lukeng, el largilucho, se ha dado con la lámpara del bar. La lámpara ha pedido la baja."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_20": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "El gafotas de Daniel me ha dicho que mi bigote pesa 80 gramos. ¿Quién mide eso? Un enano con calculadora, eso es quién."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_21": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Yamu, el fantasma, dice que tiene un bigote mejor que el mío. En casa. Guardado. Claro, Yamu."
+    }
+   ],
+   "repeat": true
+  },
+  "gilli_chat_22": {
+   "lines": [
+    {
+     "s": "gilliguayo",
+     "t": "Me llaman pezones de acero. No pienso explicar por qué. Pero es verdad."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_28": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "La rubia, Oier, me pidió consejo de champú. Le dije que no. Hay cosas que no se comparten."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_29": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Lukeng antes medía como tú. Le di un consejo. Ahora mira, la farola. Me pasé."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_30": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "El gafotas me hizo una gráfica. La tengo en casa. Enmarcada. Más grande."
+    }
+   ],
+   "repeat": true
+  },
+  "yamu_brag_31": {
+   "lines": [
+    {
+     "s": "yamu",
+     "t": "Ese bigote de Gilliguayo… Yo tengo uno en casa. De repuesto."
+    }
+   ],
+   "repeat": true
+  }
+ },
+ "banter": {
+  "_info": "Piques entre colegas (humor con mala leche). taunts: lo que le sueltan a cada uno (cualquiera se lo puede decir). replies: cómo contesta cada uno, a su manera. gossip: lo que te cuentan de otro cuando hablas con ellos. table: pullas en las mesas al perder ({who} = el que pierde). gloat: lo que dice cada uno al ganar. fight: gritos en las peleas. La frecuencia se cambia en Ajustes > Nivel de pique.",
+  "who": [
+   "oier",
+   "lukeng",
+   "daniel",
+   "gilliguayo",
+   "yamu",
+   "ibonardo"
+  ],
+  "names": {
+   "oier": "Oier",
+   "lukeng": "Lukeng",
+   "daniel": "Daniel",
+   "gilliguayo": "Gilliguayo",
+   "yamu": "Yamu",
+   "ibonardo": "Ibonardo"
+  },
+  "taunts": {
+   "oier": [
+    "¡Eh, rubia! ¿Otro bocadillo?",
+    "Rizitos de oro, que se te ve la raíz.",
+    "Mira, la Barbie de los dados.",
+    "Melena de champú, ¿te has peinado con mantequilla?",
+    "Rubia, deja algo de comida para el resto del casino.",
+    "¿Qué champú usas, rizitos? ¿De vainilla o de chorizo?",
+    "La Barbie de los dados ha vuelto a gritar. Sorpresa.",
+    "Oier, tienes miga de pan en los rizos. Desde 1985.",
+    "Rizitos de oro se ha comido la mesa de dados. Literal.",
+    "Melena de champú, tu pelo brilla más que tus jugadas.",
+    "Rubia, si gritas más fuerte no sacas un siete, ¿eh?",
+    "Ahí va la rubia, rodando hacia el bar."
+   ],
+   "lukeng": [
+    "¡Agáchate, farola, que viene la puerta!",
+    "Pringao, ¿qué tiempo hace ahí arriba?",
+    "Piernas de pollo, ¿no te das con las lámparas?",
+    "Largilucho, te has vuelto a dar con el marco.",
+    "Palo de escoba, ponte de lado que no te veo.",
+    "Farola, ¿te alumbras tú solo o te enchufan?",
+    "Mira el pringao, agachándose para entrar al baño.",
+    "Lukeng, con esas piernas de pollo no ganas ni a la petanca.",
+    "Largilucho, ¿te cobran entrada doble por la altura?",
+    "Palo de escoba, ¿cuándo te barren?",
+    "¡Cuidado con el techo, farola!",
+    "Pringao, tus rodillas tienen código postal propio."
+   ],
+   "daniel": [
+    "¡Gafotas! ¿Ves algo o vas a tientas?",
+    "Enano, ¿te subo a una silla para ver la ruleta?",
+    "Culo de botella, que se te empañan las gafas de tanto pensar.",
+    "Gordo, ¿has calculado cuántos bocadillos caben en tu mochila?",
+    "Gafotas, ¿cuánto es uno más uno? Déjalo, que tardas diez minutos.",
+    "Enano, no te veo. Ah, que estás ahí abajo.",
+    "Culo de botella, ¿qué tal el hombro? ¿Sigue en su sitio?",
+    "Gafotas, ¿otra gráfica? ¿De barras o de pastel? Te pega más la de pastel.",
+    "Daniel, con esas gafas ves las cartas de la mesa de al lado.",
+    "Enano, ¿cuál es la probabilidad de que crezcas? Calcúlalo.",
+    "Gordo, deja de hacer cuentas y haz abdominales.",
+    "Culo de botella, ¿ese hombro es de serie o lo compraste suelto?"
+   ],
+   "gilliguayo": [
+    "¡Pezones de acero! ¿Ya te vas, o son las seis y media?",
+    "Gilliguayo, ese bigote tiene su propio DNI.",
+    "Escoba en la cara, ¿cuándo te lo cortas?",
+    "Melena de rockero, ¿qué grupo? ¿Los Bigotes del Puerto?",
+    "Ese bigote paga más impuestos que tú.",
+    "Pezones de acero, mira el reloj que se te hace tarde.",
+    "Gilliguayo, ¿te peinas el bigote o se peina solo?",
+    "Llevas un cepillo pegado debajo de la nariz.",
+    "Melena de rockero, ¿ensayas en el baño del casino?",
+    "¡Son casi las siete, pezones de acero! ¡Corre!",
+    "Ese bigote ha visto más cosas que el portero.",
+    "Gilliguayo, tu bigote tiene más pelo que Scooby en toda la cabeza."
+   ],
+   "yamu": [
+    "¡Fantasma! ¿Ya te has comprado otro casino?",
+    "Yamu el mentiras, ¿qué tienes hoy en casa? ¿Un submarino?",
+    "El fantasma ha llegado. Cuidado, que se tira el rollo.",
+    "Fantasma, ¿la policía sigue en tu casa o ya se han mudado?",
+    "Yamu, ¿esas zapatillas son de 1995 o de la tómbola?",
+    "Yamu el mentiras, dinos algo que no tengas en casa.",
+    "El fantasma y sus gafas de marca. De mercadillo.",
+    "Fantasma, ¿cuántas calorías tiene una trola como las tuyas?",
+    "Yamu, la policía ya tiene llave de tu casa, ¿no?",
+    "Ahí está el fantasma, más chulo que un ocho.",
+    "Yamu el mentiras, ¿el ascensor VIP también lo tienes en casa?",
+    "Fantasma, tu tupé tiene más aire que tus historias."
+   ],
+   "ibonardo": [
+    "¡Orejas! ¿Oyes las tragaperras desde aquí?",
+    "Dumbo, como muevas las orejas sales volando.",
+    "Arruinao, ¿cuánto debes hoy?",
+    "Ibonardo, ¿el sistema infalible ya ha fallado? Ah, siempre.",
+    "Orejas, ¿me dejas cinco? Ah, no, que eres tú el que pide.",
+    "Dumbo, esas gafas de flipado no te tapan las orejas.",
+    "Arruinao, ¿te queda algo o ya has vendido la gorra?",
+    "Orejas, con eso pillas la radio de la policía."
+   ]
+  },
+  "replies": {
+   "oier": [
+    "¡¿QUÉ HAS DICHO?! ¡REPÍTELO SI TIENES VALOR!",
+    "¡MI PELO ES NATURAL! ¡NATURAAAL!",
+    "¡A QUE TE COMO A TI TAMBIÉN!",
+    "¡RUBIA TU ABUELA!",
+    "¡¿RIZITOS?! ¡SON ONDAS! ¡ONDAS!",
+    "¡ESO LO DICES PORQUE TIENES ENVIDIA DE MI MELENA!",
+    "¡OYE! ¡QUE ESTOY COMIENDO! ¡RESPETA!",
+    "¡TE VOY A ESTAMPAR EL BOCADILLO EN LA CARA!",
+    "¡VEN AQUÍ Y DÍMELO A LA BARRIGA!",
+    "¡AAAARGH! ¡TODOS CONTRA LA RUBIA, COMO SIEMPRE!"
+   ],
+   "lukeng": [
+    "...Desde aquí arriba no te oigo, peque.",
+    "Habla más alto, que llegas a la altura de mi rodilla.",
+    "Ya. Muy gracioso. Mira cómo me río. Desde arriba.",
+    "Al menos yo veo la mesa entera. Tú ves las patas.",
+    "Me agacho para pasar por las puertas. Tú para hablar conmigo no.",
+    "...",
+    "Vale.",
+    "Eso desde ahí abajo tiene mérito.",
+    "Te contestaría, pero tendría que agacharme.",
+    "Apúntalo. En un sitio alto. Que no llegues."
+   ],
+   "daniel": [
+    "Dato: mi miopía es de 7,5 dioptrías. Tu inteligencia, de 0.",
+    "Estadísticamente, el 94 % de la gente que dice eso acaba arruinada. Tú incluido.",
+    "Mido 1,52. Lo suficiente para ver lo mal que juegas.",
+    "Mis gafas tienen más vidrio que tu cabeza neuronas. Lo he medido.",
+    "Error de cálculo: has confundido gracia con volumen.",
+    "El hombro se sale un 3 % de las veces. Tus chistes fallan un 100 %.",
+    "Según mis datos, eso es exactamente lo que diría alguien con un CI de dos cifras.",
+    "Tengo una gráfica sobre ti. Es plana. Como tu encefalograma.",
+    "Probabilidad de que eso me afecte: 0,0001. Redondeando: cero.",
+    "Te lo explico despacio y con dibujos, que si no no llegas."
+   ],
+   "gilliguayo": [
+    "*se acaricia el bigote* ...Interesante.",
+    "*se acaricia el bigote muy despacio* Lo apunto.",
+    "*se acaricia el bigote* Este bigote ha tumbado a gente mejor que tú.",
+    "*se acaricia el bigote* Tú dirás lo que quieras, pero las chicas preguntan por él.",
+    "*se acaricia el bigote* ¿Envidia? Normal.",
+    "*se peina la melena con los dedos* Y luego te quejas.",
+    "*se acaricia el bigote* A las siete me voy. Tú, a tu casa a llorar.",
+    "*se acaricia el bigote* Pezones de acero, sí. Y orgullo de titanio.",
+    "*se acaricia el bigote y sonríe* Qué sabrás tú de estilo.",
+    "*se acaricia el bigote* Ya hablaremos. Antes de las siete."
+   ],
+   "yamu": [
+    "Tranquilo. Yo eso lo tengo en casa. Más grande.",
+    "Fantasma dice. Yo tengo dos fantasmas en casa. De mármol.",
+    "La policía está en mi casa porque les gusta. No es lo mismo.",
+    "Mis gafas cuestan más que tu coche. Si tuvieras coche.",
+    "Mm. Eso ya me lo dijo Txomin. Le contesté y se fue llorando.",
+    "Yo no miento. Exagero hacia arriba. Es diferente.",
+    "Ya. Mi peluquero se ríe más que tú. Y viene en helicóptero.",
+    "Tranquilo. Lo que tú llamas mentira, en mi casa es la decoración.",
+    "…",
+    "Bonito intento. En mi casa tengo uno mejor."
+   ],
+   "ibonardo": [
+    "¡Eh, eh! ¡Que mis orejas oyen las ganancias antes que nadie!",
+    "¡Arruinao hoy! ¡Mañana REY! ¡Ya veréis!",
+    "¡Mis orejas son aerodinámicas, socio!",
+    "¡Sistema infalible! ¡Falla un poco, pero es infalible!",
+    "¡Dumbo voló, ¿vale?! ¡Y yo también volaré!",
+    "¡Me lo apunto! ¡Y cuando gane, os vais a enterar!"
+   ]
+  },
+  "gossip": {
+   "oier": [
+    "¿Has visto a la rubia? Se ha comido tres bocadillos y ha pedido postre. Rizitos de oro va a reventar.",
+    "Oier dice que su pelo es natural. ¿Natural? Eso es champú de 200 fichas el bote.",
+    "Si ves a la Barbie de los dados, no le hables de comida. O sí, para reírte.",
+    "La rubia grita en los dados como si le fuera la vida. Le va la merienda, que es peor."
+   ],
+   "lukeng": [
+    "El pringao de Lukeng se ha dado con la puerta del bar. Otra vez. Ya van mil.",
+    "¿Has visto al largilucho? Con esas piernas de pollo parece una grúa del puerto.",
+    "La farola dice que es tranquilo. Es que desde ahí arriba no se entera de nada.",
+    "Lukeng se agacha tanto para pasar que ya anda como un cangrejo."
+   ],
+   "daniel": [
+    "El gafotas ha vuelto a hacer una gráfica. De nosotros. Con porcentajes. Insoportable.",
+    "Daniel, el enano, dice que el blackjack se gana con matemáticas. Pues que gane, culo de botella.",
+    "¿Sabes que al gafotas se le sale el hombro si estornuda? Lo he visto.",
+    "Si el gordo te explica un juego, ve con merienda. Tarda una hora."
+   ],
+   "gilliguayo": [
+    "Gilliguayo, pezones de acero, ya está mirando el reloj. A las siete se pira. Siempre.",
+    "Ese bigote de Gilliguayo tiene su propio DNI. Y vota.",
+    "¿Has visto la melena de rockero de Gilliguayo? Parece que ha metido los dedos en un enchufe en 1975.",
+    "Gilliguayo se acaricia el bigote cuando no sabe qué decir. O sea, siempre."
+   ],
+   "yamu": [
+    "El fantasma de Yamu dice que tiene una piscina dentro de otra piscina. Claro que sí, Yamu.",
+    "Yamu el mentiras. Hoy dice que la policía está en su casa. Ayer también. Mañana también.",
+    "Si Yamu te dice que algo lo tiene en casa, más grande, es mentira. Siempre.",
+    "El fantasma lleva las gafas de sol dentro del casino. Por la noche."
+   ],
+   "ibonardo": [
+    "Orejas ha vuelto a pedirme cinco fichas. Dumbo no aprende.",
+    "Ibonardo, el arruinao, dice que hoy la revienta. Lo dice todos los días."
+   ]
+  },
+  "table": {
+   "oier": [
+    "¿Qué pasa, rizitos de oro, se te acaban las fichas?",
+    "Rubia, con esa mano no ganas ni un bocadillo.",
+    "¡La Barbie de los dados al suelo!",
+    "Melena de champú, eso te pasa por apostar con hambre."
+   ],
+   "lukeng": [
+    "Pringao, desde ahí arriba no has visto venir esa.",
+    "¿Qué pasa, farola? ¿Se te ha fundido la bombilla?",
+    "Piernas de pollo, a casa.",
+    "Largilucho, tanto mirar desde arriba y no ves las cartas."
+   ],
+   "daniel": [
+    "¿Qué pasa, gafotas, no salían las cuentas?",
+    "Enano, tu probabilidad de ganar: cero. Calcúlalo.",
+    "Culo de botella, límpiate las gafas y mira tus fichas. Ah, que no hay.",
+    "Gordo, ni con la calculadora."
+   ],
+   "ibonardo": [
+    "Arruinao, ¿quién lo iba a decir? Todos.",
+    "Orejas, el sistema infalible ha fallado. Otra vez.",
+    "Dumbo, vuela a pedir fichas."
+   ]
+  },
+  "gloat": {
+   "oier": [
+    "¡¡TOMAAA!! ¡¡LA RUBIA MANDA!!",
+    "¡¡CHÚPATE ESA!!",
+    "¡¡RIZITOS DE ORO, MIS NARICES!!"
+   ],
+   "lukeng": [
+    "Desde aquí arriba se ve todo, pringaos.",
+    "Tranquilos. Os veo pequeños.",
+    "Lo calculé. Desde arriba."
+   ],
+   "daniel": [
+    "Esperable. Os lo dije con una gráfica.",
+    "P=0,87. De nada.",
+    "Las matemáticas no fallan. Vosotros sí."
+   ],
+   "ibonardo": [
+    "¡¡SISTEMA INFALIBLE, OREJAS INCLUIDAS!!",
+    "¡¡QUIÉN ES EL ARRUINAO AHORA!!"
+   ],
+   "txomin": [
+    "La casa gana. Siempre.",
+    "Previsible."
+   ]
+  },
+  "fight": {
+   "oier": [
+    "¡DALE, RUBIA!",
+    "¡RODANDO, RIZITOS!",
+    "¡A BARRIGAZOS, BARBIE!"
+   ],
+   "lukeng": [
+    "¡LEVANTA, FAROLA!",
+    "¡AGÁCHATE, PRINGAO!",
+    "¡PIERNAS DE POLLO, A LA CARGA!"
+   ],
+   "daniel": [
+    "¡TIRA, GAFOTAS!",
+    "¡ENANO, QUE NO TE PISEN!",
+    "¡OJO CON EL HOMBRO, CULO DE BOTELLA!"
+   ],
+   "ibonardo": [
+    "¡CORRE, DUMBO!",
+    "¡OREJAS, NO TE ESCONDAS!",
+    "¡ARRUINAO, PEGA FLOJITO!"
+   ],
+   "gilliguayo": [
+    "¡ESE BIGOTE, AL ATAQUE!"
+   ],
+   "yamu": [
+    "¡FANTASMA, PELEA!"
+   ]
+  },
+  "gossipChoices": [
+   {
+    "t": "¡Jaja! Ve y díselo a la cara.",
+    "stir": true
+   },
+   {
+    "t": "Déjalo, que es buena gente.",
+    "calm": true
+   },
+   {
+    "t": "Ja, ja. Sigue, sigue.",
+    "laugh": true
+   }
+  ],
+  "gossipAfter": {
+   "stir": [
+    "¡Eso! ¡Ahora mismo se lo digo!",
+    "Ja, ja. Me caes bien. Tienes mala leche.",
+    "Se lo voy a decir. Y luego le pongo un mote nuevo."
+   ],
+   "calm": [
+    "Bah, qué soso eres.",
+    "Vale, vale. Pero que conste que es verdad.",
+    "Uf, aguafiestas."
+   ],
+   "laugh": [
+    "¡Ja! ¿Verdad que sí?",
+    "Sabía que te iba a hacer gracia."
+   ]
   }
  }
 }

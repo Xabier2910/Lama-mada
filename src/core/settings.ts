@@ -23,6 +23,8 @@ export interface Settings {
   timeSpeed: 'slow' | 'normal' | 'fast';
   /** Modo relajado: a las 4:00 empieza otro día sin desmayo ni penalización. */
   relaxed: boolean;
+  /** Cuánto se pican los personajes entre ellos. */
+  banterLevel: 'low' | 'normal' | 'high';
 }
 
 const KEY = 'lama-mada:settings';
@@ -40,6 +42,7 @@ export const DEFAULT_SETTINGS: Settings = {
   joystick: false,
   timeSpeed: 'normal',
   relaxed: false,
+  banterLevel: 'normal',
 };
 
 function load(): Settings {

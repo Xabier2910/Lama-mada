@@ -1,7 +1,7 @@
 import type { PixelText } from '../gfx/pixelFont';
 import Phaser from 'phaser';
 import { settings, updateSettings, type Settings } from '../core/settings';
-import { txt, mini, Btn, Menu, drawPanel, blocker } from '../ui/widgets';
+import { txt, Btn, Menu, drawPanel, blocker } from '../ui/widgets';
 import { store } from '../core/store';
 import { toast } from './UIScene';
 import { PAL } from '../gfx/palette';
@@ -52,6 +52,15 @@ const ROWS: Row[] = [
   },
   { label: 'Modo relajado (4:00)', key: 'relaxed', values: [{ v: false, label: 'NO' }, { v: true, label: 'SÍ' }] },
   {
+    label: 'Nivel de pique',
+    key: 'banterLevel',
+    values: [
+      { v: 'low', label: 'BAJO' },
+      { v: 'normal', label: 'NORMAL' },
+      { v: 'high', label: 'ALTO' },
+    ],
+  },
+  {
     label: 'Límite de pérdidas',
     key: 'lossLimit',
     values: [0, 1000, 5000, 10000, 25000, 50000].map((v) => ({ v, label: v ? String(v) : 'SIN' })),
@@ -81,7 +90,7 @@ export class SettingsScene extends Phaser.Scene {
     txt(this, 160, 10, 'AJUSTES', { origin: [0.5, 0], color: PAL.pink });
     const btns: Btn[] = [];
     ROWS.forEach((r, i) => {
-      const y = 20 + i * 11;
+      const y = 18 + i * 11;
       txt(this, 14, y + 2, r.label, { color: PAL.white });
       const left = new Btn(this, 196, y, '<', () => this.cycle(i, -1), { w: 14, h: 11 });
       const vt = txt(this, 252, y + 2, '', { origin: [0.5, 0], color: PAL.gold });
@@ -90,7 +99,6 @@ export class SettingsScene extends Phaser.Scene {
       btns.push(right);
       void left;
     });
-    mini(this, 14, 155, 'JUEGO RESPONSABLE: EL LIMITE CUENTA PERDIDAS NETAS POR SESION', 'pink');
     if (store.active) {
       const rep = new Btn(this, 14, 161, 'REPETIR TUTORIAL', () => this.repeatTutorial(rep), { w: 136, h: 13, style: 'gold' });
       btns.push(rep);

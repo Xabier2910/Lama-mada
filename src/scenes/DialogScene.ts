@@ -7,7 +7,7 @@ import { txt, Btn, Menu, drawPanel } from '../ui/widgets';
 import { PAL } from '../gfx/palette';
 import { sfx } from '../audio/sfx';
 import { DIALOGS, runActions, type ActionOutcome } from '../story/storyState';
-import { checkCond, seenFlag, type DialogDef, type DialogLine } from '../story/dialogEngine';
+import { checkCond, seenFlag, type DialogDef, type DialogLine, type DialogChoice } from '../story/dialogEngine';
 import { resolveEvent } from '../story/specialEvents';
 
 export interface DialogData {
@@ -18,6 +18,8 @@ export interface DialogData {
   skippable?: boolean;
   /** Para el reloj del juego mientras dura (además de los diálogos "important"). */
   pauseClock?: boolean;
+  /** Opciones para un diálogo hecho con `lines` (p. ej. los piques). */
+  choices?: DialogChoice[];
 }
 
 const LINES_PER_PAGE = 4;
@@ -94,7 +96,7 @@ export class DialogScene extends Phaser.Scene {
       this.input.keyboard?.on('keydown-ESC', () => this.finish());
     }
     if (data.id) this.startDialog(data.id);
-    else if (data.lines) this.startLines(data.lines);
+    else if (data.lines) this.startLines(data.lines, data.choices);
     else this.finish();
   }
 
@@ -114,8 +116,8 @@ export class DialogScene extends Phaser.Scene {
     this.nextPage();
   }
 
-  private startLines(lines: DialogLine[]): void {
-    this.current = { lines };
+  private startLines(lines: DialogLine[], choices?: DialogChoice[]): void {
+    this.current = { lines, choices };
     this.currentId = undefined;
     this.enqueue(lines);
     this.nextPage();

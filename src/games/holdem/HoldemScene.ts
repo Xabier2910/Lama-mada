@@ -11,6 +11,7 @@ import { sfx } from '../../audio/sfx';
 import { playMusic } from '../../audio/music';
 import { rng } from '../../core/rng';
 import { tournamentResult } from '../../story/progression';
+import { BANTER, tableChance, tableTaunt, gloat, reply } from '../../story/banter';
 
 export type HoldemMode = 'cash' | 'tournament';
 
@@ -38,9 +39,9 @@ const POS2 = [POS4[0], POS4[2]];
 const POS5 = [POS4[0], POS4[1], { x: 104, y: 30 }, { x: 216, y: 30 }, POS4[3]];
 
 const LINES: Record<string, Record<string, string[]>> = {
-  lukeng: { win: ['TRANQUILO...', 'LO CALCULE'], fold: ['PASO, PEQUE'], raise: ['SUBO'] },
-  oier: { win: ['¡¡TOMAAA!!', '¡¡SOY EL REY!!'], fold: ['BAH, VALE'], raise: ['¡SUBO! ¡¿QUE PASA?!', '¡ALL-IN MENTAL!'] },
-  daniel: { win: ['ESPERABLE', 'P=0,73'], fold: ['NO SALEN LAS CUENTAS'], raise: ['VALOR ESPERADO+'] },
+  lukeng: { win: ['TRANQUILO...', 'LO CALCULE, PRINGAOS'], fold: ['PASO, PEQUE'], raise: ['SUBO. DESDE ARRIBA'] },
+  oier: { win: ['¡¡TOMAAA!!', '¡¡LA RUBIA MANDA!!'], fold: ['BAH, VALE, GAFOTAS'], raise: ['¡SUBO! ¡¿QUE PASA, FAROLA?!', '¡ALL-IN MENTAL!'] },
+  daniel: { win: ['ESPERABLE, RIZITOS', 'P=0,73'], fold: ['NO SALEN LAS CUENTAS'], raise: ['VALOR ESPERADO+'] },
   txomin: { win: ['LA CASA GANA', 'PREVISIBLE'], fold: ['TE LO REGALO'], raise: ['VEAMOS ESO'] },
   ibonardo: { win: ['¡¡SISTEMA INFALIBLE!!', '¡TOMAAA, SOCIO!'], fold: ['...'], raise: ['¡ALL-IN! ESTA ES LA BUENA', '¡HOY LA REVIENTO!'] },
 };
@@ -204,8 +205,12 @@ export class HoldemScene extends CasinoScene {
 
   // ---------------------------------------------------------------- manos
 
+  /** Fichas de cada asiento al empezar la mano (para picarse al ganar o perder). */
+  private before: number[] = [];
+
   private startHand(): void {
     if (this.over) return;
+    this.before = this.seats.map((x) => x.stack);
     const alive = this.seats.filter((s) => s.stack > 0);
     if (this.mode === 'cash') {
       // los bots arruinados recompran
@@ -371,6 +376,39 @@ export class HoldemScene extends CasinoScene {
     this.tweens.add({ targets: t, y: t.y - 8, alpha: 0, delay: 900, duration: 600, onComplete: () => t.destroy() });
   }
 
+  /** Globo de texto de varias líneas sobre un asiento (sin salirse de la pantalla). */
+  private talk(i: number, text: string, variant: 'gold' | 'cyan' | 'pink' = 'gold'): void {
+    const words = text.toUpperCase().split(/\s+/);
+    const lines: string[] = [];
+    let cur = '';
+    for (const w of words) {
+      if (cur && (cur + ' ' + w).length > 26) {
+        lines.push(cur);
+        cur = w;
+      } else cur = cur ? `${cur} ${w}` : w;
+    }
+    if (cur) lines.push(cur);
+    const p = this.pos(i);
+    const t = mini(this, p.x, p.y - 34, lines.join('\n'), variant).setOrigin(0.5, 1).setDepth(720);
+    t.setX(Phaser.Math.Clamp(p.x, t.width / 2 + 3, 317 - t.width / 2));
+    const bg = this.add.rectangle(t.x, t.y + 1, t.width + 6, t.height + 4, COL.night0, 0.85).setOrigin(0.5, 1).setDepth(719);
+    this.tweens.add({ targets: [t, bg], alpha: 0, delay: 2200, duration: 400, onComplete: () => (t.destroy(), bg.destroy()) });
+  }
+
+  /** Piques en la mesa: el que gana vacila al que pierde y este contesta a su manera. */
+  private banterAfterHand(): void {
+    if (rng.next() > tableChance()) return;
+    const bots = this.seats.map((x, i) => ({ x, i })).filter((b) => b.i > 0 && (BANTER.who.includes(b.x.id) || b.x.id === 'txomin'));
+    const losers = bots.filter((b) => this.before[b.i] !== undefined && b.x.stack < this.before[b.i] && BANTER.table[b.x.id]);
+    if (!losers.length) return;
+    const l = losers[Math.floor(rng.next() * losers.length)];
+    const winners = bots.filter((b) => b.i !== l.i && b.x.stack > (this.before[b.i] ?? Infinity));
+    const w = winners[0] ?? bots.filter((b) => b.i !== l.i)[0];
+    if (!w) return;
+    this.time.delayedCall(600, () => this.talk(w.i, rng.next() < 0.5 ? tableTaunt(l.x.id) : `${gloat(w.x.id)} ${tableTaunt(l.x.id)}`, 'gold'));
+    if (BANTER.replies[l.x.id]) this.time.delayedCall(2300, () => this.talk(l.i, reply(l.x.id), 'cyan'));
+  }
+
   private handOver(): void {
     const h = this.hand!;
     const showdown = h.awards.some((a) => a.hand);
@@ -381,6 +419,7 @@ export class HoldemScene extends CasinoScene {
     const heroWon = h.awards.some((a) => a.seat === 0);
     if (heroWon) sfx('win');
     h.awards.forEach((a) => a.seat !== 0 && this.say(a.seat, 'win'));
+    this.banterAfterHand();
     if (!this.practice && heroWon && showdown) store.inc('holdem_pots');
     // eliminaciones
     this.seats.forEach((s, i) => {

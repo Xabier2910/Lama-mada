@@ -36,6 +36,7 @@ import { currentSpot, roomOpen, roomHoursMsg } from '../world/schedule';
 import { dayEnded } from '../core/clock';
 import { Brawls } from './lobby/Brawls';
 import { Eggs } from './lobby/Eggs';
+import { Banter } from './lobby/Banter';
 
 interface Inter {
   x: number;
@@ -89,6 +90,7 @@ export class LobbyScene extends Phaser.Scene {
   private day!: DayCycle;
   brawls!: Brawls;
   private eggs!: Eggs;
+  private banter!: Banter;
 
   constructor() {
     super('Lobby');
@@ -121,6 +123,7 @@ export class LobbyScene extends Phaser.Scene {
     this.day = new DayCycle(this);
     this.brawls = new Brawls(this);
     this.eggs = new Eggs(this, () => this.brawls);
+    this.banter = new Banter(this);
     this.offs.push(bus.on('clock', () => (this.brawls.tick(), this.eggs.tick())));
 
     const W = this.room.map[0].length * TILE;
@@ -474,6 +477,7 @@ export class LobbyScene extends Phaser.Scene {
     this.npcs.forEach((n) => n.update(time));
     this.day.update(time, delta);
     this.eggs.update(time);
+    this.banter.update(time);
     this.player.setDepth(this.player.y);
     this.playerShadow.setPosition(this.player.x, this.player.y - 1).setDepth(this.player.y - 1);
 
@@ -752,6 +756,8 @@ export class LobbyScene extends Phaser.Scene {
     if (!dialog) return;
     // a Daniel, a veces, se le sale el hombro justo cuando vas a hablarle
     if (this.eggs.beforeTalk(id, n, () => this.talkNow(id, n, dialog))) return;
+    // a veces te cuentan algo de los otros (y puedes meter cizaña o calmar)
+    if (this.banter.beforeTalk(id, () => this.talkNow(id, n, dialog))) return;
     this.talkNow(id, n, dialog);
   }
 

@@ -10,6 +10,7 @@ import { setTouchMode } from '../ui/touch';
 import { settings } from '../core/settings';
 import { tutorial, tutorialFlag, type PracticeStep } from '../story/tutorials';
 import type { DialogData } from '../scenes/DialogScene';
+import { checkBankruptcy } from '../story/progression';
 
 /** Fichas de mentira para la ronda de práctica. */
 const PRACTICE_CHIPS = 1000;
@@ -205,6 +206,27 @@ export abstract class CasinoScene extends Phaser.Scene {
     });
   }
 
+  /** Bancarrota en modo historia: préstamo de Tito o reinicio del capítulo. */
+  protected bankruptcyCheck(): void {
+    if (this.practice || this.inRound) return;
+    const out = checkBankruptcy(store.d);
+    if (out === 'none') return;
+    store.requestSave('bankrupt');
+    bus.emit('chips', store.chips);
+    if (out === 'loan') {
+      store.setFlag('loan_taken');
+      this.launchDialog({ id: 'tito_loan' });
+    }
+    else
+      this.launchDialog({
+        id: 'chapter_restart',
+        onEnd: () => {
+          this.inRound = false;
+          this.leave();
+        },
+      });
+  }
+
   /** Pista contextual (si están activadas en Ajustes). */
   protected hint(key: string): void {
     if (!settings.hints) return;
@@ -327,6 +349,7 @@ export abstract class CasinoScene extends Phaser.Scene {
     const r = store.resolveRound(this.gameId, returned, extra);
     this.inRound = false;
     bus.emit('round:after', this, r);
+    this.time.delayedCall(400, () => this.bankruptcyCheck());
     return r.net;
   }
 

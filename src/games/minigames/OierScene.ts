@@ -148,7 +148,10 @@ export class OierScene extends CasinoScene {
     if (w === 'player') {
       sfx('win');
       this.say.setText('¿Me has ganado? ¿A MÍ? ...Vale. Disfrútalo. Que dure poco.');
-      if (!this.practice) addFriendship('oier', 3);
+      if (!this.practice) {
+        addFriendship('oier', 3);
+        store.inc('oier_wins');
+      }
     } else if (w === 'oier') {
       sfx('lose');
       this.cheer('¡¡EL REY DE LOS DADOS!!');

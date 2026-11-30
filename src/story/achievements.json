@@ -1,0 +1,27 @@
+{
+  "_info": "Logros. 'when' usa las mismas condiciones que los diálogos (counterMin, chipsMin, friendMin, collectiblesMin, flag...). 'special': biggestWin, playTime (minutos), allGames, ending.",
+  "achievements": [
+    { "id": "first_win", "name": "Primera victoria", "desc": "Gana tu primera ronda.", "special": "biggestWin", "min": 1 },
+    { "id": "natural", "name": "¡Blackjack!", "desc": "Consigue un blackjack natural.", "when": { "counterMin": { "bj_naturals": 1 } } },
+    { "id": "straight", "name": "Pleno", "desc": "Acierta un pleno en la ruleta.", "when": { "counterMin": { "roulette_straight": 1 } } },
+    { "id": "jackpot", "name": "¡Bote!", "desc": "Gana el bote progresivo de la tragaperras.", "when": { "counterMin": { "slots_jackpots": 1 } } },
+    { "id": "quads", "name": "Póker de ases... o de lo que sea", "desc": "Consigue un póker o mejor en el video póker.", "when": { "counterMin": { "vp_poker": 1 } } },
+    { "id": "royal", "name": "Escalera real", "desc": "La mano más difícil del video póker.", "when": { "counterMin": { "vp_royal": 1 } } },
+    { "id": "streak5", "name": "Los dados te quieren", "desc": "Gana 5 tiradas seguidas a los dados.", "when": { "counterMin": { "craps_best_streak": 5 } } },
+    { "id": "tie", "name": "Empate técnico", "desc": "Gana una apuesta al Empate en el baccarat.", "when": { "counterMin": { "bac_ties": 1 } } },
+    { "id": "big10k", "name": "Gran golpe", "desc": "Gana 10.000 fichas en una sola ronda.", "special": "biggestWin", "min": 10000 },
+    { "id": "rich", "name": "Millonario de mentira", "desc": "Llega a 1.000.000 de fichas.", "when": { "chipsMin": 1000000 } },
+    { "id": "collector", "name": "Coleccionista", "desc": "Encuentra los 10 coleccionables.", "when": { "collectiblesMin": 10 } },
+    { "id": "f_lukeng", "name": "Amigo de las alturas", "desc": "Amistad máxima con Lukeng.", "when": { "friendMin": { "lukeng": 100 } } },
+    { "id": "f_oier", "name": "Compañero de bocata", "desc": "Amistad máxima con Oier.", "when": { "friendMin": { "oier": 100 } } },
+    { "id": "f_daniel", "name": "Cerebro honorífico", "desc": "Amistad máxima con Daniel.", "when": { "friendMin": { "daniel": 100 } } },
+    { "id": "oier_beat", "name": "Rey destronado", "desc": "Gana un duelo de dados a Oier.", "when": { "counterMin": { "oier_wins": 1 } } },
+    { "id": "snake", "name": "Serpiente de neón", "desc": "Consigue 25 puntos en la arcade de Daniel.", "when": { "counterMin": { "arcade_best": 25 } } },
+    { "id": "all_games", "name": "Turista total", "desc": "Juega al menos una vez a cada juego.", "special": "allGames" },
+    { "id": "night", "name": "Noche larga", "desc": "Juega una hora en total.", "special": "playTime", "min": 60 },
+    { "id": "loan", "name": "Fiado", "desc": "Acepta el préstamo de Tito.", "when": { "flag": "loan_taken" } },
+    { "id": "end_good", "name": "La verdad", "desc": "Consigue el final bueno.", "special": "ending", "ending": "good" },
+    { "id": "end_normal", "name": "El casino es tuyo", "desc": "Gana al Sr. Velvet.", "special": "ending", "ending": "normal" },
+    { "id": "end_bad", "name": "La casa siempre gana", "desc": "Pierde contra el Sr. Velvet.", "special": "ending", "ending": "bad" }
+  ]
+}

@@ -16,9 +16,14 @@ import { UIScene } from './UIScene';
 import { DialogScene } from './DialogScene';
 import { HelpScene } from './HelpScene';
 import { CashierScene } from './CashierScene';
+import { ObjectivesScene } from './ObjectivesScene';
+import { MenuScene } from './MenuScene';
+import { SettingsScene } from './SettingsScene';
+import { EndingScene } from './EndingScene';
+import { DebugScene } from './DebugScene';
 
 /** Orden = orden de dibujado (la última escena queda encima). UI siempre al final. */
-export const SCENES = [BootScene, TitleScene, SaveSlotsScene, LobbyScene, BlackjackScene, SlotsScene, CursedScene, RouletteScene, VideoPokerScene, CrapsScene, BaccaratScene, HoldemScene, LukengScene, OierScene, ArcadeScene, CashierScene, HelpScene, DialogScene, UIScene]
+export const SCENES = [BootScene, TitleScene, SaveSlotsScene, LobbyScene, BlackjackScene, SlotsScene, CursedScene, RouletteScene, VideoPokerScene, CrapsScene, BaccaratScene, HoldemScene, LukengScene, OierScene, ArcadeScene, CashierScene, EndingScene, ObjectivesScene, MenuScene, SettingsScene, HelpScene, DialogScene, DebugScene, UIScene]
 
 GAME_SCENES.blackjack = 'Blackjack';
 GAME_SCENES.cashier = 'Cashier';

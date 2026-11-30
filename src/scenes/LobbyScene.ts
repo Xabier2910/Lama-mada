@@ -20,6 +20,7 @@ import { hasNews, pickDialog, type DialogLine } from '../story/dialogEngine';
 import npcsJson from '../story/npcs.json';
 import { checkCond, type Cond } from '../story/dialogEngine';
 import { toast } from './UIScene';
+import { checkBankruptcy } from '../story/progression';
 import type { DialogData } from './DialogScene';
 
 interface Inter {
@@ -92,6 +93,7 @@ export class LobbyScene extends Phaser.Scene {
 
     this.prompt = this.add.image(0, 0, 'icon-e').setDepth(9000).setVisible(false);
     this.offs.push(bus.on('chips', () => this.refreshHud()));
+    this.follow = undefined;
     this.events.once('shutdown', () => {
       this.offs.forEach((f) => f());
       this.npcs.forEach((n) => n.destroy());
@@ -103,6 +105,12 @@ export class LobbyScene extends Phaser.Scene {
     });
 
     store.requestSave('room');
+    const bk = checkBankruptcy(d);
+    if (bk !== 'none') {
+      if (bk === 'loan') store.setFlag('loan_taken');
+      bus.emit('chips', d.chips);
+      this.time.delayedCall(500, () => this.openDialog({ id: bk === 'loan' ? 'tito_loan' : 'chapter_restart' }));
+    }
     if (d.pendingCutscene) {
       const id = d.pendingCutscene;
       this.time.delayedCall(400, () => this.playCutscene(id));
@@ -376,6 +384,8 @@ export class LobbyScene extends Phaser.Scene {
       for (const n of this.npcs) n.setNews(hasNews(DIALOGS, n.id, store.d));
     }
 
+    if (this.follow) this.updateFollow(time);
+
     if (this.busy) {
       this.player.setVelocity(0, 0);
       this.prompt.setVisible(false);
@@ -500,6 +510,10 @@ export class LobbyScene extends Phaser.Scene {
   private runInteraction(it: Interaction): void {
     switch (it.type) {
       case 'game':
+        if (it.game === 'holdem' && store.d.mode === 'story' && store.d.chapter <= 5) {
+          this.talkTo('velvet');
+          break;
+        }
         this.openGame(it.game, it.variant);
         break;
       case 'cashier':
@@ -539,7 +553,7 @@ export class LobbyScene extends Phaser.Scene {
     if (DIALOGS.dialogs[dialog]) this.openDialog({ id: dialog });
   }
 
-  openGame(game: string, variant?: string): void {
+  openGame(game: string, variant?: string, extra: Record<string, unknown> = {}): void {
     const key = GAME_SCENES[game as GameId];
     if (!key || !this.scene.get(key)) {
       toast('Próximamente...', PAL.cyan);
@@ -550,19 +564,10 @@ export class LobbyScene extends Phaser.Scene {
     this.busy = true;
     sfx('select');
     this.cameras.main.fadeOut(180, 0, 0, 0);
-    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(key, { variant, room: this.room.id }));
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(key, { variant, room: this.room.id, ...extra }));
   }
 
   private openOverlay(key: string, data: Record<string, unknown> = {}): void {
-    if (!this.scene.get(key)) {
-      if (key === 'Menu') {
-        // provisional: volver al título
-        void store.flushSave().then(() => {
-          void store.unload().then(() => this.scene.start('Title', { skipIntro: true }));
-        });
-      }
-      return;
-    }
     this.busy = true;
     this.player.setVelocity(0, 0);
     this.scene.pause();
@@ -575,14 +580,130 @@ export class LobbyScene extends Phaser.Scene {
       else if (o.what === 'minigame' && o.id) this.openGame(o.id);
       else if (o.what === 'cashier') this.openGame('cashier');
     }
-    for (const ev of out.events) bus.emit('story:event', ev, this);
-    if (out.events.includes('oier_cheer')) this.npc('oier')?.cheer('¡¡EL LEGENDARIOOO!!');
+    for (const ev of out.events) {
+      bus.emit('story:event', ev, this);
+      switch (ev) {
+        case 'oier_cheer':
+          this.npc('oier')?.cheer('¡¡EL LEGENDARIOOO!!');
+          break;
+        case 'tournament':
+          this.openGame('holdem', undefined, { mode: 'tournament', stage: store.flag('tournament_stage1') ? 2 : 1 });
+          break;
+        case 'vip_open':
+          sfx('unlock');
+          toast('¡El ascensor VIP está abierto!', PAL.gold);
+          store.d.pos = { x: Math.round(this.player.x), y: Math.round(this.player.y) };
+          this.time.delayedCall(300, () => this.scene.restart({ room: this.room.id }));
+          break;
+        case 'follow_start':
+          this.startFollow();
+          break;
+      }
+    }
   }
 
   private playCutscene(id: string): void {
     const d = store.d;
     d.pendingCutscene = null;
     store.requestSave('cutscene');
-    if (DIALOGS.dialogs[id]) this.openDialog({ id });
+    if (!DIALOGS.dialogs[id]) return;
+    this.openDialog({ id }, () => {
+      if (!/^ch\d_end$/.test(id)) return;
+      // efecto de puerta que se abre en la sala actual (si está aquí)
+      sfx('unlock');
+      this.cameras.main.flash(300, 255, 210, 74);
+      const door = this.room.doors.find((dd) => dd.lock);
+      if (door) {
+        const fx = this.add.rectangle(door.x * TILE + 8, door.y * TILE + 8, 16, 16, COL.gold, 0.6).setDepth(9000);
+        this.tweens.add({ targets: fx, alpha: 0, scale: 2, duration: 600, repeat: 2, onComplete: () => fx.destroy() });
+      }
+    });
+  }
+
+  // ------------------------------------------------------------------ misión: seguir a la turista
+
+  private follow?: {
+    npc: Npc;
+    path: { x: number; y: number }[];
+    idx: number;
+    looking: boolean;
+    lookUntil: number;
+    nextLook: number;
+    hud: Phaser.GameObjects.Text;
+    eye: Phaser.GameObjects.Image;
+  };
+
+  private startFollow(): void {
+    const npc = this.npc('detective');
+    if (this.room.id !== 'bar' || !npc) {
+      toast('La turista está en el bar.', PAL.cyan);
+      return;
+    }
+    const P = (x: number, y: number) => ({ x: x * TILE + 8, y: (y + 1) * TILE - 2 });
+    npc.resetHome();
+    npc.spot = { ...npc.spot, behavior: 'static' };
+    this.openDialog({ id: 'follow_start_info' }, () => {
+      const hud = txt(this, 160, 22, '', { origin: [0.5, 0], color: PAL.gold }).setScrollFactor(0).setDepth(10002);
+      const eye = this.add.image(0, 0, 'bubble-quest').setDepth(9001).setVisible(false);
+      this.follow = {
+        npc,
+        path: [P(20, 6), P(19, 9), P(12, 10), P(11, 6), P(12, 3), P(19, 3), P(23, 2)],
+        idx: 0,
+        looking: false,
+        lookUntil: 0,
+        nextLook: this.time.now + 3500,
+        hud,
+        eye,
+      };
+    });
+  }
+
+  private updateFollow(time: number): void {
+    const f = this.follow;
+    if (!f || this.busy) return;
+    const s = f.npc.sprite;
+    const dist = Phaser.Math.Distance.Between(this.player.x, this.player.y, s.x, s.y);
+    const moving = this.player.body!.velocity.length() > 1;
+    if (f.looking) {
+      s.setVelocity(0, 0);
+      f.npc.faceTowards(this.player.x, this.player.y);
+      f.eye.setVisible(true).setPosition(s.x, s.y - 30);
+      if ((moving && dist < 96) || dist < 56) return this.endFollow('cruz_follow_caught');
+      if (time > f.lookUntil) {
+        f.looking = false;
+        f.eye.setVisible(false);
+        f.nextLook = time + Phaser.Math.Between(3000, 5500);
+      }
+    } else {
+      const t = f.path[f.idx];
+      if (f.npc.walkTo(t.x, t.y, 32)) {
+        f.idx++;
+        if (f.idx >= f.path.length) return this.endFollow('cruz_reveal');
+      }
+      if (time > f.nextLook) {
+        f.looking = true;
+        f.lookUntil = time + 1500;
+        sfx('alarm');
+      }
+    }
+    if (dist < 22) return this.endFollow('cruz_follow_caught');
+    if (dist > 128) return this.endFollow('cruz_follow_lost');
+    const state = f.looking ? '¡SE GIRA! QUIETO' : dist < 40 ? 'DEMASIADO CERCA' : dist > 100 ? 'LA PIERDES...' : 'DISTANCIA OK';
+    f.hud.setText(state).setColor(f.looking ? PAL.red : dist < 40 || dist > 100 ? PAL.orange : PAL.feltLight);
+  }
+
+  private endFollow(dialog: string): void {
+    const f = this.follow!;
+    this.follow = undefined;
+    f.hud.destroy();
+    f.eye.destroy();
+    f.npc.sprite.setVelocity(0, 0);
+    f.npc.stop();
+    this.openDialog({ id: dialog }, () => {
+      if (dialog !== 'cruz_reveal') {
+        f.npc.resetHome();
+        f.npc.spot = { ...f.npc.spot, behavior: 'wander' };
+      } else this.scene.restart({ room: this.room.id });
+    });
   }
 }

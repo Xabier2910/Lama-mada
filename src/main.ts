@@ -9,6 +9,7 @@ import { bus } from './core/events';
 import { audio } from './audio/engine';
 import { SCENES } from './scenes';
 import { initTouch } from './ui/touch';
+import { installStoryController } from './story/controller';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -57,6 +58,7 @@ game.events.once(Phaser.Core.Events.READY, () => setTimeout(layoutCrt, 50));
 
 store.installAutosave();
 initTouch();
+installStoryController();
 
 if (import.meta.env.DEV) {
   // Ayudas para pruebas automáticas en desarrollo.

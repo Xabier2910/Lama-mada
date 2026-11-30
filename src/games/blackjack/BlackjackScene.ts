@@ -416,6 +416,7 @@ export class BlackjackScene extends CasinoScene {
     if (!wasPractice) {
       store.inc('bj_hands');
       if (wins) store.inc('bj_wins', wins);
+      if (r.hands.some((h) => h.result === 'blackjack')) store.inc('bj_naturals');
     }
     if (r.insuranceBet) this.labels.push(mini(this, 160, DEALER_Y + 26, r.insurancePayout ? `SEGURO +${r.insuranceBet * 2}` : 'SEGURO PERDIDO', r.insurancePayout ? 'gold' : 'red').setOrigin(0.5));
     if (net > 0) {

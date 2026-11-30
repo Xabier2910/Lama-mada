@@ -181,6 +181,7 @@ export class VideoPokerScene extends CasinoScene {
     const quadsPlus = r.result === 'quads' || r.result === 'straightFlush' || r.result === 'royal';
     const net = this.finishRound(payout, { hand: r.result, wagered: r.bet });
     if (!this.practice && quadsPlus) store.inc('vp_poker');
+    if (!this.practice && r.result === 'royal') store.inc('vp_royal');
     if (r.result) {
       if (quadsPlus) this.bigWin(VP_NAMES[r.result].toUpperCase() + '!');
       else sfx('win');

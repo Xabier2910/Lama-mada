@@ -257,6 +257,7 @@ export class SlotsScene extends CasinoScene {
     const wagered = wasFree ? 0 : this.lineBet * LINES;
     const net = this.finishRound(win, { wagered, jackpot: res.jackpot, lines: res.lineWins.length, scatter: res.scatterCount });
     if (!this.practice) store.inc(this.cursed ? 'cursed_spins' : 'slots_spins');
+    if (!this.practice && jackpotWon) store.inc('slots_jackpots');
     this.winText.setText(String(win)).setColor(win > 0 ? PAL.gold : PAL.white);
     if (jackpotWon) {
       sfx('jackpot');

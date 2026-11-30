@@ -61,5 +61,14 @@ export function generateUiArt(scene: Phaser.Scene): void {
       { k: 'night0', g: 'pink' },
     ),
   );
+  makeTexture(scene, 'icon-clipping', 14, 14, (ctx) =>
+    pix(ctx, ['kkkkkkkkkkkkk.', 'kwwwwwwwwwwwk.', 'kwkkkkkkkkkwk.', 'kwwwwwwwwwwwk.', 'kwkkkkwggggwk.', 'kwwwwwwggggwk.', 'kwkkkkwggggwk.', 'kwwwwwwwwwwwk.', 'kwkkkkkkkkkwk.', 'kwwwwwwwwwwwk.', 'kwkkkkkkkkkwk.', 'kwwwwwwwwwwwk.', 'kkkkkkkkkkkkk.'], { k: 'night0', w: 'cream', g: 'grey2' }),
+  );
+  makeTexture(scene, 'icon-photo', 14, 14, (ctx) =>
+    pix(ctx, ['kkkkkkkkkkkkk.', 'kwwwwwwwwwwwk.', 'kwbbbbbbbbbwk.', 'kwbbbyybbbbwk.', 'kwbbbyybbbbwk.', 'kwbbbbbbbgbwk.', 'kwbbgbbbgggwk.', 'kwbgggbgggggk.', 'kwgggggggggwk.', 'kwwwwwwwwwwwk.', 'kwwwwwwwwwwwk.', 'kkkkkkkkkkkkk.'], { k: 'night0', w: 'white', b: 'teal', y: 'cream', g: 'grey2' }),
+  );
+  makeTexture(scene, 'icon-oldchip', 14, 14, (ctx) =>
+    pix(ctx, ['....kkkkk.....', '..kkgggggkk...', '.kgwgggggwgk..', '.kggyyyyyggk..', 'kgwyyggggywgk.', 'kggygggggyggk.', 'kgwyggggyywgk.', 'kggyyyyyyyggk.', '.kgwgggggwgk..', '.kkgggggggkk..', '..kkkkkkkkk...'], { k: 'night0', g: 'goldDark', w: 'cream', y: 'gold' }),
+  );
   makeTexture(scene, 'px', 1, 1, (ctx) => pix(ctx, ['w'], { w: 'white' }));
 }

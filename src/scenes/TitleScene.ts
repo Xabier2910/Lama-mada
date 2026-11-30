@@ -164,10 +164,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   private openSettings(): void {
-    if (this.scene.get('Settings')) {
-      this.scene.pause();
-      this.scene.launch('Settings', { from: 'Title' });
-    }
+    this.scene.start('Settings', { from: 'Title' });
   }
 
   private async doImport(): Promise<void> {

@@ -160,6 +160,7 @@ export class BaccaratScene extends CasinoScene {
     const returned = (['player', 'banker', 'tie'] as BacSide[]).reduce((a, s) => a + (this.bets[s] ? bacReturn(s, this.bets[s], winner) : 0), 0);
     this.dealing = false;
     const net = this.finishRound(returned, { winner, wagered });
+    if (!this.practice && winner === 'tie' && this.bets.tie > 0) store.inc('bac_ties');
     if (!this.practice && net > 0) {
       store.inc('baccarat_won', net);
       if (store.counter('baccarat_won') >= SANDWICH_GOAL && !store.flag('sandwich_unlocked')) {

@@ -3,6 +3,8 @@ import { bus } from '../core/events';
 import { txt, drawPanel } from '../ui/widgets';
 import { PAL } from '../gfx/palette';
 import { sfx, type SfxName } from '../audio/sfx';
+import { IS_DEV } from '../config';
+import { store } from '../core/store';
 
 interface ToastMsg {
   text: string;
@@ -40,6 +42,21 @@ export class UIScene extends Phaser.Scene {
       bus.on('toast', (m: ToastMsg | string) => this.enqueue(typeof m === 'string' ? { text: m } : m)),
     );
     this.events.once('shutdown', () => this.offs.forEach((f) => f()));
+    if (IS_DEV) {
+      this.input.keyboard?.on('keydown-F9', () => {
+        if (!store.active || this.scene.isActive('Debug')) return;
+        const top = this.game.scene.getScenes(true).filter((s) => !['UI', 'Debug', 'Dialog'].includes(s.scene.key)).pop();
+        if (!top) return;
+        top.scene.pause();
+        this.scene.launch('Debug', { from: top.scene.key });
+      });
+    }
+    // avisos de juego responsable
+    this.offs.push(
+      bus.on('reminder', (min: number) =>
+        this.enqueue({ text: `Llevas ${min} minutos jugando. ¿Un descanso? (Ajustes > Aviso de tiempo)`, color: PAL.cyan }),
+      ),
+    );
   }
 
   update(time: number): void {

@@ -1346,7 +1346,7 @@
     },
     {
      "s": "narrator",
-     "t": "Te ha visto. Tendrás que intentarlo otra vez, con más disimulo."
+     "t": "Te ha visto. Habla con Lukeng para intentarlo otra vez, con más disimulo."
     }
    ],
    "repeat": true
@@ -1807,6 +1807,29 @@
      }
     },
     {
+     "t": "¿Y esa turista tan rara?",
+     "goto": "lukeng_follow",
+     "when": {
+      "chapterMin": 3,
+      "mode": "story",
+      "quest": "follow",
+      "questState": "none"
+     }
+    },
+    {
+     "t": "Vuelvo a seguir a la turista.",
+     "actions": [
+      {
+       "do": "event",
+       "name": "follow_start"
+      }
+     ],
+     "when": {
+      "quest": "follow",
+      "questState": "active"
+     }
+    },
+    {
      "t": "Juguemos (cara o cruz / carta)",
      "actions": [
       {
@@ -1822,6 +1845,48 @@
     },
     {
      "t": "Nada, me voy."
+    }
+   ],
+   "repeat": true
+  },
+  "lukeng_follow": {
+   "lines": [
+    {
+     "s": "lukeng",
+     "t": "¿La de la camisa de flores? Desde aquí arriba se ve todo: lleva una placa en el bolso."
+    },
+    {
+     "s": "lukeng",
+     "t": "Cada rato se escapa hacia la escalera del sótano. Síguela... pero ni muy cerca ni muy lejos. Y cuando se gire, que no te vea."
+    }
+   ],
+   "actions": [
+    {
+     "do": "quest",
+     "id": "follow",
+     "state": "active"
+    },
+    {
+     "do": "event",
+     "name": "follow_start"
+    }
+   ],
+   "important": true
+  },
+  "cruz_follow_lost": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "La has perdido de vista entre la gente del bar. Habla con Lukeng para intentarlo otra vez."
+    }
+   ],
+   "repeat": true
+  },
+  "follow_start_info": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Sigue a la turista. Mantén la distancia (ni muy cerca ni muy lejos) y quédate quieto cuando se gire."
     }
    ],
    "repeat": true

@@ -10,6 +10,7 @@ import { PAL, COL } from '../../gfx/palette';
 import { sfx } from '../../audio/sfx';
 import { playMusic } from '../../audio/music';
 import { rng } from '../../core/rng';
+import { tournamentResult } from '../../story/progression';
 
 export type HoldemMode = 'cash' | 'tournament';
 
@@ -394,10 +395,16 @@ export class HoldemScene extends CasinoScene {
       sfx('lose');
       this.setMsg('Te has quedado sin fichas...', PAL.red, 107);
     }
-    store.requestSave('tournament');
+    const ending = tournamentResult(store.d, this.stage, won);
+    void store.flushSave();
+    bus.emit('tournament', { stage: this.stage, won, ending });
     this.time.delayedCall(2600, () => {
-      bus.emit('tournament', { stage: this.stage, won });
-      this.scene.start('Lobby', { room: 'vip' });
+      if (!ending) {
+        this.launchDialog({
+          id: 'tournament_semis_won',
+          onEnd: () => this.scene.restart({ mode: 'tournament', stage: 2, room: 'vip' }),
+        });
+      } else this.scene.start('Ending', { ending });
     });
   }
 

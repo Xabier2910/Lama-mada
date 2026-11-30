@@ -40,7 +40,7 @@ export class Npc {
   private waitUntil = 0;
   private stuckSince = 0;
   private lastPos = { x: 0, y: 0 };
-  private home: { x: number; y: number };
+  home: { x: number; y: number };
   private phase: 'idle' | 'toDoor' | 'crouchOut' | 'away' | 'crouchIn' | 'back' = 'idle';
   private phaseUntil = 0;
   private nextShout = 0;
@@ -114,7 +114,7 @@ export class Npc {
     this.scene.tweens.add({ targets: t, y: t.y - 10, alpha: 0, duration: 1400, onComplete: () => t.destroy() });
   }
 
-  private walkTo(tx: number, ty: number, speed: number): boolean {
+  walkTo(tx: number, ty: number, speed: number): boolean {
     const dx = tx - this.sprite.x;
     const dy = ty - this.sprite.y;
     const dist = Math.hypot(dx, dy);
@@ -131,7 +131,7 @@ export class Npc {
     return false;
   }
 
-  private stop(): void {
+  stop(): void {
     this.sprite.setVelocity(0, 0);
     this.face(this.facing === 'up' ? 'up' : this.facing);
     this.idleAnim();
@@ -240,6 +240,13 @@ export class Npc {
         }
         break;
     }
+  }
+
+  /** Vuelve a su sitio de inicio. */
+  resetHome(): void {
+    this.sprite.setPosition(this.home.x, this.home.y);
+    this.sprite.setVelocity(0, 0);
+    this.face(this.spot.facing ?? 'down');
   }
 
   destroy(): void {

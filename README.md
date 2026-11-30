@@ -78,6 +78,20 @@ En las mesas: blackjack (P pedir, S plantarse, D doblar, V dividir), Hold'em (F 
 - **Tutoriales**: la primera vez en cada juego Daniel lo explica y ofrece una ronda de práctica con fichas de mentira.
 - **Modo libre**: todas las salas abiertas, sin historia, con recarga diaria gratuita en la caja.
 
+## Peleas
+
+- Beat 'em up de los 80 en vista lateral. Nadie muere: con 0 de vida, K.O. con estrellitas; los rivales se levantan
+  mareados o Iván se los lleva a rastras. Golpes con "POW!" y "BAM!", sin sangre.
+- Controles: joystick a la izquierda y botones grandes PUÑO, PATADA, AGARRE, ESQUIVA y ESPECIAL (teclado: WASD/flechas,
+  J puño, K patada, L agarre, Espacio esquivar, I especial). Combos: Puño-Puño-Puño (Combo Neón), Puño-Puño-Patada,
+  Patada-Puño-Patada, Patada-Patada y Puño-Agarre. Barra de vida y de especial.
+- Scooby viene a cobrar si no pagas a Beto a tiempo: pelea, paga o ríndete. Si pierdes, se lleva un objeto o cierra una sala.
+- Broncas en el bar con tramposos y borrachos (más de noche). Los amigos ayudan: Lukeng (brazos larguísimos), Oier
+  (barrigazo), Daniel (lanza objetos) e Ibonardo (golpes rápidos y flojos).
+- Entrenamiento con el saco de arena en la terraza (puerta de abajo a la izquierda en la entrada).
+- Si te dejan K.O., despiertas en la entrada con un 10 % menos de fichas y una hora más tarde.
+- Datos en `src/combat/data/` (golpes, combos y luchadores).
+
 ## Horario y días
 
 - Reloj siempre visible (`LUN · DÍA 3 · 21:45`). Cada día va de 7:00 a 4:00; 1 minuto de juego = 1 segundo real
@@ -114,6 +128,7 @@ Todo el contenido editable está en `src/story/`:
 | `achievements.json` | Logros |
 | `../data/cosmetics.json` | Catálogo de cosméticos por capas (creador de personaje y futura Boutique) |
 | `../data/movement.json` | Velocidades de andar, correr y de los NPCs |
+| `../combat/data/*.json` | Golpes, combos, rivales y amigos de las peleas |
 | `../data/beto.json` | Préstamos de Beto: interés diario, plazo, cantidades y embargos |
 
 Los textos de la interfaz están en `src/i18n/` (español por defecto e inglés). Los textos de historia admiten

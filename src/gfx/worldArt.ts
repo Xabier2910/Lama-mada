@@ -520,6 +520,18 @@ export function generateWorldArt(scene: Phaser.Scene): void {
         if ((bayer4[y & 3][x & 3] + 0.5) / 16 < Math.min(1, v * 1.3)) rect(ctx, x, y, 1, 1, '#000000');
       }
   });
+  // Saco de arena de la terraza (entrenamiento)
+  makeTexture(scene, 'obj-dummy', 16, 26, (ctx) => {
+    rect(ctx, 2, 0, 12, 2, 'grey2');
+    rect(ctx, 7, 2, 2, 3, 'grey1');
+    rect(ctx, 3, 5, 10, 16, 'brown');
+    rect(ctx, 4, 6, 8, 14, 'orange');
+    rect(ctx, 3, 10, 10, 1, 'darkBrown');
+    rect(ctx, 3, 15, 10, 1, 'darkBrown');
+    rect(ctx, 5, 7, 2, 2, 'cream');
+    rect(ctx, 1, 0, 2, 26, 'grey2');
+    rect(ctx, 0, 24, 6, 2, 'grey3');
+  });
   // Sombra bajo los personajes
   makeTexture(scene, 'shadow', 12, 4, (ctx) => {
     rect(ctx, 2, 0, 8, 4, 'black');

@@ -20,7 +20,7 @@ export const GAME_IDS = [
 export const MINIGAME_IDS = ['lukeng', 'oier', 'arcade', 'ibonardo'] as const;
 export type GameId = (typeof GAME_IDS)[number];
 
-export const ROOM_IDS = ['entrance', 'slots', 'tables', 'bar', 'basement', 'vip'] as const;
+export const ROOM_IDS = ['entrance', 'slots', 'tables', 'bar', 'basement', 'vip', 'terrace'] as const;
 export type RoomId = (typeof ROOM_IDS)[number];
 
 /** Denominaciones de fichas. 1000 y 5000 son "placas" que se desbloquean en la caja. */

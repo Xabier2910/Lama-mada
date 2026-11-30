@@ -75,7 +75,7 @@ export const ROOMS: Record<RoomId, RoomDef> = {
       '#........====........#',
       '#p.......====.......p#',
       '#........====........#',
-      '##########XX##########',
+      '###D######XX##########',
     ],
     objects: [
       { id: 'cashier', tex: '', x: 2, y: 1, w: 2, h: 1, interact: { type: 'cashier' } },
@@ -88,6 +88,7 @@ export const ROOMS: Record<RoomId, RoomDef> = {
     doors: [
       { id: 'to-slots', x: 10, y: 1, to: 'slots', toDoor: 'to-entrance' },
       { id: 'to-vip', x: 16, y: 1, to: 'vip', toDoor: 'to-entrance', lock: 'vip' },
+      { id: 'to-terrace', x: 3, y: 11, to: 'terrace', toDoor: 'to-entrance' },
     ],
     spawn: { x: 10, y: 9 },
   },
@@ -231,6 +232,29 @@ export const ROOMS: Record<RoomId, RoomDef> = {
     ],
     doors: [{ id: 'to-entrance', x: 10, y: 9, to: 'entrance', toDoor: 'to-vip' }],
     spawn: { x: 10, y: 7 },
+  },
+  terrace: {
+    id: 'terrace',
+    name: { es: 'Terraza', en: 'Terrace' },
+    floor: T.concrete,
+    music: 'lobby',
+    map: [
+      '################',
+      '##W#W#WDW#W#WN##',
+      '#..............#',
+      '#p............p#',
+      '#..............#',
+      '#..............#',
+      '#..............#',
+      '#p............p#',
+      '################',
+    ],
+    objects: [
+      { id: 'dummy', tex: 'obj-dummy', x: 4, y: 4, w: 1, h: 1, interact: { type: 'inspect', id: 'dummy' } },
+      { id: 'bench', tex: 'obj-sofa', x: 11, y: 6, w: 2, h: 1 },
+    ],
+    doors: [{ id: 'to-entrance', x: 7, y: 1, to: 'entrance', toDoor: 'to-terrace' }],
+    spawn: { x: 7, y: 3 },
   },
 };
 

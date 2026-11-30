@@ -1,0 +1,11 @@
+{
+  "_info": "Combos: secuencia de botones (punch, kick, grab) pulsados seguidos, cada uno a menos de 'window' ms del anterior. El último golpe de la secuencia hace 'mult' veces su daño y, si 'knockdown', tira al suelo. Se usa el combo más largo que encaje.",
+  "window": 650,
+  "combos": [
+    { "id": "neon", "name": "Combo Neón", "seq": ["punch", "punch", "punch"], "mult": 1.8, "knockdown": true },
+    { "id": "gancho", "name": "Gancho del Paseo", "seq": ["punch", "punch", "kick"], "mult": 2.0, "knockdown": true },
+    { "id": "tornado", "name": "Patada Tornado", "seq": ["kick", "punch", "kick"], "mult": 2.2, "knockdown": true },
+    { "id": "doble", "name": "Doble Patada", "seq": ["kick", "kick"], "mult": 1.4 },
+    { "id": "suplex", "name": "Suplex del Bingo", "seq": ["punch", "grab"], "mult": 1.5, "knockdown": true }
+  ]
+}

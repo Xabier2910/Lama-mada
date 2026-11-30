@@ -120,6 +120,14 @@
   "scooby": {
    "name": "Scooby",
    "portrait": "scooby"
+  },
+  "cheater": {
+   "name": "Tramposo",
+   "portrait": "patron5"
+  },
+  "drunk": {
+   "name": "Borracho",
+   "portrait": "patron2"
   }
  },
  "npcs": {
@@ -5297,6 +5305,334 @@
     {
      "s": "scooby",
      "t": "*se toca el auricular y asiente*"
+    }
+   ],
+   "repeat": true
+  },
+  "beto_visit_fight": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Por la puerta asoma un traje blanco enorme y, detrás, Scooby, su guardaespaldas."
+    },
+    {
+     "s": "beto",
+     "t": "¡Amigo! Me debes {debt} y el plazo ya pasó. Jo, jo, jo. Scooby, convence al amigo. Con cariño."
+    },
+    {
+     "s": "scooby",
+     "t": "*se quita las gafas de sol, las dobla y se las guarda en el bolsillo*"
+    }
+   ],
+   "repeat": true
+  },
+  "beto_visit_short": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "Con eso no llega, socio. Jo, jo, jo. Scooby..."
+    },
+    {
+     "s": "scooby",
+     "t": "*se cruje los nudillos*"
+    }
+   ],
+   "repeat": true
+  },
+  "fight_scooby_won": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Scooby se levanta despacio, se sacude el traje y se vuelve a poner las gafas de sol."
+    },
+    {
+     "s": "beto",
+     "t": "¡Jo, jo, jo! Hacía años que nadie tumbaba a Scooby. Me caes bien, socio. Hoy no cobro… pero mañana volvemos."
+    },
+    {
+     "s": "scooby",
+     "t": "*asiente con mucha dignidad*"
+    }
+   ],
+   "repeat": true
+  },
+  "fight_lost_seize": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Mientras veías estrellitas, Scooby se ha llevado {item}. Beto te lo devolverá cuando pagues."
+    }
+   ]
+  },
+  "fight_lost_block": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Mientras veías estrellitas, Scooby se ha plantado delante de {room}. No se moverá hasta que pagues a Beto."
+    }
+   ]
+  },
+  "fight_lost_wake": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Te despiertas en la entrada con un chichón del tamaño de una ficha de 500. Ha pasado una hora."
+    },
+    {
+     "s": "doorman",
+     "t": "Te he traído a rastras. Otra vez. Yo no he visto nada, ¿eh?"
+    },
+    {
+     "s": "narrator",
+     "t": "Te faltan {lost} fichas."
+    }
+   ],
+   "repeat": true
+  },
+  "bar_trouble_cheater": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Un tipo con traje blanco y demasiadas cartas en las mangas se te planta delante."
+    },
+    {
+     "s": "cheater",
+     "t": "¡Tú! Me has visto la carta que llevaba en el calcetín. Eso es de mala educación. Ahora me debes algo."
+    }
+   ],
+   "choices": [
+    {
+     "t": "¡A pelear!",
+     "actions": [
+      {
+       "do": "event",
+       "name": "fight_bar"
+      }
+     ]
+    },
+    {
+     "t": "Pagarle 200 fichas para que se calme",
+     "cost": 200,
+     "actions": [
+      {
+       "do": "chips",
+       "amount": -200
+      },
+      {
+       "do": "event",
+       "name": "bar_calm"
+      }
+     ]
+    },
+    {
+     "t": "Llamar a Josebo",
+     "actions": [
+      {
+       "do": "event",
+       "name": "bar_josebo"
+      }
+     ]
+    }
+   ],
+   "repeat": true
+  },
+  "bar_trouble_drunk": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Un señor tambaleante con la camisa abierta te apunta con un dedo que no se está quieto."
+    },
+    {
+     "s": "drunk",
+     "t": "Tú… tú me has quitado el taburete. Y la suerte. Y el taburete. ¡Fuera!"
+    }
+   ],
+   "choices": [
+    {
+     "t": "¡A pelear!",
+     "actions": [
+      {
+       "do": "event",
+       "name": "fight_bar"
+      }
+     ]
+    },
+    {
+     "t": "Pagarle 200 fichas para que se calme",
+     "cost": 200,
+     "actions": [
+      {
+       "do": "chips",
+       "amount": -200
+      },
+      {
+       "do": "event",
+       "name": "bar_calm"
+      }
+     ]
+    },
+    {
+     "t": "Llamar a Josebo",
+     "actions": [
+      {
+       "do": "event",
+       "name": "bar_josebo"
+      }
+     ]
+    }
+   ],
+   "repeat": true
+  },
+  "bar_calm": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Se guarda las fichas, te da una palmada en la espalda y se va silbando."
+    }
+   ],
+   "repeat": true
+  },
+  "bar_josebo_ok": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "Tú. Fuera de mi bar."
+    },
+    {
+     "s": "narrator",
+     "t": "Se va sin rechistar. Josebo sigue secando el mismo vaso."
+    }
+   ],
+   "repeat": true
+  },
+  "bar_josebo_no": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "*sigue secando un vaso* Arréglatelo tú. Yo estoy de descanso."
+    },
+    {
+     "s": "narrator",
+     "t": "Josebo no está de descanso."
+    }
+   ],
+   "repeat": true
+  },
+  "bar_fight_won": {
+   "lines": [
+    {
+     "s": "barman",
+     "t": "*sin levantar la vista del vaso* Buen gancho."
+    },
+    {
+     "s": "narrator",
+     "t": "Con las prisas, se le han caído {reward} fichas. Ahora son tuyas."
+    }
+   ],
+   "repeat": true
+  },
+  "dummy_inspect": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "Un saco de arena viejo con una cara dibujada. Alguien le ha escrito «TXOMIN» encima y luego lo ha tachado, por si acaso."
+    }
+   ],
+   "choices": [
+    {
+     "t": "Entrenar solo",
+     "actions": [
+      {
+       "do": "event",
+       "name": "train_solo"
+      }
+     ]
+    },
+    {
+     "t": "Entrenar con Lukeng",
+     "actions": [
+      {
+       "do": "event",
+       "name": "train_lukeng"
+      }
+     ]
+    },
+    {
+     "t": "Entrenar con Oier",
+     "actions": [
+      {
+       "do": "event",
+       "name": "train_oier"
+      }
+     ]
+    },
+    {
+     "t": "Entrenar con Daniel",
+     "actions": [
+      {
+       "do": "event",
+       "name": "train_daniel"
+      }
+     ]
+    },
+    {
+     "t": "Entrenar con Ibonardo",
+     "actions": [
+      {
+       "do": "event",
+       "name": "train_ibonardo"
+      }
+     ]
+    },
+    {
+     "t": "Ahora no."
+    }
+   ],
+   "repeat": true
+  },
+  "fight_friend_joins": {
+   "lines": [
+    {
+     "s": "narrator",
+     "t": "¡{friend} aparece corriendo y se pone a tu lado!"
+    }
+   ],
+   "repeat": true
+  },
+  "beto_visit_choose": {
+   "lines": [
+    {
+     "s": "beto",
+     "t": "¿Qué hacemos, socio? Yo tengo toda la noche. Scooby también."
+    }
+   ],
+   "choices": [
+    {
+     "t": "¡Pelear con Scooby!",
+     "actions": [
+      {
+       "do": "event",
+       "name": "fight_scooby"
+      }
+     ]
+    },
+    {
+     "t": "Pagarle todo lo que pueda",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beto_pay"
+      }
+     ]
+    },
+    {
+     "t": "Rendirme: que se lleve algo",
+     "actions": [
+      {
+       "do": "event",
+       "name": "beto_surrender"
+      }
+     ]
     }
    ],
    "repeat": true

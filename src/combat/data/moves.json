@@ -1,0 +1,8 @@
+{
+  "_info": "Golpes básicos. damage: daño base; range: alcance en px (por delante del luchador); cooldown: ms hasta poder volver a golpear; meter: lo que llena la barra de especial al acertar; knockback: px de retroceso; knockdown: tira al suelo; fx: onomatopeya del impacto. 'grab' agarra y lanza (throwDamage). 'dodge' da invulnerabilidad 'iframes' ms. 'special' cuesta 'cost' de barra y golpea a todos en 'radius'.",
+  "punch": { "name": "Puñetazo", "damage": 6, "range": 22, "cooldown": 260, "meter": 8, "knockback": 4, "fx": ["POW!", "PAF!", "TOMA!"] },
+  "kick": { "name": "Patada", "damage": 9, "range": 27, "cooldown": 420, "meter": 10, "knockback": 8, "fx": ["BAM!", "ZAS!", "PLAF!"] },
+  "grab": { "name": "Agarre", "damage": 0, "throwDamage": 14, "range": 16, "cooldown": 700, "meter": 14, "knockback": 30, "knockdown": true, "fx": ["CATAPLUM!", "BOOM!"] },
+  "dodge": { "name": "Esquivar", "damage": 0, "range": 0, "cooldown": 550, "iframes": 380, "distance": 26, "meter": 0, "knockback": 0, "fx": [] },
+  "special": { "name": "Especial", "damage": 20, "range": 0, "radius": 44, "cost": 100, "cooldown": 900, "meter": 0, "knockback": 34, "knockdown": true, "fx": ["KA-BOOM!", "NEÓN!"] }
+}

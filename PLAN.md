@@ -85,6 +85,15 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 - Botón "?" / tecla H en cada mesa: ventana de ayuda (Cómo jugar, Apuestas con dibujo, Pagos, Consejos de Daniel).
 - Pistas contextuales opcionales (Ajustes) y tutoriales re-visitables desde el diario.
 
+## Peleas (v0.9)
+
+- src/combat/: logic.ts (daño, K.O., especial, combos, IA; sin Phaser), outcomes.ts (consecuencias), fights.ts
+  (FightConfig genérica: rivales, aliados, escenario, entrenamiento) y FightScene.ts (vista lateral, botones táctiles).
+  Pensado para reutilizarse en el DLC "Calle Abajo" y en el modo Tycoon: quien abre la pelea decide qué pasa al acabar.
+- Datos: src/combat/data/moves.json, combos.json y fighters.json.
+- Peleas: Scooby al cobrar (src/scenes/LobbyScene.ts > betoVisit), broncas en el bar (src/scenes/lobby/Brawls.ts) y
+  entrenamiento en la terraza (sala nueva `terrace`).
+
 ## Aspecto de Gilliguayo y Yamu, y Scooby (v0.8)
 
 - Gilliguayo: melena por debajo de los hombros y bigote enorme (sprite y retrato); el bigote se mueve al hablar

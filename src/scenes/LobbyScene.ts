@@ -34,6 +34,7 @@ import type { DialogData } from './DialogScene';
 import { DayCycle, trackFor } from './lobby/DayCycle';
 import { currentSpot, roomOpen, roomHoursMsg } from '../world/schedule';
 import { dayEnded } from '../core/clock';
+import { Brawls } from './lobby/Brawls';
 
 interface Inter {
   x: number;
@@ -85,13 +86,17 @@ export class LobbyScene extends Phaser.Scene {
   private lastVisitCheck = 0;
   private rebuildAfterDialog = false;
   private day!: DayCycle;
+  brawls!: Brawls;
 
   constructor() {
     super('Lobby');
   }
 
-  create(data: { room?: RoomId; door?: string; wake?: string; lost?: number; passout?: boolean } = {}): void {
+  create(data: { room?: RoomId; door?: string; wake?: string; lost?: number; passout?: boolean; fight?: boolean } = {}): void {
     const d = store.d;
+    // vuelta de una pelea: consecuencias (si te han dejado K.O., despiertas en la entrada)
+    const fight = Brawls.prepare(!!data.fight);
+    if (fight.room) data = { room: fight.room };
     this.npcs = [];
     this.inters = [];
     this.busy = false;
@@ -112,6 +117,8 @@ export class LobbyScene extends Phaser.Scene {
     this.buildHud();
     if (this.room.dark) this.buildDarkness();
     this.day = new DayCycle(this);
+    this.brawls = new Brawls(this);
+    this.offs.push(bus.on('clock', () => this.brawls.tick()));
 
     const W = this.room.map[0].length * TILE;
     const H = this.room.map.length * TILE;
@@ -158,6 +165,7 @@ export class LobbyScene extends Phaser.Scene {
       this.time.delayedCall(400, () => this.playCutscene(id, () => this.maybeStartTutorial()));
     } else this.time.delayedCall(450, () => this.maybeStartTutorial());
     // días: al despertar, o desmayo pendiente (4:00 en una mesa o al recargar)
+    this.brawls.report(fight);
     if (data.wake) this.day.wake(data.wake, data.lost ?? 0);
     else if (data.passout || dayEnded()) this.time.delayedCall(600, () => this.day.passOut());
   }
@@ -851,6 +859,7 @@ export class LobbyScene extends Phaser.Scene {
     }
     for (const ev of out.events) {
       bus.emit('story:event', ev, this);
+      if (this.brawls.handleEvent(ev, out)) continue;
       switch (ev) {
         case 'oier_cheer':
           this.npc('oier')?.cheer('¡¡EL LEGENDARIOOO!!');
@@ -916,33 +925,51 @@ export class LobbyScene extends Phaser.Scene {
     sfx('door');
     walk(scooby, 'scooby', tx + (tx < this.player.x ? -16 : 16), ty - 4, 900);
     walk(beto, 'beto', tx, ty, 0, () => {
-      const unlocked = ['slots', 'tables', 'basement'].filter((r) => r === 'slots' || isUnlocked(r as never, d));
-      const v = doVisit(d, this.room.id, unlocked);
-      const ITEM: Record<string, string> = {
-        has_ibo_glasses: 'las gafas de flipado',
-        has_console: 'la Game Pocket de Daniel',
-        has_sandwich: 'el bocadillo legendario',
-        has_jacket: 'la chaqueta de Lukeng',
-        has_cigars: 'la caja de puros del 82',
-        has_letter: 'tu carta sin remite',
-      };
-      const ROOM: Record<string, string> = { slots: 'el salón de tragaperras', tables: 'las mesas', basement: 'el sótano' };
-      const tk = { debt: fmtChips(betoDebt(d)), item: v.kind === 'seize' ? ITEM[v.item] ?? v.item : '', room: v.kind === 'block' ? ROOM[v.room] : '' };
-      const id = v.kind === 'seize' ? 'beto_visit_seize' : v.kind === 'block' ? 'beto_visit_block' : 'beto_visit_warn';
-      store.requestSave('beto-visit');
       beto.play('beto-special');
-      this.openDialog({ lines: tpl(id, tk) }, () => {
+      const leave = (after?: () => void) => {
         this.busy = true;
         walk(beto, 'beto', sx, sy, 0, () => beto.destroy());
         walk(scooby, 'scooby', sx, sy, 200, () => {
           scooby.destroy();
           this.busy = false;
-          if (v.kind === 'block') {
-            store.d.pos = { x: Math.round(this.player.x), y: Math.round(this.player.y) };
-            this.scene.restart({ room: this.room.id });
-          }
+          after?.();
         });
-      });
+      };
+      // Scooby viene a cobrar: pelear, pagar o rendirse
+      this.openDialog({ lines: tpl('beto_visit_fight', { debt: fmtChips(betoDebt(d)) }) }, () =>
+        this.openDialog({ id: 'beto_visit_choose' }, (out) => {
+          if (out.events.includes('fight_scooby')) return this.brawls.scoobyFight();
+          if (out.events.includes('beto_surrender')) {
+            // te rindes: se lleva un objeto o te cierra una sala
+            const unlocked = ['slots', 'tables', 'basement'].filter((r) => r === 'slots' || isUnlocked(r as never, d));
+            const v = doVisit(d, this.room.id, unlocked);
+            const ITEM: Record<string, string> = {
+              has_ibo_glasses: 'las gafas de flipado',
+              has_console: 'la Game Pocket de Daniel',
+              has_sandwich: 'el bocadillo legendario',
+              has_jacket: 'la chaqueta de Lukeng',
+              has_cigars: 'la caja de puros del 82',
+              has_letter: 'tu carta sin remite',
+            };
+            const ROOM: Record<string, string> = { slots: 'el salón de tragaperras', tables: 'las mesas', basement: 'el sótano' };
+            const tk = { debt: fmtChips(betoDebt(d)), item: v.kind === 'seize' ? ITEM[v.item] ?? v.item : '', room: v.kind === 'block' ? ROOM[v.room] : '' };
+            const id = v.kind === 'seize' ? 'beto_visit_seize' : v.kind === 'block' ? 'beto_visit_block' : 'beto_visit_warn';
+            store.requestSave('beto-visit');
+            this.openDialog({ lines: tpl(id, tk).slice(1) }, () =>
+              leave(() => {
+                if (v.kind === 'block') {
+                  store.d.pos = { x: Math.round(this.player.x), y: Math.round(this.player.y) };
+                  this.scene.restart({ room: this.room.id });
+                }
+              }),
+            );
+            return;
+          }
+          // ha pagado: si lo ha saldado todo se van; si no, Scooby
+          if (betoDebt(d) === 0) return leave();
+          this.openDialog({ id: 'beto_visit_short' }, () => this.brawls.scoobyFight());
+        }),
+      );
     });
   }
 

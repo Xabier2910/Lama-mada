@@ -3,7 +3,7 @@ import { audio, noteFreq } from './engine';
 export type SfxName =
   | 'blip' | 'select' | 'back' | 'error' | 'coin' | 'chip' | 'card' | 'shuffle' | 'tick' | 'reelStop'
   | 'win' | 'bigwin' | 'jackpot' | 'lose' | 'door' | 'step' | 'save' | 'dice' | 'ball' | 'type'
-  | 'pickup' | 'unlock' | 'achievement' | 'alarm';
+  | 'pickup' | 'unlock' | 'achievement' | 'alarm' | 'punch' | 'kick' | 'whoosh' | 'ko' | 'clonk';
 
 let lastType = 0;
 
@@ -64,6 +64,28 @@ export function sfx(name: SfxName): void {
     case 'lose':
       audio.tone(d, 'triangle', N('E4'), t, 0.15, 0.2);
       audio.tone(d, 'triangle', N('C4'), t + 0.15, 0.3, 0.2, N('A3'));
+      break;
+    case 'punch':
+      audio.noise(d, t, 0.07, 0.25, 900);
+      audio.tone(d, 'square', 140, t, 0.08, 0.18, 60);
+      break;
+    case 'kick':
+      audio.noise(d, t, 0.12, 0.3, 600);
+      audio.tone(d, 'triangle', 110, t, 0.14, 0.3, 40);
+      break;
+    case 'whoosh':
+      audio.noise(d, t, 0.12, 0.08, 3000);
+      break;
+    case 'ko':
+      // fanfarria arcade de K.O.
+      ['G5', 'E5', 'C5'].forEach((n, i) => audio.tone(d, 'square', N(n), t + i * 0.09, 0.12, 0.12));
+      ['C5', 'C5', 'G5', 'C6'].forEach((n, i) => audio.tone(d, 'square', N(n), t + 0.4 + i * 0.12, 0.14, 0.12));
+      audio.noise(d, t, 0.3, 0.25, 500);
+      break;
+    case 'clonk':
+      audio.tone(d, 'square', 220, t, 0.06, 0.25, 90);
+      audio.tone(d, 'triangle', 330, t + 0.05, 0.12, 0.2, 140);
+      audio.noise(d, t, 0.05, 0.2, 2500);
       break;
     case 'door':
       audio.noise(d, t, 0.25, 0.2, 400);

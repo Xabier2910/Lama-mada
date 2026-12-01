@@ -1,3 +1,5 @@
+import { hdPortrait } from '../../ui/hdOverlay';
+import { PORTRAIT_SCALE } from '../../gfx/portraitHD';
 import Phaser from 'phaser';
 import { CasinoScene } from '../GameScene';
 import { HoldemHand, newSeat, type Action, type Seat } from './engine';
@@ -32,11 +34,11 @@ const IBONARDO: BotDef = { id: 'ibonardo', name: 'IBONARDO', p: 'allin' };
 const POS4 = [
   { x: 160, y: 136 },
   { x: 34, y: 78 },
-  { x: 160, y: 30 },
+  { x: 160, y: 34 },
   { x: 286, y: 78 },
 ];
 const POS2 = [POS4[0], POS4[2]];
-const POS5 = [POS4[0], POS4[1], { x: 104, y: 30 }, { x: 216, y: 30 }, POS4[3]];
+const POS5 = [POS4[0], POS4[1], { x: 104, y: 34 }, { x: 216, y: 34 }, POS4[3]];
 
 const LINES: Record<string, Record<string, string[]>> = {
   lukeng: { win: ['TRANQUILO...', 'LO CALCULE, PRINGAOS'], fold: ['PASO, PEQUE'], raise: ['SUBO. DESDE ARRIBA'] },
@@ -129,15 +131,16 @@ export class HoldemScene extends CasinoScene {
     this.maybeTutorial();
     if (!tour) {
       if (this.buyIn < this.bb * 10) {
-        this.setMsg('Necesitas al menos 500 fichas para sentarte.', PAL.red, 101);
+        this.setMsg('Necesitas al menos 500 fichas para sentarte.', PAL.red, 109);
         this.time.delayedCall(1800, () => this.leave());
         return;
       }
       this.wager(this.buyIn);
       this.seats[0].stack = this.buyIn;
-      this.setMsg(`Te sientas con ${this.buyIn} fichas.`, PAL.gold, 101);
-    } else if (this.stage === 1) this.setMsg('Gana a Lukeng, Oier, Daniel e Ibonardo.', PAL.gold, 101);
-    else this.setMsg('Mano a mano contra Txomin.', PAL.pink, 101);
+      this.tweenChips();
+      this.setMsg(`Te sientas con ${this.buyIn} fichas.`, PAL.gold, 109);
+    } else if (this.stage === 1) this.setMsg('Gana a Lukeng, Oier, Daniel e Ibonardo.', PAL.gold, 109);
+    else this.setMsg('Mano a mano contra Txomin.', PAL.pink, 109);
     this.time.delayedCall(1200, () => this.startHand());
   }
 
@@ -216,7 +219,7 @@ export class HoldemScene extends CasinoScene {
       // los bots arruinados recompran
       this.seats.forEach((s, i) => i > 0 && s.stack <= 0 && (s.stack = 5000));
       if (this.seats[0].stack <= 0) {
-        this.setMsg('Te has quedado sin fichas en la mesa.', PAL.red, 101);
+        this.setMsg('Te has quedado sin fichas en la mesa.', PAL.red, 109);
         this.time.delayedCall(1500, () => this.cashOutAndLeave());
         return;
       }
@@ -240,7 +243,7 @@ export class HoldemScene extends CasinoScene {
     this.boardLayer.removeAll(true);
     this.inRound = true;
     sfx('shuffle');
-    this.setMsg('', PAL.white, 101);
+    this.setMsg('', PAL.white, 109);
     this.render();
     this.time.delayedCall(500, () => this.step());
   }
@@ -254,7 +257,7 @@ export class HoldemScene extends CasinoScene {
     if (i === 0) {
       this.waiting = true;
       this.showButtons(true);
-      this.setMsg('Tu turno.', PAL.white, 101);
+      this.setMsg('Tu turno.', PAL.white, 109);
       return;
     }
     this.waiting = false;
@@ -323,7 +326,7 @@ export class HoldemScene extends CasinoScene {
       const bot = this.bots[i];
       const dim = s.folded || s.stack + s.total <= 0;
       if (bot) {
-        const img = this.add.image(p.x, p.y - 4, `portrait-${bot.id}`).setAlpha(dim ? 0.4 : 1);
+        const img = hdPortrait(this.add.image(p.x, p.y - 4, `portrait-${bot.id}`).setAlpha(dim ? 0.4 : 1).setScale(PORTRAIT_SCALE));
         this.layer.add(img);
         if (h && h.toAct === i) this.layer.add(this.add.rectangle(p.x, p.y - 4, 34, 34).setStrokeStyle(1, COL.gold));
       }
@@ -344,8 +347,10 @@ export class HoldemScene extends CasinoScene {
       }
       // apuesta en la calle
       if (s.bet > 0) {
-        const bx = p.x + (160 - p.x) * 0.45;
-        const by = i === 0 ? p.y - 24 : p.y + (82 - p.y) * 0.5;
+        // el asiento de arriba pone la apuesta a su izquierda (si no, pisa sus fichas y las cartas)
+        const top = i !== 0 && p.y < 50;
+        const bx = top ? p.x - 40 : p.x + (160 - p.x) * 0.45;
+        const by = i === 0 ? p.y - 24 : top ? p.y + 12 : p.y + (82 - p.y) * 0.5;
         this.layer.add(this.add.image(bx, by, 'chip-100').setScale(0.6));
         this.layer.add(mini(this, bx + 6, by - 2, String(s.bet), 'gold'));
       }
@@ -355,7 +360,7 @@ export class HoldemScene extends CasinoScene {
         this.layer.add(mini(this, dx - 1, p.y + 4, 'D', 'dark'));
       }
     });
-    if (h) this.layer.add(txt(this, 160, 90, `BOTE ${h.pot}`, { origin: [0.5, 0], color: PAL.gold }));
+    if (h) this.layer.add(txt(this, 160, 98, `BOTE ${h.pot}`, { origin: [0.5, 0], color: PAL.gold }));
   }
 
   private bubble(i: number, text: string): void {
@@ -389,9 +394,15 @@ export class HoldemScene extends CasinoScene {
     }
     if (cur) lines.push(cur);
     const p = this.pos(i);
-    const t = mini(this, p.x, p.y - 34, lines.join('\n'), variant).setOrigin(0.5, 1).setDepth(720);
-    t.setX(Phaser.Math.Clamp(p.x, t.width / 2 + 3, 317 - t.width / 2));
-    const bg = this.add.rectangle(t.x, t.y + 1, t.width + 6, t.height + 4, COL.night0, 0.85).setOrigin(0.5, 1).setDepth(719);
+    // los de arriba hablan a un lado (encima se saldría de la pantalla)
+    const top = p.y < 50;
+    const t = mini(this, top ? p.x + 46 : p.x, top ? p.y - 8 : p.y - 34, lines.join('\n'), variant).setOrigin(top ? 0 : 0.5, top ? 0 : 1).setDepth(720);
+    if (!top) t.setX(Phaser.Math.Clamp(p.x, t.width / 2 + 3, 317 - t.width / 2));
+    else if (t.x + t.width > 317) t.setX(Math.max(3, p.x - 46 - t.width));
+    const bg = this.add
+      .rectangle(t.x + (top ? t.width / 2 : 0), t.y + (top ? t.height + 2 : 1), t.width + 6, t.height + 4, COL.night0, 0.85)
+      .setOrigin(0.5, 1)
+      .setDepth(719);
     this.tweens.add({ targets: [t, bg], alpha: 0, delay: 2200, duration: 400, onComplete: () => (t.destroy(), bg.destroy()) });
   }
 
@@ -409,17 +420,24 @@ export class HoldemScene extends CasinoScene {
     if (BANTER.replies[l.x.id]) this.time.delayedCall(2300, () => this.talk(l.i, reply(l.x.id), 'cyan'));
   }
 
+  /** Arriba se ven tus fichas totales: las de fuera más las que tienes en la mesa. */
+  protected shownChips(): number {
+    const me = this.mode === 'cash' && this.buyIn > 0 ? this.seats?.[0] : undefined;
+    return store.chips + (me ? me.stack + (this.hand ? me.total : 0) : 0);
+  }
+
   private handOver(): void {
     const h = this.hand!;
     const showdown = h.awards.some((a) => a.hand);
     this.render(showdown);
     this.inRound = this.mode === 'tournament';
     const parts = h.awards.map((a) => `${this.seats[a.seat].name} +${a.amount}${a.hand ? ` (${a.hand.name})` : ''}`);
-    this.setMsg(parts.join(' · ').slice(0, 44), PAL.gold, 101);
+    this.setMsg(parts.join(' · ').slice(0, 44), PAL.gold, 109);
     const heroWon = h.awards.some((a) => a.seat === 0);
     if (heroWon) sfx('win');
     h.awards.forEach((a) => a.seat !== 0 && this.say(a.seat, 'win'));
     this.banterAfterHand();
+    this.time.delayedCall(50, () => this.tweenChips());
     if (!this.practice && heroWon && showdown) store.inc('holdem_pots');
     // eliminaciones
     this.seats.forEach((s, i) => {
@@ -448,7 +466,7 @@ export class HoldemScene extends CasinoScene {
       store.inc(this.stage === 1 ? 'tournament_stage1' : 'tournament_won_count');
     } else {
       sfx('lose');
-      this.setMsg('Te has quedado sin fichas...', PAL.red, 101);
+      this.setMsg('Te has quedado sin fichas...', PAL.red, 109);
     }
     const ending = tournamentResult(store.d, this.stage, won);
     void store.flushSave();
@@ -481,7 +499,7 @@ export class HoldemScene extends CasinoScene {
     }
     if (this.hand && this.hand.street !== 'done') {
       sfx('error');
-      this.setMsg('Termina la mano antes de levantarte.', PAL.orange, 101);
+      this.setMsg('Termina la mano antes de levantarte.', PAL.orange, 109);
       return;
     }
     this.cashOutAndLeave();

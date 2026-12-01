@@ -1,5 +1,5 @@
 {
-  "_info": "Dónde aparece cada NPC. Se usa el primer 'spot' cuyo 'when' se cumple. x/y en tiles. behavior: static | wander | doorwalk. area: [x1,y1,x2,y2] para wander. hop: va de punto en punto ('points') y se queda mirando la máquina. 'sprite' en un spot sustituye al sprite por defecto. 'label': nombre que aparece sobre la cabeza al tocarlo (los de relleno no tienen). Los horarios (a qué hora está cada uno y en qué sala) están en src/data/schedules.json. Lukeng y Oier, mientras el bar está cerrado (capítulos 1-2), están en el salón de tragaperras y en la entrada, para que sus minijuegos se puedan jugar desde el principio.",
+  "_info": "Dónde aparece cada NPC. Se usa el primer 'spot' cuyo 'when' se cumple. x/y en tiles. behavior: static | wander | doorwalk. area: [x1,y1,x2,y2] para wander. hop: va de punto en punto ('points') y se queda mirando la máquina. 'sprite' en un spot sustituye al sprite por defecto. 'label': nombre que aparece sobre la cabeza al tocarlo (los de relleno no tienen). Los horarios (a qué hora está cada uno y en qué sala) están en src/data/schedules.json. Lukeng y Oier, mientras el bar está cerrado (capítulos 1-2), están en el salón de tragaperras, para que sus minijuegos se puedan jugar desde el principio.",
   "npcs": [
     {
       "id": "cashier",
@@ -283,14 +283,14 @@
           "facing": "left"
         },
         {
-          "room": "entrance",
+          "room": "slots",
           "when": {
             "mode": "story",
             "chapterMax": 2
           },
-          "x": 3,
-          "y": 8,
-          "facing": "right"
+          "x": 16,
+          "y": 9,
+          "facing": "up"
         },
         {
           "room": "bar",

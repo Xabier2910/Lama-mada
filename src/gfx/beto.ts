@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
-import { makeTexture, makeSheet, rect, dot, dither, outline, disc } from './pixel';
+import { makeTexture, makeSheet, rect, dot, disc } from './pixel';
 import { PAL } from './palette';
-import { newBuf, fill, px, blob, outlineBuf, blit, ellipse, CHAR_FRAMES, type Buf } from './characters';
+import { makePortraitTexture, type Look } from './portraitHD';
+import { newBuf, fill, px, blob, outlineBuf, blit, CHAR_FRAMES, type Buf } from './characters';
 
 /**
  * Beto, el prestamista: muy gordo y muy rico. Traje de seda blanco con camisa burdeos,
@@ -127,52 +128,31 @@ function drawBeto(dir: Dir, step: number, mode: 'normal' | 'idle' | 'special'): 
   return out;
 }
 
-function drawBetoPortrait(ctx: CanvasRenderingContext2D, shine: boolean): void {
-  dither(ctx, 0, 0, 32, 32, 'redDark', 'night1', 0.35);
-  const cx = 15;
-  // traje blanco y camisa burdeos con cadenas
-  ellipse(ctx, cx, 35, 17, 9, 'white');
-  rect(ctx, cx - 4, 26, 8, 6, 'redDark');
-  rect(ctx, cx - 6, 26, 2, 6, 'grey1');
-  rect(ctx, cx + 4, 26, 2, 6, 'grey1');
-  for (let k = -5; k <= 5; k++) dot(ctx, cx + k, 27 + Math.round(Math.abs(k) / 2), 'gold');
-  for (let k = -6; k <= 6; k++) dot(ctx, cx + k, 29 + Math.round(Math.abs(k) / 2), 'gold');
-  // cara ancha con papada
-  ellipse(ctx, cx, 15, 11, 10, 'skin2');
-  ellipse(ctx, cx, 23, 8, 3, 'skin2');
-  rect(ctx, cx - 6, 24, 12, 1, 'skin3');
-  // pelo engominado con canas
-  ellipse(ctx, cx, 6, 10, 4, 'night1');
-  rect(ctx, cx - 11, 7, 2, 6, 'grey1');
-  rect(ctx, cx + 10, 7, 2, 6, 'grey1');
-  dot(ctx, cx - 3, 4, 'night3');
-  dot(ctx, cx + 3, 4, 'night3');
-  // cejas gruesas y ojos pequeños
-  rect(ctx, cx - 7, 11, 5, 2, 'night1');
-  rect(ctx, cx + 2, 11, 5, 2, 'night1');
-  rect(ctx, cx - 6, 14, 3, 1, 'night0');
-  rect(ctx, cx + 3, 14, 3, 1, 'night0');
-  // nariz y bigote
-  rect(ctx, cx - 1, 15, 2, 3, 'skin3');
-  rect(ctx, cx - 5, 19, 10, 2, 'night1');
-  // sonrisa con diente de oro que brilla
-  rect(ctx, cx - 4, 21, 8, 2, 'redDark');
-  rect(ctx, cx - 3, 21, 6, 1, 'white');
-  rect(ctx, cx + 1, 21, 2, 1, 'gold');
-  if (shine) {
-    dot(ctx, cx + 3, 20, 'white');
-    dot(ctx, cx + 4, 19, 'cream');
-  }
-  // puro con brasa y humo
-  rect(ctx, cx + 4, 22, 9, 2, 'brown');
-  rect(ctx, cx + 4, 22, 2, 2, 'goldDark');
-  dot(ctx, cx + 13, 22, 'orange');
-  dot(ctx, cx + 13, 23, 'red');
-  dot(ctx, cx + 14, 19, 'grey1');
-  dot(ctx, cx + 15, 16, 'grey2');
-  dot(ctx, cx + 14, 13, 'grey2');
-  outline(ctx, 0, 0, 32, 32, 'night0');
-}
+
+/** Beto en el retrato HD: cara ancha con papada, engominado con canas, bigote, diente de oro y puro. */
+const BETO_LOOK: Look = {
+  skin: 'skin2',
+  skinShade: 'skin3',
+  hair: 'night1',
+  hairHi: 'grey1',
+  hairStyle: 'slick',
+  shirt: 'white',
+  accent: 'redDark',
+  bg: ['redDark', 'night1'],
+  faceW: 1.38,
+  faceH: 1.05,
+  expr: 'grin',
+  browW: 2.2,
+  eyeSize: 0.8,
+  noseSize: 1.3,
+  facial: 'mustache',
+  collar: 'suit',
+  chain: 'gold',
+  goldTooth: true,
+  cigar: true,
+  doubleChin: true,
+  wide: true,
+};
 
 /** Texturas de Beto, su retrato (con brillo del diente) y el reservado del bar. */
 export function generateBetoArt(scene: Phaser.Scene): void {
@@ -193,8 +173,8 @@ export function generateBetoArt(scene: Phaser.Scene): void {
     frames.forEach(([d, s, m], i) => blit(ctx, drawBeto(d, s, m), i * BETO_W, 0));
   });
   frames.forEach((_, i) => tex.add(i, 0, i * BETO_W, 0, BETO_W, BETO_H));
-  makeTexture(scene, 'portrait-beto', 32, 32, (ctx) => drawBetoPortrait(ctx, false));
-  makeTexture(scene, 'portrait-beto-shine', 32, 32, (ctx) => drawBetoPortrait(ctx, true));
+  makePortraitTexture(scene, 'portrait-beto', BETO_LOOK);
+  makePortraitTexture(scene, 'portrait-beto-shine', { ...BETO_LOOK, shine: true });
 
   // sofá de terciopelo del reservado (48x22)
   makeTexture(scene, 'obj-velvet-sofa', 48, 22, (ctx) => {

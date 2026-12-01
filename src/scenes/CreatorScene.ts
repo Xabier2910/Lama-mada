@@ -1,3 +1,5 @@
+import { hdPortrait } from '../ui/hdOverlay';
+import { PORTRAIT_SCALE } from '../gfx/portraitHD';
 import Phaser from 'phaser';
 import { store } from '../core/store';
 import { rng } from '../core/rng';
@@ -104,7 +106,8 @@ export class CreatorScene extends Phaser.Scene {
 
     // personaje en grande
     this.sprite = this.add.sprite(56, 142, 'char-player', 0).setOrigin(0.5, 1).setScale(5);
-    this.portrait = this.add.image(84, 24, 'portrait-player').setOrigin(0).setDepth(5);
+    this.portrait = this.add.image(84, 24, 'portrait-player').setOrigin(0).setDepth(5).setScale(PORTRAIT_SCALE);
+    hdPortrait(this.portrait);
     this.add.rectangle(83, 23, 34, 34).setOrigin(0).setStrokeStyle(1, COL.cream).setDepth(5);
     this.refreshLook();
 

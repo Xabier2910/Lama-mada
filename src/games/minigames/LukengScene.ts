@@ -1,3 +1,5 @@
+import { hdPortrait } from '../../ui/hdOverlay';
+import { PORTRAIT_SCALE } from '../../gfx/portraitHD';
 import type { PixelText } from '../../gfx/pixelFont';
 import Phaser from 'phaser';
 import { CasinoScene } from '../GameScene';
@@ -39,7 +41,7 @@ export class LukengScene extends CasinoScene {
     this.busy = false;
     ensureCharAnims(this, 'lukeng');
     this.add.sprite(290, 150, 'char-lukeng', 0).setOrigin(0.5, 1).setScale(2).play('lukeng-idle');
-    this.add.image(254, 24, 'portrait-lukeng').setOrigin(0);
+    hdPortrait(this.add.image(254, 24, 'portrait-lukeng').setOrigin(0).setScale(PORTRAIT_SCALE));
     this.say = txt(this, 10, 20, 'Cara o cruz, o mayor/menor. Tú eliges, peque.', { wrap: 236, color: PAL.cyan });
     // moneda
     const g = this.add.circle(0, 0, 14, 0xffd24a).setStrokeStyle(2, 0xc8901e);

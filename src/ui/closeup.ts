@@ -1,3 +1,5 @@
+import { hdPortrait } from './hdOverlay';
+import { PORTRAIT_SCALE } from '../gfx/portraitHD';
 import Phaser from 'phaser';
 import { txt } from './widgets';
 import { PAL } from '../gfx/palette';
@@ -21,12 +23,12 @@ export function dramaticCloseUp(scene: Phaser.Scene, from: string, to: string, n
   const bot = fix(scene.add.rectangle(0, 180, 320, 26, 0x000000).setOrigin(0));
   const lines = fix(scene.add.graphics());
   lines.setDepth(D);
-  const pic = fix(scene.add.image(160, 88, from).setScale(2).setAlpha(0));
+  const pic = hdPortrait(fix(scene.add.image(160, 88, from).setScale(2 * PORTRAIT_SCALE).setAlpha(0)));
   const label = fix(txt(scene, 160, 136, name.toUpperCase(), { origin: [0.5, 0], color: PAL.white }).setAlpha(0));
   scene.tweens.add({ targets: bg, fillAlpha: 0.8, duration: 250 });
   scene.tweens.add({ targets: top, y: 0, duration: 300, ease: 'Cubic.out' });
   scene.tweens.add({ targets: bot, y: 154, duration: 300, ease: 'Cubic.out' });
-  scene.tweens.add({ targets: pic, alpha: 1, scale: 3, duration: 450, ease: 'Cubic.out' });
+  scene.tweens.add({ targets: pic, alpha: 1, scale: 3 * PORTRAIT_SCALE, duration: 450, ease: 'Cubic.out' });
   scene.tweens.add({ targets: label, alpha: 1, duration: 300, delay: 200 });
   // líneas de velocidad hacia el centro
   const draw = () => {

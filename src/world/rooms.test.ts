@@ -33,11 +33,15 @@ describe('todos los juegos en todas las salas', () => {
     for (const o of r.objects) if (o.interact?.type === 'game') set.add(o.interact.game);
     return set;
   };
-  for (const id of ['entrance', 'slots', 'tables', 'bar', 'basement', 'vip'] as const)
+  for (const id of ['slots', 'tables', 'bar', 'basement', 'vip'] as const)
     it(`${id}: tiene todos los juegos`, () => {
       const g = gamesIn(id);
       for (const game of GAMES) expect(g.has(game), `${id} sin ${game}`).toBe(true);
     });
+  it('la recepción es la recepción: solo la tragaperras del tutorial, sin mesas', () => {
+    expect(gamesIn('entrance')).toEqual(new Set(['slots']));
+    expect(ROOMS.entrance.objects.filter((o) => o.interact?.type === 'game').map((o) => o.id)).toEqual(['tutslot']);
+  });
   it('la Viuda sigue solo en el sótano', () => {
     for (const r of Object.values(ROOMS))
       expect(r.objects.some((o) => o.interact?.type === 'game' && o.interact.game === 'cursed')).toBe(r.id === 'basement');

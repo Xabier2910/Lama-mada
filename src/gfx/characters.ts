@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
-import { makeTexture, rect, dot, dither } from './pixel';
+import { makeTexture, dot } from './pixel';
 import { PAL, type PalName } from './palette';
+import { makePortraitTexture, type Look, type HairStyle } from './portraitHD';
 
 /**
  * Personajes generados por código: se dibujan en un búfer de píxeles y se les
@@ -67,8 +68,8 @@ export const CHARS: CharSpec[] = [
   // --- NPCs especiales ---
   // Lukeng: casi el doble de alto que el jugador, flaquísimo, brazos y piernas largos.
   { key: 'lukeng', h: 31, headW: 8, headH: 8, bodyW: 6, bodyH: 10, legH: 12, legW: 2, armW: 1, hair: 'short', skin: 'skin2', hairC: 'night0', hairHi: 'night3', shirt: 'night3', accent: 'lilac', pants: 'night1', shoes: 'brown' },
-  // Oier: rubio, redondo, pelo brillante, con comida en la mano.
-  { key: 'oier', h: 23, headW: 12, headH: 10, bodyW: 14, bodyH: 5, legH: 2, legW: 4, hair: 'fluffy', skin: 'skin1', hairC: 'gold', hairHi: 'cream', shirt: 'red', accent: 'white', pants: 'blue', shoes: 'white', extras: ['food'] },
+  // Oier: rubio, redondo, melena larga y rizada, con comida en la mano.
+  { key: 'oier', h: 23, headW: 12, headH: 10, bodyW: 14, bodyH: 5, legH: 2, legW: 4, hair: 'long', skin: 'skin1', hairC: 'gold', hairHi: 'cream', shirt: 'red', accent: 'white', pants: 'blue', shoes: 'white', extras: ['food', 'longhair'] },
   // Daniel: bajito y gordo, gafas de culo de botella, camiseta friki y mochila.
   // Ibonardo: más bajito que Daniel, flaquísimo, orejas enormes, chupa grande con agujeros, cadena y gorra hacia atrás.
   { key: 'ibonardo', h: 13, headW: 8, headH: 7, bodyW: 6, bodyH: 3, legH: 2, legW: 2, armW: 1, hair: 'capback', hat: 'red', skin: 'skin1', hairC: 'brown', shirt: 'darkBrown', accent: 'gold', pants: 'blue', shoes: 'white', extras: ['ears', 'shades', 'chain', 'holes', 'baggy'] },
@@ -550,286 +551,81 @@ export function ellipse(ctx: CanvasRenderingContext2D, cx: number, cy: number, r
     for (let x = -rx; x <= rx; x++) if ((x * x) / (rx * rx) + (y * y) / (ry * ry) <= 1.05) dot(ctx, cx + x, cy + y, c);
 }
 
-/** Variante "hablando" del retrato (bigote que se mueve). */
-let TALK = false;
+/** Rasgos de cada personaje para su retrato HD (expresión, pelo, ropa...). */
+const LOOKS: Record<string, Partial<Look>> = {
+  oldman: { expr: 'smile', faceW: 1.05, iris: 'grey2' },
+  crupier: { expr: 'smile', collar: 'vest', iris: 'felt' },
+  barman: { expr: 'serious', collar: 'vest', faceW: 1.05 },
+  detective: { expr: 'smirk', hairStyle: 'long', collar: 'shirt' },
+  txomin: { expr: 'smirk', facial: 'pencil', collar: 'suit', iris: 'grey2' },
+  lefty: { expr: 'smirk', collar: 'suit', iris: 'felt' },
+  cashier: { expr: 'smile', collar: 'shirt', iris: 'blue' },
+  doorman: { expr: 'serious', collar: 'suit', faceW: 1.1, wide: true },
+  croupier2: { expr: 'normal', collar: 'vest' },
+  patron0: { expr: 'smirk', collar: 'shirt' },
+  patron1: { expr: 'smile', collar: 'vneck', iris: 'blue' },
+  patron2: { expr: 'open', collar: 'shirt', faceW: 1.15 },
+  patron3: { expr: 'smile' },
+  patron4: { expr: 'smirk', collar: 'vneck', chain: 'gold', earring: true },
+  patron5: { expr: 'smirk', collar: 'suit' },
+  patron6: { expr: 'grin', hairStyle: 'curls' },
+  patron7: { expr: 'normal', collar: 'suit' },
+  lukeng: { expr: 'smirk', faceW: 0.86, faceH: 1.15, collar: 'tee', iris: 'night1' },
+  oier: { expr: 'grin', hairStyle: 'longcurly', faceW: 1.25, faceH: 1.02, blush: true, collar: 'tee', iris: 'blue', wide: true },
+  ibonardo: { expr: 'smirk', faceW: 0.88, collar: 'jacket' },
+  ibonardo_ok: { expr: 'grin', faceW: 0.88, collar: 'tee', iris: 'felt' },
+  scooby: { expr: 'serious', faceW: 1.15, collar: 'suit', wide: true, accent: 'night0' },
+  daniel: { expr: 'smile', faceW: 1.18, faceH: 0.98, collar: 'tee' },
+  daniel_arm: { expr: 'open', faceW: 1.18, faceH: 0.98, collar: 'tee' },
+  gilliguayo: { expr: 'smile', collar: 'jacket', iris: 'felt' },
+  gilliguayo_serio: { expr: 'serious', collar: 'jacket', iris: 'felt', browAngry: true },
+  yamu: { expr: 'calm', collar: 'vneck', chain: 'gold', earring: true, accent: 'skin2' },
+};
 
-function drawPortrait(ctx: CanvasRenderingContext2D, s: CharSpec, ox: number): void {
-  const shape = PORTRAIT_SHAPES[s.key] ?? { bg: ['night2', 'purple'] as [PalName, PalName], faceW: 15, faceH: 17 };
-  dither(ctx, ox, 0, 32, 32, shape.bg[0], shape.bg[1], 0.25);
+const SKIN_SHADE: Record<string, string> = { cream: 'skin1', skin1: 'skin2', skin2: 'skin3', skin3: 'brown', brown: 'darkBrown' };
+
+/** Traduce la ficha del sprite a los rasgos del retrato HD. */
+export function lookFor(s: CharSpec): Look {
   const ex = s.extras ?? [];
-  const cx = ox + 16;
-  const rx = Math.floor(shape.faceW / 2);
-  const ry = Math.floor(shape.faceH / 2);
-  const cy = s.key === 'lukeng' ? 13 : 15;
-  // hombros
-  ellipse(ctx, cx, 34, s.key === 'lukeng' ? 9 : s.key === 'oier' ? 16 : 14, 8, s.shirt);
-  rect(ctx, cx - 2, 26, 4, 4, s.skin);
-  if (ex.includes('vest')) {
-    rect(ctx, cx - 6, 28, 3, 4, 'night0');
-    rect(ctx, cx + 3, 28, 3, 4, 'night0');
-  }
-  if (ex.includes('bowtie')) {
-    rect(ctx, cx - 3, 28, 2, 2, s.accent === 'white' ? 'red' : s.accent);
-    rect(ctx, cx + 1, 28, 2, 2, s.accent === 'white' ? 'red' : s.accent);
-    dot(ctx, cx, 28, 'night0');
-  } else if (ex.includes('tie')) {
-    rect(ctx, cx - 1, 28, 2, 4, s.accent);
-  } else rect(ctx, cx - 2, 29, 4, 3, s.accent);
-  if (ex.includes('backpack')) {
-    rect(ctx, cx - 11, 26, 2, 6, 'orange');
-    rect(ctx, cx + 9, 26, 2, 6, 'orange');
-  }
-  if (s.key === 'daniel') {
-    // invasor en la camiseta
-    rect(ctx, cx - 2, 29, 4, 1, 'feltLight');
-    dot(ctx, cx - 3, 30, 'feltLight');
-    dot(ctx, cx + 2, 30, 'feltLight');
-  }
-  // orejas enormes del retrato (detrás de la cara)
-  if (ex.includes('ears')) {
-    const up = ex.includes('earsUp') ? -3 : 0;
-    ellipse(ctx, cx - rx - 4, 13 + up, 4, 6, s.skin);
-    ellipse(ctx, cx + rx + 4, 13 + up, 4, 6, s.skin);
-    ellipse(ctx, cx - rx - 4, 13 + up, 2, 4, 'skin2');
-    ellipse(ctx, cx + rx + 4, 13 + up, 2, 4, 'skin2');
-  }
-  if (ex.includes('chain')) {
-    for (let k = -5; k <= 5; k++) dot(ctx, cx + k, 28 + Math.round(Math.abs(k) / 3), 'gold');
-    rect(ctx, cx - 1, 30, 3, 2, 'gold');
-  }
-  if (ex.includes('holes')) {
-    dot(ctx, cx - 9, 30, 'night0');
-    dot(ctx, cx + 8, 29, 'skin1');
-  }
-  // pelo de fondo (largo; con 'longhair', melena que cae por encima de los hombros)
-  if (s.hair === 'long') {
-    const long = ex.includes('longhair');
-    if (long) {
-      // melena por debajo de los hombros: dos cortinas a los lados de la cara
-      const hl = s.hairHi ?? s.hairC;
-      ellipse(ctx, cx, cy - 2, rx + 4, ry, s.hairC);
-      rect(ctx, cx - rx - 5, cy - 3, 6, 34 - cy, s.hairC);
-      rect(ctx, cx + rx - 1, cy - 3, 6, 34 - cy, s.hairC);
-      for (let y = cy; y < 31; y += 3) {
-        dot(ctx, cx - rx - 3, y, hl);
-        dot(ctx, cx + rx + 2, y + 1, hl);
-      }
-    } else {
-      ellipse(ctx, cx, cy + 2, rx + 3, ry + 3, s.hairC);
-      rect(ctx, cx - rx - 3, cy, rx * 2 + 6, 14, s.hairC);
-    }
-  }
-  // cara
-  ellipse(ctx, cx, cy, rx, ry, s.skin);
-  // sombra lateral
-  for (let y = -ry + 3; y < ry - 1; y++) dot(ctx, cx + rx - 1, cy + y, s.skin === 'skin1' ? 'skin2' : 'skin3');
-  // orejas
-  rect(ctx, cx - rx - 1, cy, 2, 3, s.skin);
-  rect(ctx, cx + rx, cy, 2, 3, s.skin);
-  // pelo
-  const hi = s.hairHi ?? s.hairC;
-  switch (s.hair) {
-    case 'bald':
-      rect(ctx, cx - rx - 1, cy - 3, 3, 5, s.hairC);
-      rect(ctx, cx + rx - 1, cy - 3, 3, 5, s.hairC);
-      rect(ctx, cx - 3, cy - ry + 2, 3, 1, 'white');
-      break;
-    case 'fluffy':
-      for (let k = -rx - 2; k <= rx + 2; k += 3) ellipse(ctx, cx + k, cy - ry + 1, 3, 3, s.hairC);
-      ellipse(ctx, cx, cy - ry, rx, 3, s.hairC);
-      for (const [x, y] of [[-5, -ry - 1], [-4, -ry - 1], [3, -ry], [6, -ry + 1], [-8, -ry + 2], [0, -ry - 2]]) dot(ctx, cx + x, cy + y, hi);
-      rect(ctx, cx - 6, cy - ry - 2, 3, 1, 'white');
-      break;
-    case 'capback': {
-      const hc = s.hat ?? 'red';
-      ellipse(ctx, cx, cy - ry + 2, rx + 1, 4, hc);
-      rect(ctx, cx - rx, cy - ry + 3, rx * 2, 2, hc);
-      rect(ctx, cx - 2, cy - ry - 1, 4, 1, 'white');
-      break;
-    }
-    case 'hat':
-    case 'cap': {
-      const hc = s.hat ?? 'night0';
-      rect(ctx, cx - rx, cy - ry - 4, rx * 2, 7, hc);
-      rect(ctx, cx - rx - 4, cy - ry + 2, rx * 2 + 8, 2, hc);
-      rect(ctx, cx - rx, cy - ry, rx * 2, 1, s.hair === 'hat' ? 'pink' : 'gold');
-      break;
-    }
-    case 'bun':
-      ellipse(ctx, cx, cy - ry + 2, rx + 1, 4, s.hairC);
-      ellipse(ctx, cx, cy - ry - 3, 4, 3, s.hairC);
-      dot(ctx, cx - 2, cy - ry - 4, hi);
-      break;
-    case 'quiff':
-      // tupé alto, peinado hacia atrás y con brillo
-      ellipse(ctx, cx, cy - ry + 2, rx + 1, 4, s.hairC);
-      ellipse(ctx, cx + 1, cy - ry - 1, rx, 4, s.hairC);
-      ellipse(ctx, cx + 3, cy - ry - 3, rx - 3, 2, s.hairC);
-      for (const [x, y] of [[-3, -ry - 2], [-1, -ry - 3], [1, -ry - 4], [4, -ry - 4]]) dot(ctx, cx + x, cy + y, hi);
-      rect(ctx, cx - rx - 1, cy - ry + 2, 2, 5, s.hairC);
-      rect(ctx, cx + rx, cy - ry + 2, 2, 5, s.hairC);
-      break;
-    case 'slick':
-      ellipse(ctx, cx, cy - ry + 2, rx + 1, 4, s.hairC);
-      for (let k = -rx + 1; k < rx; k += 3) dot(ctx, cx + k, cy - ry + 1, hi);
-      break;
-    default:
-      ellipse(ctx, cx, cy - ry + 2, rx + 1, 4, s.hairC);
-      rect(ctx, cx - rx - 1, cy - ry + 2, 3, 5, s.hairC);
-      if (s.hair === 'mop') rect(ctx, cx - 4, cy - ry + 4, 6, 2, s.hairC);
-      dot(ctx, cx - 3, cy - ry, hi);
-      dot(ctx, cx + 2, cy - ry + 1, hi);
-  }
-  // ojos
-  const ey = cy + 1;
-  const e1 = cx - Math.max(3, Math.floor(rx / 2));
-  const e2 = cx + Math.max(2, Math.floor(rx / 2) - 1);
-  if (ex.includes('glasses')) {
-    for (const gx of [e1 - 2, e2 - 2]) {
-      ellipse(ctx, gx + 2, ey, 3, 3, 'grey1');
-      ellipse(ctx, gx + 2, ey, 2, 2, 'cyan');
-      dot(ctx, gx + 2, ey, 'night0');
-      rect(ctx, gx + 1, ey - 2, 2, 1, 'white');
-    }
-    rect(ctx, e1 + 1, ey - 1, e2 - e1 - 1, 1, 'grey1');
-  } else if (ex.includes('shades')) {
-    rect(ctx, e1 - 2, ey - 1, e2 - e1 + 5, 3, 'night0');
-    dot(ctx, e1 - 1, ey - 1, 'pink');
-  } else if (ex.includes('shadesGold')) {
-    // gafas de marca: montura dorada y cristales degradados
-    rect(ctx, e1 - 2, ey - 2, e2 - e1 + 6, 1, 'gold');
-    rect(ctx, e1 - 2, ey - 1, 5, 3, 'purple');
-    rect(ctx, e2 - 1, ey - 1, 5, 3, 'purple');
-    rect(ctx, e1 - 2, ey + 1, 5, 1, 'pinkDark');
-    rect(ctx, e2 - 1, ey + 1, 5, 1, 'pinkDark');
-    dot(ctx, e1 - 1, ey - 1, 'pinkLight');
-    dot(ctx, e2, ey - 1, 'pinkLight');
-    dot(ctx, e1 + 3, ey - 1, 'gold');
-  } else if (s.key === 'yamu') {
-    // ojos entornados: siempre tranquilo
-    rect(ctx, e1, ey, 2, 2, 'white');
-    rect(ctx, e2, ey, 2, 2, 'white');
-    rect(ctx, e1 + 1, ey + 1, 1, 1, 'night0');
-    rect(ctx, e2 + 1, ey + 1, 1, 1, 'night0');
-    rect(ctx, e1 - 1, ey - 1, 4, 1, s.skin === 'skin1' ? 'skin2' : 'skin3');
-    rect(ctx, e2 - 1, ey - 1, 4, 1, s.skin === 'skin1' ? 'skin2' : 'skin3');
-  } else if (s.key === 'gilliguayo_serio') {
-    // cejas fruncidas y mirada fija
-    rect(ctx, e1, ey - 1, 2, 3, 'white');
-    rect(ctx, e2, ey - 1, 2, 3, 'white');
-    rect(ctx, e1 + 1, ey, 1, 2, 'night0');
-    rect(ctx, e2, ey, 1, 2, 'night0');
-    rect(ctx, e1 - 1, ey - 3, 2, 1, s.hairC);
-    rect(ctx, e1 + 1, ey - 2, 2, 1, s.hairC);
-    rect(ctx, e2 - 1, ey - 2, 2, 1, s.hairC);
-    rect(ctx, e2 + 1, ey - 3, 2, 1, s.hairC);
-  } else {
-    rect(ctx, e1, ey - 1, 2, 3, 'white');
-    rect(ctx, e2, ey - 1, 2, 3, 'white');
-    rect(ctx, e1 + 1, ey, 1, 2, 'night0');
-    rect(ctx, e2 + 1, ey, 1, 2, 'night0');
-    rect(ctx, e1, ey - 3, 3, 1, s.hair === 'bald' ? 'grey1' : s.hairC);
-    rect(ctx, e2, ey - 3, 3, 1, s.hair === 'bald' ? 'grey1' : s.hairC);
-  }
-  // nariz y boca
-  dot(ctx, cx, ey + 3, s.skin === 'skin1' ? 'skin2' : 'skin3');
-  if (s.key === 'oier') {
-    rect(ctx, cx - 3, ey + 5, 6, 2, 'redDark');
-    rect(ctx, cx - 2, ey + 5, 4, 1, 'white');
-    dot(ctx, cx - rx + 2, ey + 3, 'pinkLight');
-    dot(ctx, cx + rx - 2, ey + 3, 'pinkLight');
-  } else if (s.key === 'ibonardo') {
-    // sonrisa de chulito, de medio lado
-    rect(ctx, cx - 1, ey + 5, 4, 1, 'redDark');
-    dot(ctx, cx + 3, ey + 4, 'redDark');
-  } else if (s.key === 'ibonardo_ok') {
-    rect(ctx, cx - 3, ey + 4, 6, 2, 'redDark');
-    rect(ctx, cx - 2, ey + 4, 4, 1, 'white');
-  } else if (s.key === 'gilliguayo') {
-    // sonrisa de charlatán (debajo del bigote); hablando, la boca se abre
-    if (TALK) rect(ctx, cx - 2, ey + 6, 4, 3, 'redDark');
-    else rect(ctx, cx - 2, ey + 8, 4, 1, 'redDark');
-  } else if (s.key === 'gilliguayo_serio') {
-    rect(ctx, cx - 2, ey + 8, 4, 1, 'night0');
-  } else if (s.key === 'yamu') {
-    // media sonrisa tranquila
-    rect(ctx, cx - 2, ey + 5, 4, 1, 'skin3');
-    dot(ctx, cx + 2, ey + 4, 'skin3');
-  } else if (s.key === 'lukeng') {
-    rect(ctx, cx - 1, ey + 6, 3, 1, 'skin3');
-    dot(ctx, cx + 2, ey + 5, 'skin3');
-  } else {
-    rect(ctx, cx - 2, ey + 5, 4, 1, s.key === 'txomin' ? 'redDark' : 'skin3');
-  }
-  if (ex.includes('beard')) {
-    ellipse(ctx, cx, cy + ry - 2, rx - 1, 4, s.hairC);
-    rect(ctx, cx - 2, ey + 4, 4, 1, 'night0');
-  }
-  if (ex.includes('mustache')) {
-    const hl = s.hairC;
-    const mc = 'night0';
-    if (ex.includes('mustacheFlat')) {
-      // serio: bigote quieto y recto
-      rect(ctx, cx - 9, ey + 4, 18, 3, mc);
-      for (const k of [-7, -3, 1, 5]) dot(ctx, cx + k, ey + 4, hl);
-    } else {
-      // bigotazo poblado con las puntas caídas; al hablar sube y baja
-      const m = ey + 4 - (TALK ? 1 : 0);
-      ellipse(ctx, cx - 4, m, 5, 2, mc);
-      ellipse(ctx, cx + 4, m, 5, 2, mc);
-      rect(ctx, cx - 10, m + 1, 3, 4, mc);
-      rect(ctx, cx + 7, m + 1, 3, 4, mc);
-      dot(ctx, cx - 10, m + 5, mc);
-      dot(ctx, cx + 9, m + 5, mc);
-      for (const k of [-7, -4, -1, 2, 5]) dot(ctx, cx + k, m - 1, hl);
-    }
-  }
-  if (ex.includes('earpiece')) {
-    // auricular y cable rizado hasta el cuello
-    dot(ctx, cx + rx + 1, cy + 1, 'white');
-    for (let y = cy + 2; y < 30; y++) dot(ctx, cx + rx + 1 + ((y >> 1) % 2), y, 'grey1');
-  }
-  if (ex.includes('earring')) dot(ctx, cx - rx - 1, cy + 3, 'gold');
-  if (ex.includes('stripes')) {
-    // chaqueta de diseño: solapas con franjas de neón
-    rect(ctx, cx - 8, 27, 2, 5, 'cyan');
-    rect(ctx, cx + 6, 27, 2, 5, 'pink');
-    rect(ctx, cx - 11, 29, 2, 3, 'pink');
-    rect(ctx, cx + 9, 29, 2, 3, 'cyan');
-  }
-  if (s.key === 'txomin') {
-    rect(ctx, cx - 4, ey + 4, 3, 1, s.hairC);
-    rect(ctx, cx + 1, ey + 4, 3, 1, s.hairC);
-  }
-  if (s.key === 'oier') {
-    // bocadillo
-    rect(ctx, ox + 24, 22, 7, 5, 'goldDark');
-    rect(ctx, ox + 24, 24, 7, 1, 'feltLight');
-    rect(ctx, ox + 24, 25, 7, 1, 'red');
-    rect(ctx, ox + 23, 27, 3, 4, s.skin);
-  }
-  // marco
-  rect(ctx, ox, 0, 32, 1, 'night0');
-  rect(ctx, ox, 31, 32, 1, 'night0');
-  rect(ctx, ox, 0, 1, 32, 'night0');
-  rect(ctx, ox + 31, 0, 1, 32, 'night0');
+  const shape = PORTRAIT_SHAPES[s.key];
+  const hairStyle: HairStyle =
+    s.hair === 'cap' || s.hair === 'capback' || s.hair === 'hat' ? 'short' : s.hair === 'long' && ex.includes('longhair') ? 'long' : (s.hair as HairStyle);
+  const headwear: Look['headwear'] =
+    s.hair === 'cap' ? { kind: 'cap', color: s.hat ?? 'night0', band: 'gold' } : s.hair === 'capback' ? { kind: 'capback', color: s.hat ?? 'red' } : s.hair === 'hat' ? { kind: 'hat', color: s.hat ?? 'cream', band: 'pink' } : undefined;
+  const look: Look = {
+    skin: s.skin,
+    skinShade: SKIN_SHADE[s.skin] ?? 'skin3',
+    hair: s.hairC,
+    hairHi: s.hairHi ?? s.hairC,
+    hairStyle,
+    shirt: s.shirt,
+    accent: s.accent,
+    bg: (shape?.bg ?? ['night2', 'purple']) as [string, string],
+    headwear,
+    glasses: ex.includes('glasses') ? 'bottle' : ex.includes('shadesGold') ? 'shadesGold' : ex.includes('shades') ? 'shades' : undefined,
+    facial: ex.includes('mustacheFlat') ? 'mustacheFlat' : ex.includes('mustache') ? 'mustacheBig' : ex.includes('beard') ? 'beard' : undefined,
+    collar: ex.includes('vest') ? 'vest' : ex.includes('tie') ? 'suit' : ex.includes('bowtie') ? 'shirt' : 'tee',
+    tie: ex.includes('tie') ? 'tie' : ex.includes('bowtie') ? 'bowtie' : undefined,
+    chain: ex.includes('chain') ? 'gold' : undefined,
+    stripes: ex.includes('stripes'),
+    earpiece: ex.includes('earpiece'),
+    earring: ex.includes('earring'),
+    backpack: ex.includes('backpack'),
+    holes: ex.includes('holes'),
+    food: ex.includes('food'),
+    ears: ex.includes('ears') ? 2 : 1,
+    earsUp: ex.includes('earsUp'),
+  };
+  return { ...look, ...LOOKS[s.key] };
 }
 
 export function generatePortraits(scene: Phaser.Scene): void {
   for (const s of CHARS) {
-    makeTexture(scene, `portrait-${s.key}`, 32, 32, (ctx) => drawPortrait(ctx, s, 0));
-    if (s.extras?.includes('mustache') && !s.extras.includes('mustacheFlat')) {
-      TALK = true;
-      makeTexture(scene, `portrait-${s.key}-talk`, 32, 32, (ctx) => drawPortrait(ctx, s, 0));
-      TALK = false;
-    }
+    const look = lookFor(s);
+    makePortraitTexture(scene, `portrait-${s.key}`, look);
+    // Gilliguayo: retrato "hablando" (el bigote se mueve)
+    if (s.extras?.includes('mustache') && !s.extras.includes('mustacheFlat')) makePortraitTexture(scene, `portrait-${s.key}-talk`, { ...look, talk: true });
   }
   // "Txomin" en sombra (antes de revelarse)
-  makeTexture(scene, 'portrait-shadow', 32, 32, (ctx) => {
-    dither(ctx, 0, 0, 32, 32, 'night0', 'night1', 0.4);
-    ellipse(ctx, 16, 15, 7, 8, 'black');
-    ellipse(ctx, 16, 34, 13, 8, 'black');
-    rect(ctx, 12, 15, 2, 1, 'red');
-    rect(ctx, 18, 15, 2, 1, 'red');
-  });
+  makePortraitTexture(scene, 'portrait-shadow', { ...lookFor(CHARS[0]), shadow: true, bg: ['night0', 'night1'] });
 }

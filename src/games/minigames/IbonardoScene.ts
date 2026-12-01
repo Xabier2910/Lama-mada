@@ -1,3 +1,5 @@
+import { hdPortrait } from '../../ui/hdOverlay';
+import { PORTRAIT_SCALE } from '../../gfx/portraitHD';
 import type { PixelText } from '../../gfx/pixelFont';
 import Phaser from 'phaser';
 import { CasinoScene } from '../GameScene';
@@ -52,7 +54,7 @@ export class IbonardoScene extends CasinoScene {
     const who = this.rescued ? 'ibonardo_ok' : 'ibonardo';
     ensureCharAnims(this, who);
     this.ibo = this.add.sprite(276, 128, `char-${who}`, 0).setOrigin(0.5, 1).setScale(3).play(`${who}-idle`);
-    this.add.image(250, 20, `portrait-${who}`).setOrigin(0);
+    hdPortrait(this.add.image(250, 20, `portrait-${who}`).setOrigin(0).setScale(PORTRAIT_SCALE));
     this.say = txt(this, 10, 20, this.rescued ? 'Solo por diversión, ¿eh? Apuestas pequeñitas.' : 'Tú y yo, socio. Carta más alta. ¡Hoy la reviento!', {
       wrap: 232,
       color: PAL.gold,

@@ -1,3 +1,5 @@
+import { hdPortrait } from '../ui/hdOverlay';
+import { PORTRAIT_SCALE } from '../gfx/portraitHD';
 import { mainCollected } from '../story/collectibleCount';
 import Phaser from 'phaser';
 import { store } from '../core/store';
@@ -57,7 +59,7 @@ export class EndingScene extends Phaser.Scene {
     const c = this.add.container(0, 190);
     lines.forEach(([s, col], i) => c.add(txt(this, 160, i * 13, s, { origin: [0.5, 0], color: col })));
     ['oldman', 'crupier', 'barman', 'detective', 'txomin', 'lukeng', 'oier', 'daniel'].forEach((p, i) =>
-      c.add(this.add.image(28 + i * 38, lines.length * 13 + 20, `portrait-${p}`)),
+      c.add(hdPortrait(this.add.image(28 + i * 38, lines.length * 13 + 20, `portrait-${p}`).setScale(PORTRAIT_SCALE))),
     );
     const h = lines.length * 13 + 60;
     this.tweens.add({

@@ -1,3 +1,5 @@
+import { hdPortrait } from '../ui/hdOverlay';
+import { PORTRAIT_SCALE } from '../gfx/portraitHD';
 import Phaser from 'phaser';
 import { store } from '../core/store';
 import { formatChips } from '../core/state';
@@ -31,7 +33,7 @@ export class CashierScene extends Phaser.Scene {
     const d = store.d;
     this.add.image(0, 0, 'bg-felt-blue').setOrigin(0);
     panel(this, 4, 4, 312, 172, 'gold');
-    this.add.image(10, 9, 'portrait-cashier').setOrigin(0);
+    hdPortrait(this.add.image(10, 9, 'portrait-cashier').setOrigin(0).setScale(PORTRAIT_SCALE));
     txt(this, 48, 10, 'CAJA DE LAMA MADA', { color: PAL.gold });
     txt(this, 48, 22, 'Fichas ficticias: aquí no entra dinero real.', { color: PAL.cyan, wrap: 260 });
 

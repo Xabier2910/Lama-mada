@@ -1,3 +1,5 @@
+import { hdPortrait } from '../ui/hdOverlay';
+import { PORTRAIT_SCALE } from '../gfx/portraitHD';
 import Phaser from 'phaser';
 import { txt, mini, Btn, Menu, drawPanel, blocker } from '../ui/widgets';
 import { PAL, COL } from '../gfx/palette';
@@ -148,7 +150,7 @@ export class HelpScene extends Phaser.Scene {
           {
             h: 36,
             draw: (y) => [
-              this.add.image(14, y, 'portrait-daniel').setOrigin(0),
+              hdPortrait(this.add.image(14, y, 'portrait-daniel').setOrigin(0).setScale(PORTRAIT_SCALE)),
               txt(this, 52, y + 4, 'Consejos de Daniel', { color: PAL.cyan }),
               mini(this, 52, y + 16, 'LAS MATEMATICAS NO MIENTEN', 'gold'),
             ],

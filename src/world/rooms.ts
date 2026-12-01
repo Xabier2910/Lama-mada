@@ -66,7 +66,7 @@ export const ROOMS: Record<RoomId, RoomDef> = {
     map: [
       '######################',
       '##KK###P#NDN#P##E#####',
-      '#.....S.V............#',
+      '#....................#',
       '#p.......====.......p#',
       '#........====........#',
       '#........====........#',
@@ -83,11 +83,6 @@ export const ROOMS: Record<RoomId, RoomDef> = {
       { id: 'tutslot', tex: 'obj-slot-2', x: 7, y: 2, w: 1, h: 1, animated: true, interact: { type: 'game', game: 'slots', variant: 'tutorial' } },
       { id: 'mirror', tex: 'obj-mirror', x: 19, y: 3, w: 1, h: 1, animated: true, interact: { type: 'inspect', id: 'mirror' } },
       { id: 'cloakroom', tex: 'obj-cloakroom', x: 15, y: 3, w: 2, h: 1, interact: { type: 'inspect', id: 'cloakroom' } },
-      { id: 'mini-blackjack', tex: 'obj-mini-blackjack', x: 1, y: 4, w: 2, h: 1, interact: { type: 'game', game: 'blackjack' } },
-      { id: 'mini-roulette', tex: 'obj-mini-roulette', x: 5, y: 4, w: 2, h: 1, interact: { type: 'game', game: 'roulette' } },
-      { id: 'mini-craps', tex: 'obj-mini-craps', x: 1, y: 7, w: 2, h: 1, interact: { type: 'game', game: 'craps' } },
-      { id: 'mini-baccarat', tex: 'obj-mini-baccarat', x: 15, y: 5, w: 2, h: 1, interact: { type: 'game', game: 'baccarat' } },
-      { id: 'mini-holdem', tex: 'obj-mini-holdem', x: 15, y: 8, w: 2, h: 1, interact: { type: 'game', game: 'holdem' } },
       { id: 'exit', tex: '', x: 10, y: 11, w: 2, h: 1, interact: { type: 'inspect', id: 'exit' } },
     ],
     doors: [

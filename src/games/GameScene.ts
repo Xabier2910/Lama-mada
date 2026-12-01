@@ -1,3 +1,5 @@
+import { hdPortrait } from '../ui/hdOverlay';
+import { PORTRAIT_SCALE } from '../gfx/portraitHD';
 import { tpl } from '../story/specialEvents';
 import type { PixelText } from '../gfx/pixelFont';
 import Phaser from 'phaser';
@@ -82,8 +84,8 @@ export abstract class CasinoScene extends Phaser.Scene {
     drawPanel(g, 0, 0, 320, 15, 'dark');
     txt(this, 5, 4, title, { color: PAL.pink }).setDepth(501);
     this.add.image(184, 7, 'icon-chip').setDepth(501);
-    this.displayedChips = store.chips;
-    this.chipsText = txt(this, 192, 4, formatChips(store.chips), { color: PAL.gold }).setDepth(501);
+    this.displayedChips = this.shownChips();
+    this.chipsText = txt(this, 192, 4, formatChips(this.displayedChips), { color: PAL.gold }).setDepth(501);
     this.exitBtn = new Btn(this, 272, 1, 'SALIR', () => this.leave(), { w: 46, h: 13, size: 8 });
     this.exitBtn.setDepth(502);
     if (tutorial(this.tutorialId())?.help) {
@@ -197,7 +199,8 @@ export abstract class CasinoScene extends Phaser.Scene {
     const t = txt(this, 40, 22, step.text, { wrap: 236, color: PAL.white }).setDepth(951);
     const h = Math.max(30, t.height + 10);
     drawPanel(g, 2, 17, 280, h, 'gold');
-    const p = this.add.image(5, 18, this.practice ? 'portrait-daniel' : this.guidePortrait).setOrigin(0).setDepth(951).setScale(1);
+    const p = this.add.image(5, 18, this.practice ? 'portrait-daniel' : this.guidePortrait).setOrigin(0).setDepth(951).setScale(PORTRAIT_SCALE);
+    hdPortrait(p);
     p.setCrop(0, 0, 32, Math.min(32, h - 2));
     this.tutObjs.push(g, t, p);
     const target = this.tutTargets[step.target]?.();
@@ -227,8 +230,8 @@ export abstract class CasinoScene extends Phaser.Scene {
     this.clearTut();
     this.practice = false;
     this.practiceTag?.destroy();
-    this.chipsText.setText(formatChips(store.chips)).setColor(PAL.gold);
-    this.displayedChips = store.chips;
+    this.chipsText.setText(formatChips(this.shownChips())).setColor(PAL.gold);
+    this.displayedChips = this.shownChips();
     this.launchDialog({
       lines: [{ s: 'daniel', t: '¡Práctica terminada! Ya sabes jugar. A partir de ahora, fichas de verdad. Pulsa ? o H si necesitas ayuda.' }],
     });
@@ -273,7 +276,7 @@ export abstract class CasinoScene extends Phaser.Scene {
     g.fillStyle(0xfff3a8, 1).fillRect(x, y, w, h).fillRect(x + 6, y + h, 4, 3);
     g.lineStyle(1, 0x0b0618, 1).strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
     t.setPosition(x + 4, y + 3).setDepth(941);
-    const icon = this.add.image(x + 8, y + h + 10, 'portrait-daniel').setScale(0.5).setDepth(941);
+    const icon = this.add.image(x + 8, y + h + 10, 'portrait-daniel').setScale(0.5 * PORTRAIT_SCALE).setDepth(941);
     this.hintObjs = [g, t, icon];
     this.time.delayedCall(4500, () => {
       if (this.hintObjs[0] === g) {
@@ -328,12 +331,22 @@ export abstract class CasinoScene extends Phaser.Scene {
   }
 
   /** Animación de contador de fichas. */
-  private tweenChips(): void {
+  /** Fichas que se muestran arriba (en el Hold'em, también las que tienes en la mesa). */
+  protected shownChips(): number {
+    return store.chips;
+  }
+
+  protected tweenChips(): void {
     if (this.practice) return;
-    const target = store.chips;
+    const target = this.shownChips();
     const from = this.displayedChips;
-    if (from === target) return;
-    this.tweens.addCounter({
+    // una sola animación a la vez (si no, una antigua puede dejar el contador en un valor viejo)
+    this.chipTween?.stop();
+    if (from === target) {
+      this.chipsText.setText(formatChips(target));
+      return;
+    }
+    this.chipTween = this.tweens.addCounter({
       from,
       to: target,
       duration: Math.min(800, Math.abs(target - from) * 2 + 150),
@@ -343,6 +356,8 @@ export abstract class CasinoScene extends Phaser.Scene {
       },
     });
   }
+
+  private chipTween?: Phaser.Tweens.Tween;
 
   protected setMsg(s: string, color: string = PAL.white, y = 150): void {
     this.msgText.setText(s).setColor(color).setY(y);

@@ -1,3 +1,4 @@
+import { hdOccluder } from '../ui/hdOverlay';
 import Phaser from 'phaser';
 import { bus } from '../core/events';
 import { txt, drawPanel } from '../ui/widgets';
@@ -207,6 +208,7 @@ export class UIScene extends Phaser.Scene {
     const parts: Phaser.GameObjects.GameObject[] = [g, t];
     if (m.icon) parts.push(this.add.image(8, h / 2, m.icon).setOrigin(0, 0.5));
     const c = this.add.container(Math.round((W - w) / 2), -h - 2, parts).setDepth(90);
+    hdOccluder(c);
     this.tweens.add({
       targets: c,
       y: 4,

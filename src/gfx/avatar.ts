@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { makeTexture, dither, rect, dot } from './pixel';
 import { PAL, type PalName } from './palette';
+import { makePortraitTexture, type Look, type HairStyle } from './portraitHD';
 import { newBuf, fill, px, blob, outlineBuf, blit, ellipse, CHAR_FRAMES, type Buf } from './characters';
 import {
   cosmetic,
@@ -338,10 +339,45 @@ export function generateAvatar(scene: Phaser.Scene, a: Appearance, key = 'player
     frames.forEach(([d, st, m], i) => blit(ctx, drawAvatar(a, d, st, m), i * 16, 0));
   });
   frames.forEach((_, i) => tex.add(i, 0, i * 16, 0, 16, AVATAR_H));
-  makeTexture(scene, `portrait-${key}`, 32, 32, (ctx) => drawAvatarPortrait(ctx, a));
+  makePortraitTexture(scene, `portrait-${key}`, avatarLook(a));
 }
 
 /** Retrato 32x32 del jugador con todos los rasgos de la cara. */
+/** Rasgos del retrato HD del jugador a partir de lo elegido en el creador. */
+export function avatarLook(a: Appearance): Look {
+  const r = resolve(a);
+  const style: Record<string, HairStyle> = {
+    mullet: 'mullet', tupe: 'quiff', rizos: 'curls', cresta: 'mohawk', rapado: 'buzz', coleta: 'ponytail', melena: 'long', calvo: 'bald',
+  };
+  const collar: Record<string, Look['collar']> = { tee: 'tee', tracksuit: 'tracksuit', hawaiian: 'hawaiian', blazer: 'suit', jacket: 'jacket' };
+  const facial: Record<string, Look['facial']> = { bigote: 'mustache', barba: 'beard', perilla: 'goatee' };
+  const expr: Look['expr'][] = ['smile', 'serious', 'open', 'smirk'];
+  return {
+    skin: r.skin,
+    skinShade: r.skinShade,
+    hair: r.hair,
+    hairHi: r.hairHi,
+    hairStyle: style[r.hairStyle] ?? 'short',
+    shirt: r.top,
+    accent: r.outfit.render === 'blazer' ? 'white' : r.top,
+    bg: ['night2', 'purple'],
+    faceW: { thin: 0.88, normal: 1, strong: 1.1, fat: 1.22 }[a.build],
+    expr: expr[a.mouth] ?? 'smile',
+    eyeSize: [1, 1.25, 0.9, 1][a.eyes] ?? 1,
+    browW: [1, 2, 1.6, 0][a.brows] ?? 1,
+    browAngry: a.brows === 2,
+    noBrows: a.brows === 3,
+    noseSize: [0.85, 1.3, 0.9][a.nose] ?? 1,
+    ears: [1, 2, 0.75][a.ears] ?? 1,
+    collar: collar[r.outfit.render] ?? 'tee',
+    tie: r.outfit.render === 'blazer' ? 'tie' : undefined,
+    facial: facial[r.facial],
+    glasses: r.acc === 'shades' ? { kind: 'shades', color: r.accColor } : undefined,
+    headwear: r.acc === 'cap' ? { kind: 'cap', color: r.accColor } : undefined,
+    chain: r.acc === 'chain' ? r.accColor : undefined,
+  };
+}
+
 export function drawAvatarPortrait(ctx: CanvasRenderingContext2D, a: Appearance): void {
   const r = resolve(a);
   dither(ctx, 0, 0, 32, 32, 'night2', 'purple', 0.25);

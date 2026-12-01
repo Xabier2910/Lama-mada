@@ -1,3 +1,5 @@
+import { hdPortrait } from '../ui/hdOverlay';
+import { PORTRAIT_SCALE } from '../gfx/portraitHD';
 import type { PixelText } from '../gfx/pixelFont';
 import Phaser from 'phaser';
 import { store } from '../core/store';
@@ -67,7 +69,8 @@ export class DialogScene extends Phaser.Scene {
     drawPanel(g, 2, 124, 316, 54, 'dark');
     this.nameBg = this.add.graphics();
     this.nameText = txt(this, 12, 115, '', { color: PAL.gold });
-    this.portrait = this.add.image(8, 132, 'portrait-player').setOrigin(0);
+    this.portrait = this.add.image(8, 132, 'portrait-player').setOrigin(0).setScale(PORTRAIT_SCALE);
+    hdPortrait(this.portrait);
     this.body = txt(this, 46, 131, '', { wrap: 266, lineSpacing: 3 });
     this.measure = txt(this, -999, -999, '', { wrap: 266, lineSpacing: 3 }).setVisible(false);
     this.arrow = this.add.image(308, 172, 'icon-down').setVisible(false);

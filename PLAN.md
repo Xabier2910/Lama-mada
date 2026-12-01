@@ -85,9 +85,19 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 - Botón "?" / tecla H en cada mesa: ventana de ayuda (Cómo jugar, Apuestas con dibujo, Pagos, Consejos de Daniel).
 - Pistas contextuales opcionales (Ajustes) y tutoriales re-visitables desde el diario.
 
+## Retratos HD y recepción sin casino (v0.13)
+
+- Retratos dibujados a 128x128 con trazos suaves (src/gfx/portraitHD.ts): rasgos de cada personaje en LOOKS
+  (src/gfx/characters.ts), del jugador en avatarLook (src/gfx/avatar.ts) y Beto en BETO_LOOK. Se muestran con
+  PORTRAIT_SCALE y, para que no se pixelen (el juego se dibuja a 320x180), src/ui/hdOverlay.ts los pinta encima del
+  lienzo como <img> a resolución real (diálogos, menús, mesas, minijuegos, primer plano).
+- Oier lleva melena larga y rizada (sprite y retrato).
+- La recepción (entrada) vuelve a ser solo recepción: sin mesas ni máquinas, salvo la tragaperras del tutorial.
+- Hold'em: arriba se ven tus fichas totales (fuera + en la mesa).
+
 ## Todos los juegos desde el principio (v0.12)
 
-- Cada sala jugable (entrada, tragaperras, mesas, bar, sótano y VIP) tiene los 7 juegos: mesitas compactas de 2 casillas
+- Cada sala jugable (tragaperras, mesas, bar, sótano y VIP; la entrada no desde v0.13) tiene los 7 juegos: mesitas compactas de 2 casillas
   (obj-mini-<juego>) y máquinas S/V en el mapa, además de las mesas grandes de su sala. La terraza es solo para entrenar.
 - Hold'em: las mesitas abren mesa normal contra bots; la mesa grande de la VIP (variant 'tournament') es el torneo del capítulo 5.
 - Lukeng y Oier, con el bar cerrado (capítulos 1-2), están en el salón de tragaperras y en la entrada (con su horario).

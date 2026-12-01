@@ -1,3 +1,5 @@
+import { hdPortrait } from '../../ui/hdOverlay';
+import { PORTRAIT_SCALE } from '../../gfx/portraitHD';
 import type { PixelText } from '../../gfx/pixelFont';
 import Phaser from 'phaser';
 import { CasinoScene } from '../GameScene';
@@ -43,7 +45,7 @@ export class OierScene extends CasinoScene {
     this.rolling = false;
     ensureCharAnims(this, 'oier');
     this.oier = this.add.sprite(280, 120, 'char-oier', 0).setOrigin(0.5, 1).setScale(2).play('oier-idle');
-    this.add.image(250, 20, 'portrait-oier').setOrigin(0);
+    hdPortrait(this.add.image(250, 20, 'portrait-oier').setOrigin(0).setScale(PORTRAIT_SCALE));
     this.say = txt(this, 10, 20, '¡Cinco tiradas! ¡El que más sume gana! *ñam*', { wrap: 230, color: PAL.gold });
     this.rows = this.add.container(0, 0);
     this.dice = [this.add.image(140, 70, 'dice', 0).setScale(2), this.add.image(170, 70, 'dice', 5).setScale(2)];

@@ -11,6 +11,7 @@ import { SCENES } from './scenes';
 import { initTouch } from './ui/touch';
 import { installStoryController } from './story/controller';
 import { installClock, addMinutes } from './core/clock';
+import { installHdOverlay } from './ui/hdOverlay';
 import { parseHM } from './core/time';
 
 /**
@@ -92,6 +93,7 @@ store.installAutosave();
 initTouch();
 installStoryController();
 installClock();
+installHdOverlay(game);
 
 if (import.meta.env.DEV) {
   // Ayudas para pruebas automáticas en desarrollo.

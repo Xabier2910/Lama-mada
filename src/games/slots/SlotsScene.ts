@@ -1,3 +1,4 @@
+import { PORTRAIT_SCALE } from '../../gfx/portraitHD';
 import type { PixelText } from '../../gfx/pixelFont';
 import Phaser from 'phaser';
 import { CasinoScene } from '../GameScene';
@@ -126,7 +127,7 @@ export class SlotsScene extends CasinoScene {
       bet: () => ({ x: 293, y: 46 }),
       spin: () => ({ x: 160, y: 158 }),
     };
-    if (this.cursed) this.add.image(160, 150, 'portrait-shadow').setScale(0.5).setAlpha(0.4);
+    if (this.cursed) this.add.image(160, 150, 'portrait-shadow').setScale(0.5 * PORTRAIT_SCALE).setAlpha(0.4);
     if (this.guided) {
       // primera apuesta del tutorial inicial: apuesta mínima y el portero señala GIRAR
       this.betIdx = 0;

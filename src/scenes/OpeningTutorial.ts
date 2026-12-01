@@ -1,3 +1,5 @@
+import { hdPortrait } from '../ui/hdOverlay';
+import { PORTRAIT_SCALE } from '../gfx/portraitHD';
 import Phaser from 'phaser';
 import { store } from '../core/store';
 import { bus } from '../core/events';
@@ -115,7 +117,8 @@ export class OpeningTutorial {
     const top = 178 - h;
     t.setY(top + 5);
     drawPanel(g, 3, top, 290, h, 'gold');
-    const p = s.add.image(6, top + 2, 'portrait-doorman').setOrigin(0).setScrollFactor(0).setDepth(12001);
+    const p = s.add.image(6, top + 2, 'portrait-doorman').setOrigin(0).setScrollFactor(0).setDepth(12001).setScale(PORTRAIT_SCALE);
+    hdPortrait(p);
     this.objs.push(g, t, p);
     if (st.tap) {
       const tap = txt(s, 286, top + h - 11, OPENING.tapToContinue, { color: PAL.gold, origin: [1, 0] }).setScrollFactor(0).setDepth(12001);

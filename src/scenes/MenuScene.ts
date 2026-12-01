@@ -1,3 +1,5 @@
+import { hdPortrait } from '../ui/hdOverlay';
+import { PORTRAIT_SCALE } from '../gfx/portraitHD';
 import { EGGS, eggFound } from '../story/easterEggs';
 import { SECRET_COLLECTIBLES } from '../story/collectibleCount';
 import { mainCollected } from '../story/collectibleCount';
@@ -218,7 +220,7 @@ export class MenuScene extends Phaser.Scene {
             const extra = store.flag('ibo_rescued') ? 'RESCATADO · TE LO HA DEVUELTO TODO' : `LO QUE TE DEBE IBONARDO: ${formatChips(debt)}`;
             this.add_(mini(this, X + 38, y + 33, extra, store.flag('ibo_rescued') ? 'cyan' : 'red'));
           }
-          this.add_(this.add.image(X, y, `portrait-${id === 'ibonardo' && store.flag('ibo_rescued') ? 'ibonardo_ok' : id}`).setOrigin(0));
+          this.add_(hdPortrait(this.add.image(X, y, `portrait-${id === 'ibonardo' && store.flag('ibo_rescued') ? 'ibonardo_ok' : id}`).setOrigin(0).setScale(PORTRAIT_SCALE)));
           this.add_(txt(this, X + 38, y, name, { color: PAL.cyan }));
           this.add_(mini(this, X + 38, y + 10, where.toUpperCase(), ''));
           const f = friendship(id);

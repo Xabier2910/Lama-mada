@@ -1,5 +1,5 @@
 {
-  "_info": "Capítulos del modo historia. Cada capítulo se completa al cumplir TODOS sus requisitos (las fichas se comprueban en ese momento). type: chips | flag | counter | collectibles (kind opcional: clipping, photo, chip). 'unlocks' = sala que se abre; 'cutscene' = diálogo de dialogs.json que se reproduce; 'opener' = NPC que abre la puerta.",
+  "_info": "Capítulos del modo historia. Cada capítulo se completa al cumplir TODOS sus requisitos (las fichas se comprueban en ese momento). type: chips | flag | counter | collectibles (kind opcional: clipping, photo, chip). 'unlocks' = sala que se abre; 'cutscene' = diálogo de dialogs.json que se reproduce; 'opener' = NPC que abre la puerta. Todos los juegos están disponibles desde el capítulo 1; los requisitos de juego con \"since\": \"chapter\" solo cuentan lo conseguido durante ese capítulo.",
   "chapters": [
     {
       "id": 1,
@@ -41,13 +41,15 @@
           "type": "counter",
           "counter": "bj_wins",
           "target": 5,
-          "label": "Ganar 5 manos de blackjack"
+          "label": "Ganar 5 manos de blackjack",
+          "since": "chapter"
         },
         {
           "type": "counter",
           "counter": "roulette_straight",
           "target": 1,
-          "label": "Acertar un pleno en la ruleta"
+          "label": "Acertar un pleno en la ruleta",
+          "since": "chapter"
         }
       ],
       "unlocks": "bar",
@@ -73,9 +75,10 @@
         },
         {
           "type": "counter",
-          "counter": "craps_best_streak",
-          "target": 3,
-          "label": "Ganar 3 tiradas seguidas (dados)"
+          "counter": "craps_streak3",
+          "target": 1,
+          "label": "Ganar 3 tiradas seguidas (dados)",
+          "since": "chapter"
         }
       ],
       "unlocks": "basement",
@@ -97,7 +100,8 @@
           "type": "counter",
           "counter": "vp_poker",
           "target": 1,
-          "label": "Póker o mejor en el video póker"
+          "label": "Póker o mejor en el video póker",
+          "since": "chapter"
         },
         {
           "type": "collectibles",

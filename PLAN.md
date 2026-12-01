@@ -85,6 +85,15 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 - Botón "?" / tecla H en cada mesa: ventana de ayuda (Cómo jugar, Apuestas con dibujo, Pagos, Consejos de Daniel).
 - Pistas contextuales opcionales (Ajustes) y tutoriales re-visitables desde el diario.
 
+## Todos los juegos desde el principio (v0.12)
+
+- Cada sala jugable (entrada, tragaperras, mesas, bar, sótano y VIP) tiene los 7 juegos: mesitas compactas de 2 casillas
+  (obj-mini-<juego>) y máquinas S/V en el mapa, además de las mesas grandes de su sala. La terraza es solo para entrenar.
+- Hold'em: las mesitas abren mesa normal contra bots; la mesa grande de la VIP (variant 'tournament') es el torneo del capítulo 5.
+- Lukeng y Oier, con el bar cerrado (capítulos 1-2), están en el salón de tragaperras y en la entrada (con su horario).
+- Requisitos de juego de los capítulos 2-4 con "since": "chapter": cuentan solo lo conseguido durante el capítulo.
+  Dados: "ganar 3 tiradas seguidas" pasa a contarse con el contador craps_streak3.
+
 ## Tono: piques entre colegas (v0.11)
 
 - REGLA DE TONO (sustituye a la anterior de "nunca hiriente"): los personajes se vacilan y se insultan a menudo, humor de

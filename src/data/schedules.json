@@ -18,11 +18,13 @@
     "barman": [{ "from": "07:00", "to": "04:00" }],
     "lukeng": [
       { "from": "07:00", "to": "04:00", "room": "vip" },
-      { "from": "16:00", "to": "04:00", "room": "bar" }
+      { "from": "16:00", "to": "04:00", "room": "bar" },
+      { "from": "16:00", "to": "04:00", "room": "slots" }
     ],
     "oier": [
       { "from": "07:00", "to": "04:00", "room": "vip" },
-      { "from": "13:00", "to": "02:00", "room": "bar" }
+      { "from": "13:00", "to": "02:00", "room": "bar" },
+      { "from": "13:00", "to": "02:00", "room": "entrance" }
     ],
     "detective": [
       { "from": "10:00", "to": "22:00", "room": "entrance" },

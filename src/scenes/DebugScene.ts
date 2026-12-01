@@ -49,17 +49,19 @@ export class DebugScene extends Phaser.Scene {
       },
       2: () => {
         d.chips = Math.max(d.chips, 10000);
-        d.counters.bj_wins = Math.max(5, d.counters.bj_wins ?? 0);
-        d.counters.roulette_straight = 1;
+        const snap = d.chapterCounterSnapshot;
+        d.counters.bj_wins = (snap.bj_wins ?? 0) + 5;
+        d.counters.roulette_straight = (snap.roulette_straight ?? 0) + 1;
       },
       3: () => {
         d.chips = Math.max(d.chips, 25000);
         d.counters.clues_bought = Math.max(3, d.counters.clues_bought ?? 0);
         d.counters.craps_best_streak = 3;
+        d.counters.craps_streak3 = (d.chapterCounterSnapshot.craps_streak3 ?? 0) + 1;
       },
       4: () => {
         d.chips = Math.max(d.chips, 60000);
-        d.counters.vp_poker = 1;
+        d.counters.vp_poker = (d.chapterCounterSnapshot.vp_poker ?? 0) + 1;
         for (const c of COLLECTIBLES.slice(0, 6)) if (!d.collectibles.includes(c.id)) d.collectibles.push(c.id);
       },
     };

@@ -6,7 +6,7 @@ import collectiblesJson from './collectibles.json';
 export type Requirement =
   | { type: 'chips'; target: number; label: string }
   | { type: 'flag'; flag: string; label: string }
-  | { type: 'counter'; counter: string; target: number; label: string }
+  | { type: 'counter'; counter: string; target: number; label: string; since?: 'chapter' }
   | { type: 'collectibles'; target: number; kind?: string; label: string };
 
 export interface ChapterDef {
@@ -54,7 +54,9 @@ export function reqProgress(r: Requirement, d: SaveData): ReqProgress {
       current = d.flags[r.flag] ? 1 : 0;
       break;
     case 'counter':
-      current = d.counters[r.counter] ?? 0;
+      // 'since: chapter': solo cuenta lo conseguido desde que empezó el capítulo (todos los juegos están
+      // disponibles desde el capítulo 1, así que lo jugado antes no adelanta el capítulo siguiente)
+      current = (d.counters[r.counter] ?? 0) - (r.since === 'chapter' ? d.chapterCounterSnapshot[r.counter] ?? 0 : 0);
       target = r.target;
       break;
     case 'collectibles':

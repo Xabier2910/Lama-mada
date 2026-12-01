@@ -66,6 +66,8 @@ En las mesas: blackjack (P pedir, S plantarse, D doblar, V dividir), Hold'em (F 
 - **Juegos**: tragaperras de 5 rodillos (10 líneas, comodines, giros gratis, bote progresivo) y la máquina maldita;
   ruleta europea con todas las apuestas; blackjack (6 barajas, doblar, dividir, seguro, crupier se planta en 17);
   Texas Hold'em contra bots con personalidad; video póker Jacks or Better; dados (Pass, Don't Pass, Come, Field); baccarat.
+- **Todos los juegos desde el capítulo 1**: cada sala tiene tragaperras, ruleta, blackjack, Hold'em (mesas normales contra
+  bots), video póker, dados y baccarat (mesas grandes en su sala de siempre y mesitas en las demás). La Viuda, solo en el sótano.
 - **Modo historia**: 5 capítulos con requisitos, misiones, 10 coleccionables con diario, préstamo por bancarrota,
   torneo final contra Txomin y 3 finales.
 - **NPCs especiales**: Lukeng (informante, cara o cruz / mayor-menor), Oier (duelo de dados), Daniel (tutoriales y arcade),

@@ -786,11 +786,12 @@ export class LobbyScene extends Phaser.Scene {
           this.openGame('slots', 'tutorial', { guided });
           break;
         }
-        if (it.game === 'holdem' && store.d.mode === 'story' && store.d.chapter <= 5) {
+        // la mesa grande de la planta VIP es la del torneo de Txomin; el resto de mesas de Hold'em son normales, contra bots
+        if (it.game === 'holdem' && it.variant === 'tournament' && store.d.mode === 'story' && store.d.chapter <= 5) {
           this.talkTo('txomin');
           break;
         }
-        this.openGame(it.game, it.variant);
+        this.openGame(it.game, it.variant === 'tournament' ? undefined : it.variant);
         break;
       case 'cashier':
         this.talkTo('cashier');

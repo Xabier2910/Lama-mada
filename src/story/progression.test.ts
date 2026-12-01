@@ -26,6 +26,19 @@ describe('progresión de capítulos', () => {
     expect(d.chapterStartChips).toBe(2500);
   });
 
+  it('los retos de juego cuentan desde el inicio del capítulo (todo está disponible desde el capítulo 1)', () => {
+    const d = story();
+    d.chapter = 2;
+    d.chips = 10000;
+    d.counters.bj_wins = 20; // jugadas en el capítulo 1
+    d.counters.roulette_straight = 3;
+    d.chapterCounterSnapshot = { bj_wins: 20, roulette_straight: 3 };
+    expect(canAdvance(d)).toBe(false);
+    d.counters.bj_wins = 25;
+    d.counters.roulette_straight = 4;
+    expect(canAdvance(d)).toBe(true);
+  });
+
   it('las fichas solo cuentan en el momento de pasar', () => {
     const d = story();
     Object.assign(d, { chapter: 2, chips: 10000 });

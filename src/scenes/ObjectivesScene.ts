@@ -50,6 +50,7 @@ export class ObjectivesScene extends Phaser.Scene {
       });
       if (ch.final) mini(this, 20, 112, 'EL TORNEO SE JUEGA EN LA PLANTA VIP', 'pink');
       else mini(this, 20, 112, 'AL CUMPLIR TODO, SE ABRE LA SIGUIENTE SALA', 'pink');
+      if (ch.requirements.some((r) => 'since' in r && r.since === 'chapter')) mini(this, 20, 104, 'LOS RETOS DE JUEGO CUENTAN DESDE EL INICIO DEL CAPITULO', 'cyan');
       if (d.loanUsedThisChapter) mini(this, 20, 120, 'YA HAS USADO EL PRESTAMO DE JOSEBO EN ESTE CAPITULO', 'red');
     }
     // misiones activas

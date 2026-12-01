@@ -175,6 +175,7 @@ export class CrapsScene extends CasinoScene {
       if (net > 0) this.streak++;
       else if (net < 0) this.streak = 0;
       store.setMax('craps_best_streak', this.streak);
+      if (net > 0 && this.streak === 3) store.inc('craps_streak3');
       store.inc('craps_rolls');
     }
     r.events.forEach((e, i) => {

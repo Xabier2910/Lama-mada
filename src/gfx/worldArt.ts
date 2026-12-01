@@ -266,6 +266,42 @@ export function generateWorldArt(scene: Phaser.Scene): void {
       rect(ctx, 2, h - 4, w - 4, 2, 'darkBrown');
       extra(ctx);
     });
+  // Mesitas compactas (2 casillas) para tener todos los juegos en todas las salas
+  feltTable('obj-mini-blackjack', 32, 24, (ctx) => {
+    rect(ctx, 9, 7, 6, 8, 'white');
+    rect(ctx, 17, 6, 6, 8, 'white');
+    dot(ctx, 11, 9, 'red');
+    rect(ctx, 19, 8, 2, 2, 'night0');
+    outline(ctx, 7, 5, 18, 12, 'feltLight');
+  });
+  feltTable('obj-mini-roulette', 32, 24, (ctx) => {
+    disc(ctx, 16, 11, 6, 'darkBrown');
+    disc(ctx, 16, 11, 5, 'red');
+    for (let k = 0; k < 8; k++) dot(ctx, 16 + Math.round(Math.cos(k * 0.785) * 4), 11 + Math.round(Math.sin(k * 0.785) * 4), k % 2 ? 'night0' : 'red');
+    disc(ctx, 16, 11, 2, 'gold');
+    dot(ctx, 19, 8, 'white');
+  });
+  feltTable('obj-mini-craps', 32, 24, (ctx) => {
+    outline(ctx, 5, 5, 22, 11, 'white');
+    rect(ctx, 11, 8, 4, 4, 'white');
+    rect(ctx, 17, 9, 4, 4, 'white');
+    dot(ctx, 12, 9, 'black');
+    dot(ctx, 13, 10, 'black');
+    dot(ctx, 19, 11, 'black');
+  });
+  feltTable('obj-mini-baccarat', 32, 24, (ctx) => {
+    outline(ctx, 5, 6, 9, 9, 'cyan');
+    outline(ctx, 18, 6, 9, 9, 'red');
+    rect(ctx, 8, 8, 3, 5, 'white');
+    rect(ctx, 21, 8, 3, 5, 'white');
+  });
+  feltTable('obj-mini-holdem', 32, 24, (ctx) => {
+    for (let k = 0; k < 3; k++) rect(ctx, 9 + k * 5, 7, 4, 6, 'white');
+    dot(ctx, 10, 9, 'red');
+    dot(ctx, 21, 9, 'night0');
+    disc(ctx, 6, 13, 2, 'red');
+    disc(ctx, 26, 13, 2, 'blue');
+  });
   feltTable('obj-table-bj', 64, 32, (ctx) => {
     for (let k = 0; k < 5; k++) outline(ctx, 8 + k * 11, 16, 7, 9, 'feltLight');
     rect(ctx, 26, 5, 12, 5, 'night1');

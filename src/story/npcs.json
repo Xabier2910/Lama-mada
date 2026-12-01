@@ -1,5 +1,5 @@
 {
-  "_info": "Dónde aparece cada NPC. Se usa el primer 'spot' cuyo 'when' se cumple. x/y en tiles. behavior: static | wander | doorwalk. area: [x1,y1,x2,y2] para wander. hop: va de punto en punto ('points') y se queda mirando la máquina. 'sprite' en un spot sustituye al sprite por defecto. 'label': nombre que aparece sobre la cabeza al tocarlo (los de relleno no tienen). Los horarios (a qué hora está cada uno y en qué sala) están en src/data/schedules.json.",
+  "_info": "Dónde aparece cada NPC. Se usa el primer 'spot' cuyo 'when' se cumple. x/y en tiles. behavior: static | wander | doorwalk. area: [x1,y1,x2,y2] para wander. hop: va de punto en punto ('points') y se queda mirando la máquina. 'sprite' en un spot sustituye al sprite por defecto. 'label': nombre que aparece sobre la cabeza al tocarlo (los de relleno no tienen). Los horarios (a qué hora está cada uno y en qué sala) están en src/data/schedules.json. Lukeng y Oier, mientras el bar está cerrado (capítulos 1-2), están en el salón de tragaperras y en la entrada, para que sus minijuegos se puedan jugar desde el principio.",
   "npcs": [
     {
       "id": "cashier",
@@ -244,6 +244,16 @@
           "facing": "down"
         },
         {
+          "room": "slots",
+          "when": {
+            "mode": "story",
+            "chapterMax": 2
+          },
+          "x": 21,
+          "y": 9,
+          "facing": "left"
+        },
+        {
           "room": "bar",
           "x": 8,
           "y": 4,
@@ -271,6 +281,16 @@
           "x": 15,
           "y": 4,
           "facing": "left"
+        },
+        {
+          "room": "entrance",
+          "when": {
+            "mode": "story",
+            "chapterMax": 2
+          },
+          "x": 3,
+          "y": 8,
+          "facing": "right"
         },
         {
           "room": "bar",
@@ -321,8 +341,8 @@
           "when": {
             "chapterMin": 4
           },
-          "x": 6,
-          "y": 6,
+          "x": 10,
+          "y": 5,
           "behavior": "wander",
           "area": [
             3,
@@ -375,8 +395,8 @@
       "spots": [
         {
           "room": "tables",
-          "x": 18,
-          "y": 9,
+          "x": 20,
+          "y": 10,
           "behavior": "wander",
           "area": [
             14,
@@ -411,8 +431,8 @@
       "spots": [
         {
           "room": "entrance",
-          "x": 5,
-          "y": 4,
+          "x": 4,
+          "y": 6,
           "behavior": "wander",
           "area": [
             2,
@@ -541,8 +561,8 @@
       "spots": [
         {
           "room": "slots",
-          "x": 5,
-          "y": 8,
+          "x": 10,
+          "y": 9,
           "behavior": "wander",
           "area": [
             2,

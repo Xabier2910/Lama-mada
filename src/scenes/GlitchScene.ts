@@ -5,6 +5,8 @@ import { txt, mini, Btn, blocker } from '../ui/widgets';
 import { PAL } from '../gfx/palette';
 import { sfx } from '../audio/sfx';
 import { toast } from './UIScene';
+import { fake404Texture } from '../gfx/clipping';
+import { hdPortrait } from '../ui/hdOverlay';
 import { glitchCodeOk, glitchAmount } from '../core/glitch';
 
 /**
@@ -18,6 +20,8 @@ export class GlitchScene extends Phaser.Scene {
   private display!: ReturnType<typeof txt>;
   private label!: ReturnType<typeof txt>;
   private keyHandler?: (e: KeyboardEvent) => void;
+  /** Mientras sale el falso error 404, el teclado no responde. */
+  private locked = true;
 
   constructor() {
     super('Glitch');
@@ -65,7 +69,42 @@ export class GlitchScene extends Phaser.Scene {
     window.addEventListener('keydown', this.keyHandler);
     this.events.once('shutdown', () => this.keyHandler && window.removeEventListener('keydown', this.keyHandler));
     this.render();
-    sfx('alarm');
+    this.fake404();
+  }
+
+  /** Primero, una pantalla de "Error 404" normal y corriente. A los 5 segundos se rompe y sale el teclado. */
+  private fake404(): void {
+    this.locked = true;
+    const D = 500;
+    const bg = this.add.rectangle(0, 0, 320, 180, 0xffffff).setOrigin(0).setDepth(D).setInteractive();
+    const img = this.add.image(0, 0, fake404Texture(this)).setOrigin(0).setScale(320 / 1280).setDepth(D + 1);
+    hdPortrait(img, { ignoreToasts: true });
+    this.time.delayedCall(5000, () => {
+      // se rompe: tiembla, rayas de colores y desaparece
+      sfx('alarm');
+      this.cameras.main.shake(400, 0.02);
+      const bars = this.add.graphics().setDepth(D + 2);
+      let n = 0;
+      this.time.addEvent({
+        delay: 50,
+        repeat: 9,
+        callback: () => {
+          n++;
+          bars.clear();
+          for (let i = 0; i < 14; i++) {
+            bars.fillStyle(Phaser.Utils.Array.GetRandom([0xff4fa0, 0x3ef0ff, 0xffd24a, 0x000000, 0xffffff]), 0.9);
+            bars.fillRect(0, Math.random() * 180, 320, 1 + Math.random() * 6);
+          }
+          img.setX((Math.random() - 0.5) * 12).setAlpha(1 - n / 10);
+          if (n >= 10) {
+            bars.destroy();
+            img.destroy();
+            bg.destroy();
+            this.locked = false;
+          }
+        },
+      });
+    });
   }
 
   private render(): void {
@@ -74,6 +113,7 @@ export class GlitchScene extends Phaser.Scene {
   }
 
   private press(k: string): void {
+    if (this.locked) return;
     sfx('blip');
     if (k === 'C') this.digits = '';
     else if (k === '<') this.digits = this.digits.slice(0, -1);

@@ -292,3 +292,92 @@ export function clippingTexture(scene: Phaser.Scene, id: string, paper?: Paper, 
   tex.setFilter(Phaser.Textures.FilterMode.LINEAR);
   return key;
 }
+
+/** Pantalla de error 404 de navegador (estilo clásico: fondo blanco, Arial y un robot roto). Sin logos de marcas. */
+export function fake404Texture(scene: Phaser.Scene): string {
+  const key = 'fake-404';
+  if (scene.textures.exists(key)) return key;
+  const W = 1280;
+  const H = 720;
+  const tex = scene.textures.createCanvas(key, W, H)!;
+  const ctx = tex.getContext();
+  const F = 'Arial, Helvetica, sans-serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+  // barra del navegador
+  ctx.fillStyle = '#f1f3f4';
+  ctx.fillRect(0, 0, W, 56);
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.roundRect(150, 12, 820, 32, 16);
+  ctx.fill();
+  ctx.fillStyle = '#5f6368';
+  ctx.font = `16px ${F}`;
+  ctx.fillText('lama-mada.casino/recepcion/esquina', 176, 34);
+  ctx.fillStyle = '#9aa0a6';
+  for (const [x, ch] of [[30, '←'], [70, '→'], [110, '↻']] as [number, string][]) {
+    ctx.font = `22px ${F}`;
+    ctx.fillText(ch, x, 36);
+  }
+  // texto del error
+  const L = 150;
+  ctx.fillStyle = '#222222';
+  ctx.font = `bold 30px ${F}`;
+  ctx.fillText('404.', L, 190);
+  const w404 = ctx.measureText('404. ').width;
+  ctx.fillStyle = '#777777';
+  ctx.font = `30px ${F}`;
+  ctx.fillText('Ha habido un error.', L + w404, 190);
+  ctx.fillStyle = '#222222';
+  ctx.font = `21px ${F}`;
+  ctx.fillText('No se ha encontrado la URL solicitada', L, 250);
+  ctx.fillText('/recepcion/esquina en este servidor.', L, 280);
+  ctx.fillStyle = '#777777';
+  ctx.fillText('Eso es todo lo que sabemos.', L, 315);
+  // robot roto
+  const rx = 900;
+  const ry = 210;
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = '#9aa0a6';
+  ctx.fillStyle = '#e8eaed';
+  ctx.save();
+  ctx.translate(rx, ry);
+  ctx.rotate(-0.18);
+  ctx.beginPath();
+  ctx.roundRect(0, 60, 150, 170, 18); // cuerpo
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.roundRect(15, 0, 120, 70, 14); // cabeza
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#5f6368';
+  ctx.font = `bold 34px ${F}`;
+  ctx.fillText('x', 38, 48);
+  ctx.fillText('x', 92, 48);
+  ctx.beginPath();
+  ctx.moveTo(75, 0);
+  ctx.lineTo(75, -28);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(75, -34, 7, 0, Math.PI * 2);
+  ctx.fill();
+  // brazo suelto
+  ctx.beginPath();
+  ctx.roundRect(160, 120, 90, 26, 12);
+  ctx.fillStyle = '#e8eaed';
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+  // tornillos y piezas por el suelo
+  ctx.fillStyle = '#9aa0a6';
+  for (const [x, y] of [[870, 500], [1100, 515], [1150, 470], [960, 530]]) {
+    ctx.beginPath();
+    ctx.arc(x, y, 7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.fillRect(1010, 505, 40, 10);
+  tex.refresh();
+  tex.setFilter(Phaser.Textures.FilterMode.LINEAR);
+  return key;
+}

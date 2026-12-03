@@ -256,6 +256,14 @@ function pushModal(scene: Phaser.Scene): () => void {
   return () => scene.time.delayedCall(80, () => scene.data.set('modal', Math.max(0, ((scene.data.get('modal') as number) ?? 1) - 1)));
 }
 
+/** Pone una ventana modal por encima de todo y fija en pantalla (sin moverse con la cámara). */
+function onTop(objs: Phaser.GameObjects.GameObject[], depth: number): void {
+  for (const o of objs) {
+    (o as unknown as Phaser.GameObjects.Components.Depth).setDepth?.(depth);
+    (o as unknown as Phaser.GameObjects.Components.ScrollFactor).setScrollFactor?.(0);
+  }
+}
+
 /** Diálogo de confirmación modal Sí/No. Devuelve los objetos para destruirlos. */
 export function confirmBox(scene: Phaser.Scene, message: string, yes: string, no: string, cb: (ok: boolean) => void): void {
   const objs: Phaser.GameObjects.GameObject[] = [];
@@ -282,10 +290,11 @@ export function confirmBox(scene: Phaser.Scene, message: string, yes: string, no
   const bNo = new Btn(scene, W / 2 - 64, by, no, () => close(false), { w: 56 });
   const bYes = new Btn(scene, W / 2 + 8, by, yes, () => close(true), { w: 56 });
   objs.push(bNo, bYes);
-  objs.forEach((o) => (o as unknown as Phaser.GameObjects.Components.Depth).setDepth?.(1000));
-  t.setDepth(1001);
-  bNo.setDepth(1001);
-  bYes.setDepth(1001);
+  // por encima de todo (HUD, tutorial) y fija en pantalla aunque la cámara se mueva
+  onTop(objs, 30000);
+  t.setDepth(30001);
+  bNo.setDepth(30001);
+  bYes.setDepth(30001);
   menu = new Menu(scene, [bNo, bYes], () => close(false), true);
 }
 
@@ -311,8 +320,8 @@ export function messageBox(scene: Phaser.Scene, message: string, ok: string, cb?
     cb?.();
   }, { w: 56 });
   objs.push(b);
-  objs.forEach((o) => (o as unknown as Phaser.GameObjects.Components.Depth).setDepth?.(1000));
-  t.setDepth(1001);
-  b.setDepth(1001);
+  onTop(objs, 30000);
+  t.setDepth(30001);
+  b.setDepth(30001);
   menu = new Menu(scene, [b], undefined);
 }

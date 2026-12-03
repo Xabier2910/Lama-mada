@@ -14,7 +14,7 @@ import { GAME_SCENES } from './LobbyScene';
 import { dramaticCloseUp } from '../ui/closeup';
 import { duckMusic } from '../audio/music';
 import { gilliLeaveLine, witnessGilliLeave, lineOf } from '../story/regulars';
-import { mini } from '../ui/widgets';
+import { mini, modalOpen } from '../ui/widgets';
 
 interface ToastMsg {
   text: string;
@@ -63,7 +63,8 @@ export class UIScene extends Phaser.Scene {
   }
 
   private updateClock(time: number): void {
-    const hidden = ['Title', 'SaveSlots', 'Creator', 'Ending', 'DaySummary', 'Menu', 'Inventory', 'Objectives', 'Settings', 'Help', 'Fight', 'Pager', 'Chat'].some((k) => this.scene.isActive(k));
+    const hidden = ['Title', 'SaveSlots', 'Creator', 'Ending', 'DaySummary', 'Menu', 'Inventory', 'Objectives', 'Settings', 'Help', 'Fight', 'Pager', 'Chat'].some((k) => this.scene.isActive(k))
+      || this.game.scene.getScenes(true).some((sc) => sc !== this && modalOpen(sc));
     const game = this.activeGame();
     const ctx = !store.active || hidden ? '' : game ? 'game' : this.lobbyUp() ? 'lobby' : '';
     this.clockBox.setVisible(!!ctx);

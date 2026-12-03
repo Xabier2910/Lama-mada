@@ -1,6 +1,6 @@
 {
   "name": "lama-mada",
-  "version": "0.17.2",
+  "version": "0.17.3",
   "description": "Simulador de casino retro pixel art con modo historia (fichas ficticias)",
   "scripts": {
     "dev": "vite",

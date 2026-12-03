@@ -5,8 +5,8 @@ import { txt, mini, Btn, blocker } from '../ui/widgets';
 import { PAL } from '../gfx/palette';
 import { sfx } from '../audio/sfx';
 import { toast } from './UIScene';
-import { fake404Texture } from '../gfx/clipping';
-import { hdPortrait } from '../ui/hdOverlay';
+import { showFake404 } from '../ui/fake404';
+import { duckMusic } from '../audio/music';
 import { glitchCodeOk, glitchAmount } from '../core/glitch';
 
 /**
@@ -72,38 +72,20 @@ export class GlitchScene extends Phaser.Scene {
     this.fake404();
   }
 
-  /** Primero, una pantalla de "Error 404" normal y corriente. A los 5 segundos se rompe y sale el teclado. */
+  /** Primero, una página de "Error 404" que parece de verdad. A los 5 segundos se rompe y sale el teclado. */
   private fake404(): void {
     this.locked = true;
-    const D = 500;
-    const bg = this.add.rectangle(0, 0, 320, 180, 0xffffff).setOrigin(0).setDepth(D).setInteractive();
-    const img = this.add.image(0, 0, fake404Texture(this)).setOrigin(0).setScale(320 / 1280).setDepth(D + 1);
-    hdPortrait(img, { ignoreToasts: true });
-    this.time.delayedCall(5000, () => {
-      // se rompe: tiembla, rayas de colores y desaparece
+    this.cameras.main.setAlpha(0);
+    // una página de error no suena: la música baja
+    duckMusic(true);
+    const base = (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/';
+    showFake404(`${base.replace(/\/$/, '')}/recepcion/esquina`, 5000, () => {
+      if (!this.scene.isActive()) return;
+      duckMusic(false);
+      this.cameras.main.setAlpha(1);
+      this.cameras.main.shake(300, 0.015);
       sfx('alarm');
-      this.cameras.main.shake(400, 0.02);
-      const bars = this.add.graphics().setDepth(D + 2);
-      let n = 0;
-      this.time.addEvent({
-        delay: 50,
-        repeat: 9,
-        callback: () => {
-          n++;
-          bars.clear();
-          for (let i = 0; i < 14; i++) {
-            bars.fillStyle(Phaser.Utils.Array.GetRandom([0xff4fa0, 0x3ef0ff, 0xffd24a, 0x000000, 0xffffff]), 0.9);
-            bars.fillRect(0, Math.random() * 180, 320, 1 + Math.random() * 6);
-          }
-          img.setX((Math.random() - 0.5) * 12).setAlpha(1 - n / 10);
-          if (n >= 10) {
-            bars.destroy();
-            img.destroy();
-            bg.destroy();
-            this.locked = false;
-          }
-        },
-      });
+      this.locked = false;
     });
   }
 

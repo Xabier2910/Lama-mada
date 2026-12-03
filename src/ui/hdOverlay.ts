@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { modalOpen } from './widgets';
 
 /**
  * Retratos en alta resolución por encima del juego. El juego se dibuja a 320x180 y se amplía, así que un
@@ -47,7 +48,11 @@ function visible(img: Phaser.GameObjects.Image, game: Phaser.Game): boolean {
   // tapado por un menú o una pantalla que está por encima
   const scenes = game.scene.getScenes(false);
   const idx = scenes.indexOf(img.scene);
-  return !scenes.some((s, i) => i > idx && OVERLAYS.includes(s.scene.key) && s.sys.isActive());
+  return !scenes.some(
+    (s, i) =>
+      // un menú encima, o una ventana de confirmación (con fondo oscuro) en esta escena o en una de encima
+      (i > idx && OVERLAYS.includes(s.scene.key) && s.sys.isActive()) || (i >= idx && s.sys.isActive() && modalOpen(s)),
+  );
 }
 
 function sync(game: Phaser.Game): void {

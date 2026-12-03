@@ -6,9 +6,11 @@ import { modalOpen } from './widgets';
  * retrato detallado se vería pixelado; los retratos marcados con `hdPortrait(img)` se pintan además como
  * <img> encima del lienzo, en la misma posición, tamaño y transparencia, a la resolución real de la pantalla.
  */
-const OVERLAYS = ['Menu', 'Settings', 'Help', 'Inventory', 'Objectives', 'DaySummary', 'Fight', 'Pager', 'Chat'];
+const OVERLAYS = ['Menu', 'Settings', 'Help', 'Inventory', 'Objectives', 'DaySummary', 'Fight', 'Pager', 'Chat', 'Clipping'];
 const urls = new WeakMap<object, string>();
 const tracked = new Set<Phaser.GameObjects.Image>();
+/** Imágenes que no se ocultan bajo los avisos (p. ej. el recorte que estás leyendo). */
+const alwaysOn = new WeakSet<Phaser.GameObjects.Image>();
 const els = new Map<Phaser.GameObjects.Image, HTMLImageElement>();
 let layer: HTMLDivElement | null = null;
 /** Cosas que se dibujan encima de todo (avisos): los retratos HD que pisen se ocultan mientras estén. */
@@ -19,8 +21,9 @@ export function hdOccluder(c: Phaser.GameObjects.Container): void {
   c.once('destroy', () => occluders.delete(c));
 }
 
-export function hdPortrait<T extends Phaser.GameObjects.Image>(img: T): T {
+export function hdPortrait<T extends Phaser.GameObjects.Image>(img: T, opts: { ignoreToasts?: boolean } = {}): T {
   tracked.add(img);
+  if (opts.ignoreToasts) alwaysOn.add(img);
   img.once('destroy', () => {
     tracked.delete(img);
     els.get(img)?.remove();
@@ -64,7 +67,7 @@ function sync(game: Phaser.Game): void {
   const occ = [...occluders].filter((c) => c.active && c.visible).map((c) => c.getBounds());
   for (const img of tracked) {
     let el = els.get(img);
-    if (!visible(img, game) || occ.some((o) => Phaser.Geom.Rectangle.Overlaps(o, img.getBounds()))) {
+    if (!visible(img, game) || (!alwaysOn.has(img) && occ.some((o) => Phaser.Geom.Rectangle.Overlaps(o, img.getBounds())))) {
       if (el) el.style.display = 'none';
       continue;
     }

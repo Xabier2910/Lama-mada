@@ -1,5 +1,5 @@
 {
-  "_info": "Coleccionables y su entrada en el diario. kind: clipping (recorte), photo (foto), chip (ficha antigua). 'at' = posición en el mapa (tiles). 'high': solo lo alcanza Lukeng. 'from': se consigue en una misión. Los que tienen \"secret\": true no cuentan para los 10 del diario ni para el final; aparecen en SECRETOS.",
+  "_info": "Coleccionables y su entrada en el diario. kind: clipping (recorte), photo (foto), chip (ficha antigua). 'at' = posición en el mapa (tiles). 'high': solo lo alcanza Lukeng. 'from': se consigue en una misión. Los que tienen \"secret\": true no cuentan para los 10 del diario ni para el final; aparecen en SECRETOS. 'paper': recorte de periódico que se lee entero (cabecera, fecha, titular, texto); 'ticket': ticket del bote.",
   "items": [
     {
       "id": "c01",
@@ -10,7 +10,21 @@
         "x": 3,
         "y": 10
       },
-      "text": "Diario de Neon Bay, 20-08-1982. Tras la desaparición de su propietario, Txomin, el casino Lama Mada cierra indefinidamente. La policía no descarta ninguna hipótesis."
+      "text": "Diario de Neon Bay, 20-08-1982. Tras la desaparición de su propietario, Txomin, el casino Lama Mada cierra indefinidamente. La policía no descarta ninguna hipótesis.",
+      "paper": {
+        "masthead": "DIARIO DE NEON BAY",
+        "date": "Viernes, 20 de agosto de 1982",
+        "price": "40 ptas.",
+        "section": "SUCESOS",
+        "headline": "Lama Mada cierra sus puertas",
+        "subhead": "El casino del paseo marítimo echa el cierre tras la desaparición de su propietario",
+        "body": [
+          "NEON BAY. — El casino Lama Mada, el local de juego más famoso del paseo marítimo, cerró ayer sus puertas de forma indefinida. La decisión llega una semana después de la desaparición de su propietario, Txomin, de quien no se tiene noticia desde la madrugada del 13 de agosto.",
+          "Empleados del casino, que han pedido no ser identificados, aseguran que nadie les dio explicaciones: «Nos dijeron que nos fuéramos a casa y que ya nos llamarían», relató un crupier. Las tragaperras se apagaron a las doce en punto y un candado cerró la entrada principal.",
+          "La policía no descarta ninguna hipótesis. Fuentes de la investigación confirmaron que esa misma noche se produjo un apagón en el local durante el pago de un bote récord, aunque evitaron relacionar ambos hechos."
+        ],
+        "photo": "La entrada del casino, ayer, con el rótulo de neón apagado."
+      }
     },
     {
       "id": "c02",
@@ -44,7 +58,21 @@
         "x": 22,
         "y": 10
       },
-      "text": "13-08-1982. Un apagón de once minutos interrumpe el pago del mayor bote progresivo de la historia de Neon Bay: un millón en fichas. Cuando vuelve la luz, el ticket ganador y Txomin han desaparecido."
+      "text": "13-08-1982. Un apagón de once minutos interrumpe el pago del mayor bote progresivo de la historia de Neon Bay: un millón en fichas. Cuando vuelve la luz, el ticket ganador y Txomin han desaparecido.",
+      "paper": {
+        "masthead": "DIARIO DE NEON BAY",
+        "date": "Sábado, 14 de agosto de 1982",
+        "price": "40 ptas.",
+        "section": "ÚLTIMA HORA",
+        "headline": "Apagón en Lama Mada: el bote desaparece",
+        "subhead": "Once minutos a oscuras dejan sin pagar el mayor premio de la historia de la ciudad",
+        "body": [
+          "NEON BAY. — Un apagón de once minutos dejó a oscuras el casino Lama Mada en la madrugada de ayer, justo cuando se iba a pagar el mayor bote progresivo de la historia de Neon Bay: un millón en fichas.",
+          "Según varios testigos, las luces se apagaron en el momento en que el ganador, un cliente habitual de edad avanzada, se acercaba a la caja con su ticket. «Se oyó un golpe y luego nada», contó una clienta. Cuando volvió la luz, el ticket ganador había desaparecido. Y también el dueño del local.",
+          "La dirección del casino no ha querido hacer declaraciones. La policía ha precintado el salón de tragaperras."
+        ],
+        "photo": "Clientes esperan en la puerta del casino tras el apagón."
+      }
     },
     {
       "id": "c05",
@@ -74,7 +102,21 @@
         "y": 2,
         "high": true
       },
-      "text": "Diario de Neon Bay, 1983. La familia Coral, prestamistas del puerto, investigada por extorsión a varios negocios del paseo marítimo. Entre ellos, un casino cerrado."
+      "text": "Diario de Neon Bay, 1983. La familia Coral, prestamistas del puerto, investigada por extorsión a varios negocios del paseo marítimo. Entre ellos, un casino cerrado.",
+      "paper": {
+        "masthead": "DIARIO DE NEON BAY",
+        "date": "Martes, 15 de marzo de 1983",
+        "price": "45 ptas.",
+        "section": "TRIBUNALES",
+        "headline": "Préstamos Coral, bajo investigación",
+        "subhead": "La familia de prestamistas del puerto, acusada de extorsionar a negocios del paseo marítimo",
+        "body": [
+          "NEON BAY. — La justicia ha abierto una investigación contra la familia Coral, conocidos prestamistas del puerto, por presunta extorsión a varios negocios del paseo marítimo.",
+          "Según la denuncia, los Coral prestaban grandes sumas a intereses abusivos y, cuando llegaba el vencimiento, «cobraban de otras maneras». Entre los negocios afectados figura un casino cerrado desde el verano pasado, cuyo propietario sigue en paradero desconocido.",
+          "El abogado de la familia niega todas las acusaciones: «Mis clientes son honrados hombres de negocios. Y nadie ha demostrado lo contrario»."
+        ],
+        "photo": "Tres miembros de la familia Coral, a la salida del juzgado."
+      }
     },
     {
       "id": "c08",
@@ -99,7 +141,15 @@
       "kind": "clipping",
       "title": "El ticket del bote",
       "from": "cursed",
-      "text": "\"BOTE PROGRESIVO: 1.000.000. Ganador: Don Pollo. 13-08-1982.\" Firmado por Txomin. El bote nunca se pagó: estaba escondido dentro de la Viuda."
+      "text": "\"BOTE PROGRESIVO: 1.000.000. Ganador: Don Pollo. 13-08-1982.\" Firmado por Txomin. El bote nunca se pagó: estaba escondido dentro de la Viuda.",
+      "ticket": {
+        "title": "BOTE PROGRESIVO",
+        "amount": "1.000.000",
+        "winner": "Don Pollo",
+        "date": "13-08-1982",
+        "machine": "Máquina nº 7 · Salón de tragaperras",
+        "signature": "Txomin"
+      }
     },
     {
       "id": "c11",

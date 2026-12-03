@@ -85,6 +85,12 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 - Botón "?" / tecla H en cada mesa: ventana de ayuda (Cómo jugar, Apuestas con dibujo, Pagos, Consejos de Daniel).
 - Pistas contextuales opcionales (Ajustes) y tutoriales re-visitables desde el diario.
 
+## Recortes de periódico legibles (v0.16)
+
+- Los recortes (c01, c04, c07) tienen 'paper' en collectibles.json (cabecera, fecha, titular, entradilla, texto, foto)
+  y el ticket del bote (c10) 'ticket'. src/gfx/clipping.ts los dibuja a 760x940 con letra de imprenta y ClippingScene
+  los muestra en grande (nítidos con hdOverlay). Se abren al recogerlos y con el botón LEER del diario.
+
 ## Chat con IA · fase 2: busca y chat (v0.15)
 
 - Botón del busca en el vestíbulo (PagerScene: contactos; Txomin cuando se le descubre) y "Hablar libremente" al final

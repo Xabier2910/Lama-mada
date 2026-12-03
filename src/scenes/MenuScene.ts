@@ -144,6 +144,16 @@ export class MenuScene extends Phaser.Scene {
         if (has) {
           this.add_(txt(this, X, 88, c.title, { color: PAL.cyan, wrap: 222 }));
           this.add_(txt(this, X, 104, c.text, { wrap: 222, color: PAL.white, lineSpacing: 2 }));
+          // recortes y ticket: botón para leerlos en grande
+          const readable = c as { paper?: unknown; ticket?: unknown };
+          if (readable.paper || readable.ticket)
+            this.add_(
+              new Btn(this, X + 170, 160, 'LEER', () => {
+                sfx('select');
+                this.scene.pause();
+                this.scene.launch('Clipping', { id: c.id, from: 'Menu' });
+              }, { w: 44, h: 13, style: 'gold' }),
+            );
         } else {
           const hint = d.mode === 'free' ? 'Los coleccionables solo aparecen en el modo historia.' : c.from ? 'Se consigue completando una misión.' : 'Sigue buscando por el casino...';
           this.add_(txt(this, X, 92, `??? · ${hint}`, { wrap: 222, color: PAL.grey1 }));

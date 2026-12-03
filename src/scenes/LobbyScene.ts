@@ -418,6 +418,15 @@ export class LobbyScene extends Phaser.Scene {
           { s: 'narrator', t: `Has encontrado: ${c.title}` },
           { s: 'narrator', t: c.text },
         ];
+        // los recortes de periódico se ven en grande para leerlos enteros
+        if ((c as { paper?: unknown }).paper) {
+          this.busy = true;
+          this.cancelPath();
+          this.player.setVelocity(0, 0);
+          this.scene.pause();
+          this.scene.launch('Clipping', { id: c.id, from: 'Lobby', onClose: () => this.openDialog({ lines: lines.slice(0, 1) }) });
+          return;
+        }
         this.openDialog({ lines });
       });
     }

@@ -556,6 +556,22 @@ export function generateWorldArt(scene: Phaser.Scene): void {
         if ((bayer4[y & 3][x & 3] + 0.5) / 16 < Math.min(1, v * 1.3)) rect(ctx, x, y, 1, 1, '#000000');
       }
   });
+  // Glitch de la esquina: píxeles rotos de colores (2 frames que se alternan)
+  makeSheet(scene, 'obj-glitch', 16, 16, 2, (ctx, i) => {
+    const ox = i * 16;
+    const cols = ['#ff4fa0', '#3ef0ff', '#ffd24a', '#ffffff', '#0b0618'];
+    let seed = 7 + i * 13;
+    const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+    for (let y = 2; y < 16; y += 1 + Math.floor(rnd() * 2)) {
+      const x = Math.floor(rnd() * 10);
+      ctx.fillStyle = cols[Math.floor(rnd() * cols.length)];
+      ctx.fillRect(ox + x, y, 2 + Math.floor(rnd() * 6), 1);
+    }
+    ctx.fillStyle = 'rgba(62,240,255,0.5)';
+    ctx.fillRect(ox + 3 + i, 4, 1, 10);
+    ctx.fillStyle = 'rgba(255,79,160,0.5)';
+    ctx.fillRect(ox + 11 - i, 3, 1, 11);
+  });
   // Periódico doblado tirado en el suelo (recortes coleccionables)
   makeTexture(scene, 'obj-newspaper', 16, 12, (ctx) => {
     rect(ctx, 1, 2, 14, 9, 'night0');

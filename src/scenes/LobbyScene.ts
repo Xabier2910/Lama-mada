@@ -860,6 +860,11 @@ export class LobbyScene extends Phaser.Scene {
         store.requestSave('mirror');
         this.scene.start('Creator', { mode: 'mirror', room: this.room.id });
         return;
+      case 'glitch':
+        sfx('alarm');
+        this.cameras.main.shake(120, 0.004);
+        this.openOverlay('Glitch');
+        return;
       case 'reservado':
         // el reservado de Beto solo funciona de 22:00 a 4:00
         if (this.npc('beto')) return this.talkTo('beto');

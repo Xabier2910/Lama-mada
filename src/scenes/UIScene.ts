@@ -63,7 +63,7 @@ export class UIScene extends Phaser.Scene {
   }
 
   private updateClock(time: number): void {
-    const hidden = ['Title', 'SaveSlots', 'Creator', 'Ending', 'DaySummary', 'Menu', 'Inventory', 'Objectives', 'Settings', 'Help', 'Fight', 'Pager', 'Chat', 'Clipping'].some((k) => this.scene.isActive(k))
+    const hidden = ['Title', 'SaveSlots', 'Creator', 'Ending', 'DaySummary', 'Menu', 'Inventory', 'Objectives', 'Settings', 'Help', 'Fight', 'Pager', 'Chat', 'Clipping', 'Glitch'].some((k) => this.scene.isActive(k))
       || this.game.scene.getScenes(true).some((sc) => sc !== this && modalOpen(sc));
     const game = this.activeGame();
     const ctx = !store.active || hidden ? '' : game ? 'game' : this.lobbyUp() ? 'lobby' : '';

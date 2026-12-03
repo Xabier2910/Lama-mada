@@ -85,6 +85,11 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 - Botón "?" / tecla H en cada mesa: ventana de ayuda (Cómo jugar, Apuestas con dibujo, Pagos, Consejos de Daniel).
 - Pistas contextuales opcionales (Ajustes) y tutoriales re-visitables desde el diario.
 
+## Glitch secreto (v0.17)
+
+- Esquina de abajo a la derecha de la recepción (objeto 'glitch', tile 20,10): teclado numérico (GlitchScene);
+  clave 2910 (src/core/glitch.ts) y luego las fichas que quieras (hasta 999.999.999). Cuenta 'glitch_used'.
+
 ## Recortes de periódico legibles (v0.16)
 
 - Los recortes (c01, c04, c07) tienen 'paper' en collectibles.json (cabecera, fecha, titular, entradilla, texto, foto)

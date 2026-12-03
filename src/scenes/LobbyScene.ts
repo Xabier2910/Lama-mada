@@ -47,6 +47,8 @@ interface Inter {
   run: () => void;
   npc?: Npc;
   hidden?: () => boolean;
+  /** No muestra el icono de interactuar (secretos). */
+  secret?: boolean;
 }
 
 /** Escena de juego para cada juego de casino (se registran en la fase 3/4). */
@@ -219,7 +221,7 @@ export class LobbyScene extends Phaser.Scene {
       }
     }
     // huellas de los objetos
-    for (const o of this.room.objects)
+    for (const o of this.room.objects.filter((x) => !x.secret))
       for (let j = 0; j < o.h; j++) for (let i = 0; i < o.w; i++) if (col[o.y + j]) col[o.y + j][o.x + i] = 1;
 
     const vmap = this.make.tilemap({ data: vis, tileWidth: TILE, tileHeight: TILE });
@@ -283,7 +285,7 @@ export class LobbyScene extends Phaser.Scene {
       }
       if (o.interact) {
         const it = o.interact;
-        this.addInter(o.x * TILE, o.y * TILE, o.w * TILE, o.h * TILE, () => this.runInteraction(it));
+        this.addInter(o.x * TILE, o.y * TILE, o.w * TILE, o.h * TILE, () => this.runInteraction(it), { secret: o.secret });
       }
     }
     // puertas cerradas (mensaje)
@@ -568,7 +570,7 @@ export class LobbyScene extends Phaser.Scene {
     const target = this.findTarget();
     // nombre sobre la cabeza del NPC que tienes delante
     target?.npc?.showName(200);
-    if (target) {
+    if (target && !target.secret) {
       this.prompt.setVisible(true);
       const top = target.npc ? target.npc.sprite.y - target.npc.sprite.height - 16 : target.y - 8;
       this.prompt.setPosition(Math.round(target.x + target.w / 2), Math.round(top + Math.sin(time / 150)));

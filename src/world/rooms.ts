@@ -32,6 +32,8 @@ export interface ObjDef {
   interact?: Interaction;
   /** Animación de 2 frames (texturas hechas con makeSheet). */
   animated?: boolean;
+  /** Secreto: no se ve, no bloquea el paso y no muestra el icono de interactuar. */
+  secret?: boolean;
 }
 
 export type Lock = 'tables' | 'bar' | 'basement' | 'vip';
@@ -85,7 +87,7 @@ export const ROOMS: Record<RoomId, RoomDef> = {
       { id: 'cloakroom', tex: 'obj-cloakroom', x: 15, y: 3, w: 2, h: 1, interact: { type: 'inspect', id: 'cloakroom' } },
       { id: 'exit', tex: '', x: 10, y: 11, w: 2, h: 1, interact: { type: 'inspect', id: 'exit' } },
       // glitch secreto de la esquina (clave 2910: fichas)
-      { id: 'glitch', tex: 'obj-glitch', x: 20, y: 10, w: 1, h: 1, animated: true, interact: { type: 'inspect', id: 'glitch' } },
+      { id: 'glitch', tex: '', x: 20, y: 10, w: 1, h: 1, secret: true, interact: { type: 'inspect', id: 'glitch' } },
     ],
     doors: [
       { id: 'to-slots', x: 10, y: 1, to: 'slots', toDoor: 'to-entrance' },

@@ -87,7 +87,8 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 
 ## Glitch secreto (v0.17)
 
-- Esquina de abajo a la derecha de la recepción (objeto 'glitch', tile 20,10): teclado numérico (GlitchScene);
+- Esquina de abajo a la derecha de la recepción (objeto 'glitch' con secret: true, tile 20,10: invisible, no bloquea
+  el paso y no muestra la E): teclado numérico (GlitchScene);
   clave 2910 (src/core/glitch.ts) y luego las fichas que quieras (hasta 999.999.999). Cuenta 'glitch_used'.
 
 ## Recortes de periódico legibles (v0.16)

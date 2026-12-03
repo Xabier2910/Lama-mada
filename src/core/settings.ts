@@ -25,6 +25,8 @@ export interface Settings {
   relaxed: boolean;
   /** Cuánto se pican los personajes entre ellos. */
   banterLevel: 'low' | 'normal' | 'high';
+  /** Chat con los personajes por IA (busca y "Hablar libremente"). */
+  aiChat: boolean;
 }
 
 const KEY = 'lama-mada:settings';
@@ -43,6 +45,7 @@ export const DEFAULT_SETTINGS: Settings = {
   timeSpeed: 'normal',
   relaxed: false,
   banterLevel: 'normal',
+  aiChat: true,
 };
 
 function load(): Settings {

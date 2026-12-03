@@ -55,6 +55,8 @@ export interface SaveData {
   progressiveJackpot: number;
   /** Reloj del juego: día y hora (7:00 -> 4:00). */
   time: DayClock;
+  /** Chat con IA: memoria de cada personaje, enfados e insultos del día. */
+  chat?: { memories: Record<string, string>; angryUntil: Record<string, number>; insults: Record<string, { day: number; count: number }> };
 }
 
 export const SAVE_VERSION = 4;

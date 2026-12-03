@@ -32,7 +32,10 @@ export const FRIENDS = ['lukeng', 'oier', 'daniel', 'ibonardo', 'gilliguayo', 'y
 export type FriendId = (typeof FRIENDS)[number];
 export const FRIEND_MAX = 100;
 
-const FRIEND_NAMES: Record<string, string> = { lukeng: 'Lukeng', oier: 'Oier', daniel: 'Daniel', ibonardo: 'Ibonardo', gilliguayo: 'Gilliguayo', yamu: 'Yamu' };
+const FRIEND_NAMES: Record<string, string> = {
+  lukeng: 'Lukeng', oier: 'Oier', daniel: 'Daniel', ibonardo: 'Ibonardo', gilliguayo: 'Gilliguayo', yamu: 'Yamu',
+  beto: 'Beto', scooby: 'Scooby', crupier: 'Amaia', cashier: 'Graciela', detective: 'Cristina', barman: 'Josebo', doorman: 'Iván', oldman: 'Don Pollo', txomin: 'Txomin',
+};
 
 export function hasCollectible(id: string): boolean {
   return !!store.data?.collectibles.includes(id);
@@ -89,7 +92,7 @@ export function addFriendship(who: string, by: number): void {
   d.friendship[who] = after;
   bus.emit('friend', who, after);
   bus.emit('toast', { text: `Amistad con ${FRIEND_NAMES[who] ?? who}: ${after}/${FRIEND_MAX}`, color: '#ff9bd2' });
-  if (after >= FRIEND_MAX && before < FRIEND_MAX && !['gilliguayo', 'yamu'].includes(who))
+  if (after >= FRIEND_MAX && before < FRIEND_MAX && (FRIENDS as readonly string[]).includes(who) && !['gilliguayo', 'yamu'].includes(who))
     bus.emit('toast', { text: `¡${FRIEND_NAMES[who]} es tu mejor amigo! +10 % de fichas en su juego.`, color: '#ffd24a', icon: 'icon-star' });
   else if (after >= FRIEND_MAX && before < FRIEND_MAX)
     bus.emit('toast', { text: `¡${FRIEND_NAMES[who]} es tu mejor amigo!`, color: '#ffd24a', icon: 'icon-star' });

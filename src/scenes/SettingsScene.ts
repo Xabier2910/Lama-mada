@@ -6,6 +6,8 @@ import { store } from '../core/store';
 import { toast } from './UIScene';
 import { PAL } from '../gfx/palette';
 import { sfx } from '../audio/sfx';
+import { contacts, contactName } from '../ai/contacts';
+import { chatSave, clearMemory, usageToday } from '../ai/chatState';
 
 interface Row {
   label: string;
@@ -60,6 +62,7 @@ const ROWS: Row[] = [
       { v: 'high', label: 'ALTO' },
     ],
   },
+  { label: 'Chat con IA (busca)', key: 'aiChat', values: [{ v: true, label: 'SÍ' }, { v: false, label: 'NO' }] },
   {
     label: 'Límite de pérdidas',
     key: 'lossLimit',
@@ -90,18 +93,20 @@ export class SettingsScene extends Phaser.Scene {
     txt(this, 160, 10, 'AJUSTES', { origin: [0.5, 0], color: PAL.pink });
     const btns: Btn[] = [];
     ROWS.forEach((r, i) => {
-      const y = 18 + i * 11;
+      const y = 18 + i * 10;
       txt(this, 14, y + 2, r.label, { color: PAL.white });
-      const left = new Btn(this, 196, y, '<', () => this.cycle(i, -1), { w: 14, h: 11 });
+      const left = new Btn(this, 196, y, '<', () => this.cycle(i, -1), { w: 14, h: 10 });
       const vt = txt(this, 252, y + 2, '', { origin: [0.5, 0], color: PAL.gold });
-      const right = new Btn(this, 294, y, '>', () => this.cycle(i, 1), { w: 14, h: 11 });
+      const right = new Btn(this, 294, y, '>', () => this.cycle(i, 1), { w: 14, h: 10 });
       this.valueTexts.push(vt);
       btns.push(right);
       void left;
     });
     if (store.active) {
-      const rep = new Btn(this, 14, 161, 'REPETIR TUTORIAL', () => this.repeatTutorial(rep), { w: 136, h: 13, style: 'gold' });
+      const rep = new Btn(this, 14, 161, 'TUTORIAL', () => this.repeatTutorial(rep), { w: 112, h: 13, style: 'gold' });
       btns.push(rep);
+      const mem = new Btn(this, 130, 161, 'CHAT IA', () => this.chatPanel(), { w: 70, h: 13, style: 'gold' });
+      btns.push(mem);
     }
     const close = new Btn(this, 248, 161, 'VOLVER', () => this.close(), { w: 60, h: 13 });
     btns.push(close);
@@ -142,6 +147,54 @@ export class SettingsScene extends Phaser.Scene {
     sfx('select');
     b.setText('¡HECHO!').setDisabled(true);
     toast('El tutorial empezará en la entrada del casino.', PAL.cyan);
+  }
+
+  /** Chat con IA: mensajes de hoy y borrar la memoria de un personaje. */
+  private chatPanel(): void {
+    const d = store.d;
+    const objs: Phaser.GameObjects.GameObject[] = [];
+    const bg = this.add.rectangle(0, 0, 320, 180, 0x000000, 0.75).setOrigin(0).setInteractive().setDepth(50);
+    const g = this.add.graphics().setDepth(51);
+    drawPanel(g, 30, 14, 260, 152, 'gold');
+    objs.push(bg, g);
+    const t = (x: number, y: number, s: string, color: string = PAL.white) => {
+      const o = txt(this, x, y, s, { color, wrap: 236 }).setDepth(52);
+      objs.push(o);
+      return o;
+    };
+    t(40, 22, 'CHAT CON IA', PAL.gold);
+    t(40, 36, `Mensajes enviados hoy: ${usageToday()}`, PAL.cyan);
+    const close = () => objs.forEach((o) => o.destroy());
+    const withMem = contacts(d).filter((id) => chatSave(d).memories[id]);
+    if (!withMem.length) t(40, 52, 'Ningún personaje recuerda nada todavía.', PAL.grey1);
+    else {
+      t(40, 50, 'Borrar lo que recuerda:', PAL.white);
+      withMem.slice(0, 10).forEach((id, i) => {
+        const b = new Btn(this, 40 + (i % 2) * 122, 62 + Math.floor(i / 2) * 16, contactName(id).toUpperCase(), () => {
+          clearMemory(id, d);
+          sfx('select');
+          toast(`${contactName(id)} ya no se acuerda de nada.`, PAL.cyan);
+          close();
+          this.chatPanel();
+        }, { w: 116, h: 13 });
+        b.setDepth(53);
+        objs.push(b);
+      });
+    }
+    const ok = new Btn(this, 230, 148, 'CERRAR', () => (sfx('back'), close()), { w: 52, h: 13 });
+    ok.setDepth(53);
+    objs.push(ok);
+    if (withMem.length) {
+      const all = new Btn(this, 40, 148, 'BORRAR TODO', () => {
+        clearMemory('all', d);
+        sfx('select');
+        toast('Nadie recuerda vuestras conversaciones.', PAL.cyan);
+        close();
+        this.chatPanel();
+      }, { w: 90, h: 13, style: 'neon' });
+      all.setDepth(53);
+      objs.push(all);
+    }
   }
 
   private close(): void {

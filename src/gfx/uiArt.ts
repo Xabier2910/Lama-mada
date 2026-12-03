@@ -78,6 +78,8 @@ export function generateUiArt(scene: Phaser.Scene): void {
   hudIcon('hud-objectives', ['.gggggggg.', '.gwwwwwwg.', '.gwkkkkwg.', '.gwwwwwwg.', '.gwkkkwwg.', '.gwwwwwwg.', '.gwkkkkwg.', '.gwwwwwwg.', '.gggggggg.', '..........']);
   hudIcon('hud-help', ['...cccc...', '..cc..cc..', '......cc..', '.....cc...', '....cc....', '....cc....', '..........', '....cc....', '....cc....', '..........']);
   hudIcon('hud-inventory', ['...gggg...', '..g....g..', '.gggggggg.', '.gwwwwwwg.', '.gwwggwwg.', '.gwwggwwg.', '.gwwwwwwg.', '.gwwwwwwg.', '.gggggggg.', '..........']);
+  // busca de los 80 (chat con los personajes)
+  hudIcon('hud-pager', ['..........', '.kkkkkkkk.', '.kccccccck', '.kcwwwwck.', '.kccccccck', '.kkkkkkkk.', '.kgkgkgkk.', '.kkkkkkkk.', '..........', '..........']);
   hudIcon('hud-menu', ['..........', '.wwwwwwww.', '.wwwwwwww.', '..........', '.wwwwwwww.', '.wwwwwwww.', '..........', '.wwwwwwww.', '.wwwwwwww.', '..........']);
   makeTexture(scene, 'icon-letter', 12, 9, (ctx) =>
     pix(ctx, ['kkkkkkkkkkkk', 'kwwwwwwwwwwk', 'kwkwwwwwwkwk', 'kwwkwwwwkwwk', 'kwwwkwwkwwwk', 'kwwwwkkwwwwk', 'kwwwwwwwwwwk', 'kwwwwwwwwwwk', 'kkkkkkkkkkkk'], { k: 'night0', w: 'cream' }),

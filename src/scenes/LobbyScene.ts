@@ -37,6 +37,7 @@ import { dayEnded } from '../core/clock';
 import { Brawls } from './lobby/Brawls';
 import { Eggs } from './lobby/Eggs';
 import { Banter } from './lobby/Banter';
+import { contacts } from '../ai/contacts';
 
 interface Inter {
   x: number;
@@ -448,6 +449,7 @@ export class LobbyScene extends Phaser.Scene {
     hb('help', 'hud-help', 40, () => !this.busy && this.openOverlay('Menu', { tab: 'help' }));
     hb('inventory', 'hud-inventory', 59, () => !this.busy && this.openOverlay('Inventory'));
     hb('menu', 'hud-menu', 78, () => !this.busy && this.openOverlay('Menu'));
+    hb('pager', 'hud-pager', 97, () => !this.busy && this.openOverlay('Pager'));
     if (!store.flag('hint_controls') && !tutorialPending()) {
       const hint = txt(this, 150, 168, touch.enabled ? 'Toca el suelo para andar' : 'Toca o usa WASD · E: hablar', {
         origin: [0.5, 0],
@@ -775,7 +777,9 @@ export class LobbyScene extends Phaser.Scene {
       this.setFacingFrame();
     }
     sfx('blip');
-    this.openDialog({ id: dialog });
+    // "Hablar libremente" con IA (si está activado y es uno de los contactos del busca)
+    const chatWith = settings.aiChat && store.d.mode !== undefined && contacts(store.d).includes(id) && !this.tutorial?.active ? id : undefined;
+    this.openDialog({ id: dialog, chatWith });
   }
 
   private runInteraction(it: Interaction): void {
@@ -877,6 +881,11 @@ export class LobbyScene extends Phaser.Scene {
     for (const ev of out.events) {
       bus.emit('story:event', ev, this);
       if (this.brawls.handleEvent(ev, out) || this.eggs.handleEvent(ev)) continue;
+      if (ev.startsWith('free_talk:')) {
+        const who = ev.slice('free_talk:'.length);
+        this.time.delayedCall(60, () => this.openOverlay('Chat', { id: who, inPerson: true }));
+        continue;
+      }
       switch (ev) {
         case 'oier_cheer':
           this.npc('oier')?.cheer('¡¡EL LEGENDARIOOO!!');

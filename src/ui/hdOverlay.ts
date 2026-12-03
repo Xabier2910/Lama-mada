@@ -6,7 +6,7 @@ import { modalOpen } from './widgets';
  * retrato detallado se vería pixelado; los retratos marcados con `hdPortrait(img)` se pintan además como
  * <img> encima del lienzo, en la misma posición, tamaño y transparencia, a la resolución real de la pantalla.
  */
-const OVERLAYS = ['Menu', 'Settings', 'Help', 'Inventory', 'Objectives', 'DaySummary', 'Fight'];
+const OVERLAYS = ['Menu', 'Settings', 'Help', 'Inventory', 'Objectives', 'DaySummary', 'Fight', 'Pager', 'Chat'];
 const urls = new WeakMap<object, string>();
 const tracked = new Set<Phaser.GameObjects.Image>();
 const els = new Map<Phaser.GameObjects.Image, HTMLImageElement>();

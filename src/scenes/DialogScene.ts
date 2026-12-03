@@ -22,6 +22,8 @@ export interface DialogData {
   pauseClock?: boolean;
   /** Opciones para un diálogo hecho con `lines` (p. ej. los piques). */
   choices?: DialogChoice[];
+  /** Personaje con el que se puede "Hablar libremente" (chat con IA) al final de sus opciones. */
+  chatWith?: string;
 }
 
 const LINES_PER_PAGE = 4;
@@ -51,6 +53,8 @@ export class DialogScene extends Phaser.Scene {
   private measure!: PixelText;
   private chain = 0;
   private holdClock = false;
+  private chatWith?: string;
+  private chatOffered = false;
 
   constructor() {
     super('Dialog');
@@ -60,6 +64,8 @@ export class DialogScene extends Phaser.Scene {
     this.out = { opens: [], events: [] };
     this.onEnd = data.onEnd;
     this.holdClock = !!(data.pauseClock || data.skippable);
+    this.chatWith = data.chatWith;
+    this.chatOffered = false;
     this.queue = [];
     this.choiceObjs = [];
     this.choiceMenu = undefined;
@@ -230,6 +236,8 @@ export class DialogScene extends Phaser.Scene {
       return;
     }
     if (def.next) return this.startDialog(def.next);
+    // al acabar lo que tenía que decir, se le puede hablar libremente (chat con IA)
+    if (this.chatWith && !this.chatOffered) return this.showChoices({ lines: [], choices: [{ t: 'Adiós.' }] });
     this.finish();
   }
 
@@ -260,6 +268,10 @@ export class DialogScene extends Phaser.Scene {
 
   private showChoices(def: DialogDef): void {
     const choices = (def.choices ?? []).filter((c) => checkCond(c.when, store.d));
+    if (this.chatWith && !this.chatOffered) {
+      this.chatOffered = true;
+      choices.splice(Math.max(0, choices.length - 1), 0, { t: 'Hablar libremente', actions: [{ do: 'event', name: `free_talk:${this.chatWith}` }] });
+    }
     const W = 214;
     const btns: Btn[] = [];
     let y = 0;

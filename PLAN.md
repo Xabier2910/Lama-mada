@@ -85,6 +85,15 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 - Botón "?" / tecla H en cada mesa: ventana de ayuda (Cómo jugar, Apuestas con dibujo, Pagos, Consejos de Daniel).
 - Pistas contextuales opcionales (Ajustes) y tutoriales re-visitables desde el diario.
 
+## Chat con IA · fase 2: busca y chat (v0.15)
+
+- Botón del busca en el vestíbulo (PagerScene: contactos; Txomin cuando se le descubre) y "Hablar libremente" al final
+  de las opciones al hablar con un NPC (DialogScene.chatWith). ChatScene: pantalla LCD, campo de texto HTML para el
+  teclado del iPad, máquina de escribir, "No hay cobertura" si el Worker falla.
+- src/ai/chatState.ts (guardado en SaveData.chat): memoria por personaje, insultos (amistad -5, -10 si cruza la línea) y
+  enfado de un día de juego; Gilliguayo no contesta después de las 19:00; contexto que se manda con cada mensaje.
+- Ajustes: activar/desactivar el chat, panel CHAT IA con mensajes de hoy y borrar memoria (de uno o de todos).
+
 ## Chat con IA · fase 1: servidor (v0.14)
 
 - worker/: Cloudflare Worker (src/index.ts) con el SDK de Anthropic y claude-haiku-5-5 (effort low, salida JSON

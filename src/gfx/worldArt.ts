@@ -556,6 +556,24 @@ export function generateWorldArt(scene: Phaser.Scene): void {
         if ((bayer4[y & 3][x & 3] + 0.5) / 16 < Math.min(1, v * 1.3)) rect(ctx, x, y, 1, 1, '#000000');
       }
   });
+  // Periódico doblado tirado en el suelo (recortes coleccionables)
+  makeTexture(scene, 'obj-newspaper', 16, 12, (ctx) => {
+    rect(ctx, 1, 2, 14, 9, 'night0');
+    rect(ctx, 2, 1, 13, 9, 'cream');
+    rect(ctx, 2, 1, 13, 1, 'white');
+    // cabecera y columnas de texto
+    rect(ctx, 3, 2, 8, 1, 'night0');
+    rect(ctx, 3, 4, 5, 1, 'grey2');
+    rect(ctx, 3, 6, 5, 1, 'grey2');
+    rect(ctx, 3, 8, 5, 1, 'grey2');
+    rect(ctx, 9, 4, 5, 3, 'grey3');
+    rect(ctx, 9, 8, 5, 1, 'grey2');
+    // esquina doblada
+    rect(ctx, 13, 8, 2, 2, 'grey1');
+    dot(ctx, 14, 9, 'night0');
+    // sombra en el suelo
+    rect(ctx, 2, 11, 13, 1, 'night0');
+  });
   // Saco de arena de la terraza (entrenamiento)
   makeTexture(scene, 'obj-dummy', 16, 26, (ctx) => {
     rect(ctx, 2, 0, 12, 2, 'grey2');

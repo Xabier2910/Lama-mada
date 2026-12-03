@@ -404,7 +404,19 @@ export class LobbyScene extends Phaser.Scene {
       if (!c.at || c.at.room !== this.room.id || d.collectibles.includes(c.id)) continue;
       const x = c.at.x * TILE + 8;
       const y = c.at.y * TILE + (c.at.high ? -2 : 10);
-      const sp = this.add.sprite(x, y, 'obj-sparkle').play('sparkle').setDepth(c.at.high ? 8000 : y);
+      // los recortes en el suelo se ven como un periódico tirado (con un brillito de vez en cuando para encontrarlo)
+      const paper = c.kind === 'clipping' && !c.at.high;
+      const sp: Phaser.GameObjects.Sprite | Phaser.GameObjects.Image = paper
+        ? this.add.image(x, y - 2, 'obj-newspaper').setDepth(y - 6).setAngle(-8)
+        : this.add.sprite(x, y, 'obj-sparkle').play('sparkle').setDepth(c.at.high ? 8000 : y);
+      if (paper) {
+        // se mueve un poco, como si le diera la corriente del aire acondicionado
+        this.tweens.add({ targets: sp, angle: -4, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+        const glint = this.add.sprite(x + 5, y - 3, 'obj-sparkle').setScale(0.6).setDepth(y - 5).setAlpha(0);
+        glint.play('sparkle');
+        this.tweens.add({ targets: glint, alpha: 0.8, duration: 300, yoyo: true, repeat: -1, repeatDelay: 2600 });
+        sp.once('destroy', () => glint.destroy());
+      }
       const it = this.addInter(c.at.x * TILE, c.at.y * TILE + (c.at.high ? 16 : 0), TILE, TILE, () => {
         if (c.at!.high) {
           store.setFlag(`high_seen:${c.id}`);

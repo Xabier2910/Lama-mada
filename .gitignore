@@ -2,3 +2,6 @@ node_modules
 dist
 *.log
 .DS_Store
+# Secretos locales del Worker (la clave de la API nunca va al repo)
+.dev.vars
+worker/.wrangler

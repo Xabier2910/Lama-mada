@@ -1,0 +1,21 @@
+{
+  "name": "lama-mada-chat",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Intermediario entre el juego Lama Mada y la API de Anthropic (la clave nunca va en el juego).",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.8.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261119.1",
+    "typescript": "5.9.3",
+    "wrangler": "4.162.0"
+  }
+}

@@ -85,6 +85,16 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
 - Botón "?" / tecla H en cada mesa: ventana de ayuda (Cómo jugar, Apuestas con dibujo, Pagos, Consejos de Daniel).
 - Pistas contextuales opcionales (Ajustes) y tutoriales re-visitables desde el diario.
 
+## Chat con IA · fase 1: servidor (v0.14)
+
+- worker/: Cloudflare Worker (src/index.ts) con el SDK de Anthropic y claude-haiku-5-5 (effort low, salida JSON
+  estructurada: reply, insult, crossed_line, memory). Clave como secreto del Worker. Origen permitido, límites por minuto
+  y día por IP y tope global (Durable Object RateLimiter), longitudes máximas. Lógica pura y testeada en limits.ts y prompt.ts.
+- src/ai/characters.json: fichas de personalidad (con datos que se desbloquean por capítulo o bandera).
+- src/ai/chatClient.ts: cliente del juego; sin Worker o con error devuelve 'nocoverage'.
+- GitHub Actions despliega el Worker si existen los secretos CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID y
+  ANTHROPIC_API_KEY, y pasa su URL al build (VITE_CHAT_URL). Guía para el iPad en worker/README.md.
+
 ## Retratos HD y recepción sin casino (v0.13)
 
 - Retratos dibujados a 128x128 con trazos suaves (src/gfx/portraitHD.ts): rasgos de cada personaje en LOOKS

@@ -82,6 +82,12 @@ En las mesas: blackjack (P pedir, S plantarse, D doblar, V dividir), Hold'em (F 
 - **Tutoriales**: la primera vez en cada juego Daniel lo explica y ofrece una ronda de práctica con fichas de mentira.
 - **Modo libre**: todas las salas abiertas, sin historia, con recarga diaria gratuita en la caja.
 
+## Chat con los personajes (IA)
+
+Los personajes contestan con su personalidad gracias a Claude Haiku 5.5, a través de un Worker de Cloudflare que guarda
+la clave de la API (nunca está en el juego). Cómo ponerlo en marcha desde el iPad: [`worker/README.md`](worker/README.md).
+Sin Worker, el juego funciona igual y el chat dice "No hay cobertura". Fichas de personalidad: `src/ai/characters.json`.
+
 ## Peleas
 
 - Beat 'em up de los 80 en vista lateral. Nadie muere: con 0 de vida, K.O. con estrellitas; los rivales se levantan

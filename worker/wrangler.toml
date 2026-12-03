@@ -1,0 +1,30 @@
+# Worker de Lama Mada: intermediario entre el juego (GitHub Pages) y la API de Anthropic.
+# La clave NO va aquí: se guarda como secreto con `npx wrangler secret put ANTHROPIC_API_KEY`
+# (o la sube el workflow de GitHub desde el secreto ANTHROPIC_API_KEY del repositorio).
+name = "lama-mada-chat"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Webs que pueden usar el chat (separadas por comas)
+ALLOWED_ORIGINS = "https://xabier2910.github.io"
+MODEL = "claude-haiku-5-5"
+# Mensajes por minuto y por día para cada jugador (IP), y tope global diario
+PER_MINUTE = "6"
+PER_DAY = "80"
+GLOBAL_PER_DAY = "2000"
+# Longitudes máximas (caracteres) y tokens de salida
+MAX_INPUT_CHARS = "300"
+MAX_REPLY_CHARS = "320"
+MAX_MEMORY_CHARS = "400"
+MAX_HISTORY = "10"
+MAX_OUTPUT_TOKENS = "1024"
+
+[[durable_objects.bindings]]
+name = "LIMITER"
+class_name = "RateLimiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiter"]

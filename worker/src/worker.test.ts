@@ -85,3 +85,20 @@ describe('worker: instrucciones de los personajes', () => {
     expect(ctx).toContain('Le llamó rubia ayer.');
   });
 });
+
+import { parseFree, freeMessages } from './free';
+describe('worker: modo gratis', () => {
+  it('entiende la respuesta en cualquier forma', () => {
+    expect(parseFree({ reply: 'Qué pasa, pringao', insult: true, crossed_line: false, memory: 'Le saludó.' }, '')).toEqual({ reply: 'Qué pasa, pringao', insult: true, crossed_line: false, memory: 'Le saludó.' });
+    expect(parseFree('Vale: {"reply":"Hola","insult":false,"crossed_line":false,"memory":""} fin', 'antes').memory).toBe('antes');
+    expect(parseFree('"Lárgate, farola."', 'm')).toEqual({ reply: 'Lárgate, farola.', insult: false, crossed_line: false, memory: 'm' });
+    expect(parseFree('Como modelo de lenguaje no puedo...', '').reply).toBe('…');
+    expect(parseFree(undefined, 'm').reply).toBe('');
+  });
+  it('mete las instrucciones como mensaje de sistema', () => {
+    const m = freeMessages('PERSONAJE', 'CONTEXTO', [{ role: 'user', content: 'hola' }]);
+    expect(m[0].role).toBe('system');
+    expect(m[0].content).toContain('JSON');
+    expect(m[1]).toEqual({ role: 'user', content: 'hola' });
+  });
+});

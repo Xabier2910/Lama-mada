@@ -84,8 +84,9 @@ En las mesas: blackjack (P pedir, S plantarse, D doblar, V dividir), Hold'em (F 
 
 ## Chat con los personajes (IA)
 
-Los personajes contestan con su personalidad gracias a Claude Haiku 5.5, a través de un Worker de Cloudflare que guarda
-la clave de la API (nunca está en el juego). Cómo ponerlo en marcha desde el iPad: [`worker/README.md`](worker/README.md).
+Los personajes contestan con su personalidad a través de un Worker de Cloudflare. Gratis por defecto, con la IA
+incluida en el plan gratuito de Cloudflare (Workers AI). Opcionalmente, con una clave de Anthropic, usa Claude Haiku 5.5
+(la clave nunca está en el juego). Cómo ponerlo en marcha desde el iPad: [`worker/README.md`](worker/README.md).
 Sin Worker, el juego funciona igual y el chat dice "No hay cobertura". Fichas de personalidad: `src/ai/characters.json`.
 En el juego: botón del busca (abajo a la derecha de los botones) o "Hablar libremente" al hablar con alguien.
 Recuerdan lo que habéis hablado, se pican si les insultas y, si te pasas, no te contestan en un día.

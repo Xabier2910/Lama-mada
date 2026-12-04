@@ -1,4 +1,5 @@
-# Worker de Lama Mada: intermediario entre el juego (GitHub Pages) y la API de Anthropic.
+# Worker de Lama Mada: intermediario entre el juego (GitHub Pages) y la IA.
+# GRATIS por defecto: usa Workers AI de Cloudflare (binding AI). Si se añade una clave de Anthropic, usa Claude.
 # La clave NO va aquí: se guarda como secreto con `npx wrangler secret put ANTHROPIC_API_KEY`
 # (o la sube el workflow de GitHub desde el secreto ANTHROPIC_API_KEY del repositorio).
 name = "lama-mada-chat"
@@ -10,6 +11,8 @@ compatibility_flags = ["nodejs_compat"]
 # Webs que pueden usar el chat (separadas por comas)
 ALLOWED_ORIGINS = "https://xabier2910.github.io"
 MODEL = "claude-haiku-5-5"
+# Sin clave de Anthropic se usa la IA gratuita de Cloudflare con este modelo
+FREE_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 # Mensajes por minuto y por día para cada jugador (IP), y tope global diario
 PER_MINUTE = "6"
 PER_DAY = "80"
@@ -28,3 +31,7 @@ class_name = "RateLimiter"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["RateLimiter"]
+
+# IA gratuita de Cloudflare (Workers AI)
+[ai]
+binding = "AI"

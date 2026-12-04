@@ -97,6 +97,12 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
   y el ticket del bote (c10) 'ticket'. src/gfx/clipping.ts los dibuja a 760x940 con letra de imprenta y ClippingScene
   los muestra en grande (nítidos con hdOverlay). Se abren al recogerlos y con el botón LEER del diario.
 
+## Chat con IA gratis (v0.18)
+
+- Sin ANTHROPIC_API_KEY, el Worker usa Workers AI (binding AI en wrangler.toml, FREE_MODEL = Llama 3.3 70B fp8-fast),
+  incluido en el plan gratuito de Cloudflare. worker/src/free.ts arma los mensajes (salida JSON con json_schema) y
+  entiende respuestas imperfectas. /health dice engine 'free' o 'claude'. Si se gasta el cupo gratis, 'No hay cobertura'.
+
 ## Chat con IA · fase 2: busca y chat (v0.15)
 
 - Botón del busca en el vestíbulo (PagerScene: contactos; Txomin cuando se le descubre) y "Hablar libremente" al final

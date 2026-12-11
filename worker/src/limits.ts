@@ -69,6 +69,8 @@ export interface ChatContext {
   debt: number;
   debtDueDay: number;
   friendship: number;
+  /** Cabreo por insultos de hoy: 0 tranquilo … 3 furioso. */
+  rage?: number;
   where: string;
   inPerson: boolean;
   flags: string[];
@@ -123,6 +125,7 @@ export function validateRequest(body: unknown, characters: string[], L: Limits):
     debt: int(c.debt, 0, 1e9),
     debtDueDay: int(c.debtDueDay, 0, 9999),
     friendship: int(c.friendship, 0, 100),
+    rage: int(c.rage, 0, 3),
     where: str(c.where, 40),
     inPerson: c.inPerson === true,
     flags: Array.isArray(c.flags) ? c.flags.filter((f): f is string => typeof f === 'string').slice(0, 40).map((f) => f.slice(0, 40)) : [],

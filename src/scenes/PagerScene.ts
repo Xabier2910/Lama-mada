@@ -6,7 +6,7 @@ import { sfx } from '../audio/sfx';
 import { hdPortrait } from '../ui/hdOverlay';
 import { PORTRAIT_SCALE } from '../gfx/portraitHD';
 import { contacts, contactName, contactPortrait, contactWhere } from '../ai/contacts';
-import { isAngry, gilliGone } from '../ai/chatState';
+import { rageLevel, RAGE_LABEL, gilliGone } from '../ai/chatState';
 
 /** Busca de los 80: lista de contactos. Al tocar uno se abre el chat. */
 export class PagerScene extends Phaser.Scene {
@@ -40,8 +40,9 @@ export class PagerScene extends Phaser.Scene {
       b.add(pic);
       hdPortrait(pic);
       b.add(mini(this, 18, 2, contactName(id).toUpperCase(), 'gold'));
-      const state = isAngry(id, d) ? 'ENFADADO' : id === 'gilliguayo' && gilliGone(d) ? 'NO ESTA' : contactWhere(id, d).toUpperCase();
-      b.add(mini(this, 18, 8, state.slice(0, 30), isAngry(id, d) ? 'red' : 'cyan'));
+      const rage = rageLevel(id, d);
+      const state = id === 'gilliguayo' && gilliGone(d) ? 'NO ESTA' : rage >= 2 ? RAGE_LABEL[rage] : contactWhere(id, d).toUpperCase();
+      b.add(mini(this, 18, 8, state.slice(0, 30), rage >= 2 ? 'red' : 'cyan'));
       btns.push(b);
     });
     const close = new Btn(this, 262, 7, 'SALIR', () => this.close(), { w: 44, h: 12, size: 8 });

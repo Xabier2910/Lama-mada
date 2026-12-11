@@ -17,6 +17,8 @@ export interface ChatContext {
   debt: number;
   debtDueDay: number;
   friendship: number;
+  /** Cabreo por insultos de hoy: 0 tranquilo … 3 furioso. */
+  rage?: number;
   where: string;
   inPerson: boolean;
   flags: string[];

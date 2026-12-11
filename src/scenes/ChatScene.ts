@@ -10,7 +10,7 @@ import { PORTRAIT_SCALE } from '../gfx/portraitHD';
 import { toast } from './UIScene';
 import { sendChat, chatHealth } from '../ai/chatClient';
 import { contactName, contactPortrait, contactWhere } from '../ai/contacts';
-import { buildContext, cannedReply, applyReply, session, chatSave, countMessage, usageToday } from '../ai/chatState';
+import { buildContext, cannedReply, applyReply, session, chatSave, countMessage, usageToday, rageLevel, RAGE_LABEL } from '../ai/chatState';
 
 type Line = { who: 'me' | 'them' | 'sys'; text: string };
 
@@ -106,7 +106,8 @@ export class ChatScene extends Phaser.Scene {
     const d = store.d;
     const where = contactWhere(this.id, d).toUpperCase();
     const cov = coverage?.ok;
-    const s = !settings.aiChat ? 'CHAT DESACTIVADO EN AJUSTES' : cov === false ? 'NO HAY COBERTURA' : `${where} · ${hhmm(d.time.minute)}`;
+    const rage = RAGE_LABEL[rageLevel(this.id, d)];
+    const s = !settings.aiChat ? 'CHAT DESACTIVADO EN AJUSTES' : cov === false ? 'NO HAY COBERTURA' : rage ? `${rage} · ${hhmm(d.time.minute)}` : `${where} · ${hhmm(d.time.minute)}`;
     this.status.setText(s);
     this.counter.setText(`HOY ${usageToday()}`);
   }
@@ -249,11 +250,12 @@ export class ChatScene extends Phaser.Scene {
     this.typed = 0;
     this.add_(line);
     const fx = applyReply(this.id, d, res);
-    if (fx.angered) {
+    if (fx.furious) {
       // se añade ya (debajo de su respuesta); la máquina de escribir sigue con la respuesta
-      shown.get(this.id)!.push({ who: 'sys', text: `(${contactName(this.id)} se ha enfadado. No te contestará en un día.)` });
+      shown.get(this.id)!.push({ who: 'sys', text: `(${contactName(this.id)} está FURIOSO. Sigue y verás.)` });
       sfx('error');
-      toast(`${contactName(this.id)} se ha enfadado contigo.`, PAL.red);
+      this.cameras.main.shake(200, 0.01);
+      toast(`${contactName(this.id)} está que echa humo.`, PAL.red);
     }
     this.refreshStatus();
   }

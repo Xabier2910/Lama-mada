@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { store } from '../core/store';
 import { createNewSave } from '../core/state';
 import { parseHM } from '../core/time';
-import { buildContext, applyReply, cannedReply, isAngry, chatFriendship, chatSave, clearMemory, countMessage, usageToday } from './chatState';
+import { buildContext, applyReply, cannedReply, rageLevel, chatFriendship, chatSave, clearMemory, countMessage, usageToday } from './chatState';
 import { contacts, contactName, contactWhere } from './contacts';
 
 const reply = (o: Partial<{ insult: boolean; crossedLine: boolean; memory: string }> = {}) => ({ insult: false, crossedLine: false, memory: '', ...o });
@@ -63,24 +63,26 @@ describe('chat con IA: estado en la partida', () => {
     expect(applyReply('crupier', d, reply({ crossedLine: true, insult: true })).friendshipDelta).toBe(-10);
   });
 
-  it('si le insultas mucho se enfada y no contesta durante un día de juego', () => {
+  it('si le insultas se cabrea más y más, pero nunca deja de contestar', () => {
     const d = store.d;
     d.friendship.lukeng = 50;
-    applyReply('lukeng', d, reply({ insult: true }));
-    applyReply('lukeng', d, reply({ insult: true }));
-    expect(isAngry('lukeng', d)).toBe(false);
+    expect(rageLevel('lukeng', d)).toBe(0);
+    expect(applyReply('lukeng', d, reply({ insult: true })).rage).toBe(1);
+    expect(applyReply('lukeng', d, reply({ insult: true })).rage).toBe(2);
     const fx = applyReply('lukeng', d, reply({ insult: true }));
-    expect(fx.angered).toBe(true);
-    expect(isAngry('lukeng', d)).toBe(true);
-    expect(cannedReply('lukeng', d)).toMatch(/enfadado/);
-    d.time.day += 1; // un día después, misma hora
-    expect(isAngry('lukeng', d)).toBe(false);
+    expect(fx).toMatchObject({ rage: 3, furious: true });
+    expect(applyReply('lukeng', d, reply({ insult: true }))).toMatchObject({ rage: 3, furious: false });
+    expect(cannedReply('lukeng', d)).toBeNull(); // sigue contestando
+    expect(buildContext('lukeng', d, false).rage).toBe(3);
+    d.time.day += 1; // al día siguiente se le pasa
+    expect(rageLevel('lukeng', d)).toBe(0);
   });
 
-  it('con la amistad por los suelos, un insulto basta', () => {
+  it('aunque la amistad esté por los suelos, contesta', () => {
     const d = store.d;
     d.friendship.oier = 4;
-    expect(applyReply('oier', d, reply({ insult: true })).angered).toBe(true);
+    applyReply('oier', d, reply({ insult: true }));
+    expect(cannedReply('oier', d)).toBeNull();
   });
 
   it('cuenta los mensajes de hoy', () => {

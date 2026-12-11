@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { limitsFrom, originAllowed, validateRequest, hitRate, emptyRate } from './limits';
-import { CHARACTER_IDS, characterBlock, contextBlock, unlocked, RULES } from './prompt';
+import { CHARACTER_IDS, characterBlock, contextBlock, unlocked, RULES, rageLine } from './prompt';
 
 const L = limitsFrom({});
 const ok = (extra: object = {}) => ({ character: 'oier', messages: [{ role: 'user', content: 'hola, rubia' }], ...extra });
@@ -100,5 +100,19 @@ describe('worker: modo gratis', () => {
     expect(m[0].role).toBe('system');
     expect(m[0].content).toContain('JSON');
     expect(m[1]).toEqual({ role: 'user', content: 'hola' });
+  });
+});
+
+describe('worker: cabreo', () => {
+  it('cuanto más cabreado, más fuerte insulta, y nunca deja de contestar', () => {
+    expect(RULES).toContain('NUNCA dejes de contestar');
+    expect(rageLine(0)).toBe('');
+    expect(rageLine(3)).toContain('FURIOSO');
+    expect(rageLine(9)).toContain('FURIOSO');
+    const base = { playerName: 'Xabi', time: '23:10', day: 2, chapter: 3, mode: 'story' as const, chips: 500, debt: 0, debtDueDay: 0, friendship: 5, where: 'el bar', inPerson: false, flags: [] };
+    expect(contextBlock({ ...base, rage: 2 }, '')).toContain('CABREADO');
+    expect(contextBlock(base, '')).not.toContain('Cabreo');
+    const v = validateRequest({ character: 'oier', messages: [{ role: 'user', content: 'hola' }], context: { rage: 50 } }, CHARACTER_IDS, L);
+    expect(v.ok && v.value.context.rage).toBe(3);
   });
 });

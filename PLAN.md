@@ -97,6 +97,13 @@ Toda apuesta pasa por `store` (descuento, pago, estadísticas, límite de pérdi
   y el ticket del bote (c10) 'ticket'. src/gfx/clipping.ts los dibuja a 760x940 con letra de imprenta y ClippingScene
   los muestra en grande (nítidos con hdOverlay). Se abren al recogerlos y con el botón LEER del diario.
 
+## Chat: cabreo en vez de silencio (v0.19)
+
+- Los personajes ya no se enfadan y dejan de contestar. Cada insulto del día sube su cabreo (chatState.rageLevel:
+  0 tranquilo, 1 picado, 2 cabreado, 3 furioso) y se manda a la IA (context.rage). La IA insulta más fuerte cuanto más
+  cabreado está (prompt.rageLine), sin cruzar los límites de siempre. El busca muestra CABREADO / FURIOSO. Al día
+  siguiente se les pasa.
+
 ## Chat con IA gratis (v0.18)
 
 - Sin ANTHROPIC_API_KEY, el Worker usa Workers AI (binding AI en wrangler.toml, FREE_MODEL = Llama 3.3 70B fp8-fast),

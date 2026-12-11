@@ -1,18 +1,18 @@
 import { store } from '../core/store';
-import { DAY_LENGTH, hhmm, parseHM } from '../core/time';
+import { hhmm, parseHM } from '../core/time';
 import type { SaveData } from '../core/state';
 import { debt, dueDay } from '../story/beto';
 import { addFriendship, FRIENDS } from '../story/storyState';
-import { contactWhere, contactName } from './contacts';
+import { contactWhere } from './contacts';
 import type { ChatContext, ChatTurn } from './chatClient';
 
 /**
  * Estado del chat con IA guardado en la partida: resumen de lo hablado con cada personaje (memoria),
- * enfados (un día de juego sin contestar) e insultos del día. Más el contador de mensajes de hoy.
+ * cabreo (insultos del día: cuanto más le insultas, más fuerte te insulta; nunca deja de contestar). Más el contador de mensajes de hoy.
  */
 export interface ChatSave {
   memories: Record<string, string>;
-  /** Minuto absoluto de juego (día * 1440 + minuto) hasta el que no contesta. */
+  /** Ya no se usa (antes: hasta cuándo no contestaba). Se conserva por las partidas guardadas. */
   angryUntil: Record<string, number>;
   insults: Record<string, { day: number; count: number }>;
 }
@@ -26,8 +26,6 @@ export function chatSave(d: SaveData): ChatSave {
   return d.chat;
 }
 
-const absMinute = (d: SaveData) => d.time.day * 1440 + d.time.minute;
-
 /** Amistad de partida con un personaje (los que no son de la pandilla empiezan en 30). */
 export function chatFriendship(id: string, d: SaveData): number {
   const f = d.friendship[id];
@@ -35,9 +33,13 @@ export function chatFriendship(id: string, d: SaveData): number {
   return (FRIENDS as readonly string[]).includes(id) ? 0 : 30;
 }
 
-export function isAngry(id: string, d: SaveData): boolean {
-  return (chatSave(d).angryUntil[id] ?? 0) > absMinute(d);
+/** Cabreo de hoy por insultos: 0 tranquilo, 1 picado, 2 cabreado, 3 furioso. */
+export function rageLevel(id: string, d: SaveData): number {
+  const ins = chatSave(d).insults[id];
+  return ins && ins.day === d.time.day ? Math.min(3, ins.count) : 0;
 }
+
+export const RAGE_LABEL = ['', 'PICADO', 'CABREADO', 'FURIOSO'];
 
 /** Gilliguayo: a partir de las 19:00 (y antes de las 12:00) no está y no contesta. */
 export function gilliGone(d: SaveData): boolean {
@@ -46,7 +48,6 @@ export function gilliGone(d: SaveData): boolean {
 
 /** Respuesta sin IA cuando el personaje no va a contestar. null = puede contestar. */
 export function cannedReply(id: string, d: SaveData): string | null {
-  if (isAngry(id, d)) return `(${contactName(id)} no te contesta. Sigue enfadado contigo.)`;
   if (id === 'gilliguayo' && gilliGone(d))
     return d.time.minute >= parseHM('19:00') ? '(Gilliguayo no contesta. Son más de las siete: se ha ido. No preguntes.)' : '(Gilliguayo todavía no ha llegado. No aparece hasta las 12:00.)';
   return null;
@@ -66,6 +67,7 @@ export function buildContext(id: string, d: SaveData, inPerson: boolean): ChatCo
     debt: debt(d),
     debtDueDay: dueDay(d),
     friendship: chatFriendship(id, d),
+    rage: rageLevel(id, d),
     where: contactWhere(id, d),
     inPerson,
     flags: STORY_FLAGS.filter((f) => d.flags[f]),
@@ -74,10 +76,13 @@ export function buildContext(id: string, d: SaveData, inPerson: boolean): ChatCo
 
 export interface ReplyEffects {
   friendshipDelta: number;
-  angered: boolean;
+  /** Cabreo después de esta respuesta (0-3). */
+  rage: number;
+  /** true si acaba de ponerse furioso (llega a 3). */
+  furious: boolean;
 }
 
-/** Aplica la respuesta: memoria, amistad (insultar la baja) y enfado si te pasas. */
+/** Aplica la respuesta: memoria, amistad (insultar la baja) y cabreo (sube con cada insulto del día). */
 export function applyReply(id: string, d: SaveData, r: { insult: boolean; crossedLine: boolean; memory: string }): ReplyEffects {
   const cs = chatSave(d);
   if (r.memory) cs.memories[id] = r.memory;
@@ -101,13 +106,11 @@ export function applyReply(id: string, d: SaveData, r: { insult: boolean; crosse
   if (delta) addFriendship(id, delta);
   const after = chatFriendship(id, d);
   // si le insultas mucho o la amistad cae muy baja, se enfada y no te contesta durante un día de juego
-  const angered = delta < 0 && (after <= 5 || (cs.insults[id]?.count ?? 0) >= 3 || (r.crossedLine && before - after >= 10 && after < 20));
-  if (angered) {
-    cs.angryUntil[id] = absMinute(d) + DAY_LENGTH;
-    cs.insults[id] = { day: d.time.day, count: 0 };
-  }
+  // ya no se enfada callándose: se cabrea más y te insulta más fuerte
+  cs.angryUntil = {};
+  const rage = rageLevel(id, d);
   store.requestSave('chat');
-  return { friendshipDelta: after - before, angered };
+  return { friendshipDelta: after - before, rage, furious: delta < 0 && rage === 3 && (cs.insults[id]?.count ?? 0) === 3 };
 }
 
 export function clearMemory(id: string | 'all', d: SaveData): void {
